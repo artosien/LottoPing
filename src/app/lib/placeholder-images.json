@@ -1,0 +1,17 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "lottery-hero",
+      "description": "Abstract purple and teal gradient background",
+      "imageUrl": "https://picsum.photos/seed/lottery1/1200/600",
+      "imageHint": "abstract purple"
+    },
+    {
+      "id": "ticket-sample",
+      "description": "A scanned lottery ticket sample",
+      "imageUrl": "https://picsum.photos/seed/ticket/600/800",
+      "imageHint": "lottery ticket"
+    }
+  ]
+}

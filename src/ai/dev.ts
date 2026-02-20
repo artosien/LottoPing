@@ -1,1 +1,5 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/ai-ticket-scan-troubleshooter.ts';
+import '@/ai/flows/lottery-data-insights.ts';
