@@ -93,10 +93,14 @@ export default function AnalyticsPage() {
                 <CardTitle className="text-sm">Hot Numbers</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {[12, 24, 33, 41, 58].map(n => (
-                    <div key={n} className="w-10 h-10 rounded-lg bg-primary text-white flex items-center justify-center font-bold">
-                      {n}
+                    <div 
+                      key={n} 
+                      className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white relative overflow-hidden bg-primary shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.3),inset_2px_2px_5px_rgba(255,255,255,0.4),0_6px_10px_-2px_rgba(0,0,0,0.2)]"
+                    >
+                      <div className="absolute top-[15%] left-[20%] w-[30%] h-[20%] bg-white/30 rounded-full blur-[0.5px]" />
+                      <span className="relative z-10">{n}</span>
                     </div>
                   ))}
                 </div>
@@ -107,10 +111,14 @@ export default function AnalyticsPage() {
                 <CardTitle className="text-sm">Cold Numbers</CardTitle>
               </CardHeader>
               <CardContent>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex flex-wrap gap-3">
                   {[1, 9, 15, 27, 44].map(n => (
-                    <div key={n} className="w-10 h-10 rounded-lg bg-muted text-muted-foreground flex items-center justify-center font-bold">
-                      {n}
+                    <div 
+                      key={n} 
+                      className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-muted-foreground relative overflow-hidden bg-muted shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.1),inset_2px_2px_5px_rgba(255,255,255,0.8),0_4px_6px_-1px_rgba(0,0,0,0.1)]"
+                    >
+                      <div className="absolute top-[15%] left-[20%] w-[30%] h-[20%] bg-white/50 rounded-full blur-[0.5px]" />
+                      <span className="relative z-10">{n}</span>
                     </div>
                   ))}
                 </div>

@@ -48,14 +48,21 @@ export default function TicketsPage() {
                     <p className="text-sm font-medium text-muted-foreground">{ticket.id}</p>
                   </div>
                   <div className="flex-1 p-6 flex flex-col md:flex-row items-center justify-between gap-6">
-                    <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                    <div className="flex flex-wrap gap-3 justify-center md:justify-start">
                       {ticket.numbers.map((n, i) => (
-                        <div key={i} className="w-10 h-10 rounded-full border border-primary/20 flex items-center justify-center font-bold">
-                          {n}
+                        <div 
+                          key={i} 
+                          className="w-10 h-10 rounded-full flex items-center justify-center font-bold relative overflow-hidden bg-white text-primary shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.15),inset_2px_2px_5px_rgba(255,255,255,1),0_4px_6px_-1px_rgba(0,0,0,0.1)]"
+                        >
+                          <div className="absolute top-[15%] left-[20%] w-[30%] h-[20%] bg-white/60 rounded-full blur-[0.5px]" />
+                          <span className="relative z-10">{n}</span>
                         </div>
                       ))}
-                      <div className="w-10 h-10 rounded-full bg-secondary text-white flex items-center justify-center font-bold shadow-sm">
-                        {ticket.bonus}
+                      <div 
+                        className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-white relative overflow-hidden bg-secondary shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.3),inset_2px_2px_5px_rgba(255,255,255,0.4),0_4px_6px_-1px_rgba(0,0,0,0.2)]"
+                      >
+                        <div className="absolute top-[15%] left-[20%] w-[30%] h-[20%] bg-white/30 rounded-full blur-[0.5px]" />
+                        <span className="relative z-10">{ticket.bonus}</span>
                       </div>
                     </div>
                     <div className="flex items-center gap-6">

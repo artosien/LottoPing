@@ -62,16 +62,25 @@ export function LiveResults() {
                 <div 
                   key={i} 
                   className={cn(
-                    "w-10 h-10 rounded-full border-2 border-primary/20 flex items-center justify-center font-bold text-lg transition-all",
-                    isUpdating ? "animate-bounce" : "bg-card text-foreground group-hover:border-primary"
+                    "w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg transition-all relative overflow-hidden border-none",
+                    "bg-white text-primary shadow-[inset_-3px_-3px_7px_rgba(0,0,0,0.2),inset_3px_3px_7px_rgba(255,255,255,1),0_10px_20px_-5px_rgba(0,0,0,0.2)]",
+                    isUpdating ? "animate-bounce" : "group-hover:scale-110"
                   )}
                 >
-                  {num}
+                  <div className="absolute top-[15%] left-[20%] w-[35%] h-[25%] bg-white/60 rounded-full blur-[1px]" />
+                  <span className="relative z-10">{num}</span>
                 </div>
               ))}
               {lottery.bonus && (
-                <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-bold text-lg text-white shadow-lg">
-                  {lottery.bonus}
+                <div 
+                  className={cn(
+                    "w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg text-white transition-all relative overflow-hidden border-none",
+                    "bg-secondary shadow-[inset_-3px_-3px_7px_rgba(0,0,0,0.3),inset_3px_3px_7px_rgba(255,255,255,0.4),0_10px_20px_-5px_rgba(0,0,0,0.3)]",
+                    "group-hover:scale-110"
+                  )}
+                >
+                  <div className="absolute top-[15%] left-[20%] w-[35%] h-[25%] bg-white/30 rounded-full blur-[1px]" />
+                  <span className="relative z-10">{lottery.bonus}</span>
                 </div>
               )}
             </div>
