@@ -9,9 +9,9 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const INITIAL_RESULTS = [
-  { id: 1, name: "Powerball", nextDraw: "Today, 10:00 PM", jackpot: "$420M", numbers: [12, 24, 33, 41, 58], bonus: 16 },
-  { id: 2, name: "Mega Millions", nextDraw: "Tomorrow", jackpot: "$150M", numbers: [5, 18, 29, 44, 61], bonus: 4 },
-  { id: 3, name: "EuroMillions", nextDraw: "Friday", jackpot: "€80M", numbers: [2, 14, 27, 33, 45], bonus: 7 },
+  { id: 1, name: "Ultra Lotto 6/58", nextDraw: "Tue, Fri, Sun • 9:00 PM", jackpot: "₱120.5M", numbers: [8, 15, 22, 39, 45, 52], bonus: null },
+  { id: 2, name: "Grand Lotto 6/55", nextDraw: "Mon, Wed, Sat • 9:00 PM", jackpot: "₱49.8M", numbers: [3, 11, 28, 33, 41, 54], bonus: null },
+  { id: 3, name: "Super Lotto 6/49", nextDraw: "Tue, Thu, Sun • 9:00 PM", jackpot: "₱15.2M", numbers: [5, 12, 21, 30, 38, 44], bonus: null },
 ]
 
 export function LiveResults() {
@@ -23,10 +23,17 @@ export function LiveResults() {
     const interval = setInterval(() => {
       setIsUpdating(true)
       setTimeout(() => {
-        setResults(prev => prev.map(res => ({
-          ...res,
-          numbers: res.numbers.map(n => Math.floor(Math.random() * 60) + 1).sort((a,b) => a-b)
-        })))
+        setResults(prev => prev.map(res => {
+          // Determine max number based on game type
+          let maxNum = 49;
+          if (res.name.includes("58")) maxNum = 58;
+          else if (res.name.includes("55")) maxNum = 55;
+
+          return {
+            ...res,
+            numbers: Array.from({ length: 6 }, () => Math.floor(Math.random() * maxNum) + 1).sort((a,b) => a-b)
+          }
+        }))
         setIsUpdating(false)
       }, 1000)
     }, 15000)
@@ -62,9 +69,11 @@ export function LiveResults() {
                   {num}
                 </div>
               ))}
-              <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-bold text-lg text-white shadow-lg">
-                {lottery.bonus}
-              </div>
+              {lottery.bonus && (
+                <div className="w-10 h-10 rounded-full bg-secondary flex items-center justify-center font-bold text-lg text-white shadow-lg">
+                  {lottery.bonus}
+                </div>
+              )}
             </div>
             <div className="flex items-center justify-between mt-6 pt-4 border-t border-dashed">
               <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium">
