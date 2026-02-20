@@ -4,17 +4,24 @@
 import * as React from "react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
+import { cn } from "@/lib/utils"
 
 export function LotteryHeatmap() {
-  // Mock data for number frequencies
-  const numbers = Array.from({ length: 49 }, (_, i) => ({
-    num: i + 1,
-    frequency: Math.floor(Math.random() * 100),
-  }))
+  const [numbers, setNumbers] = React.useState<{ num: number; frequency: number }[]>([])
 
-  const maxFreq = Math.max(...numbers.map(n => n.frequency))
+  React.useEffect(() => {
+    // Generate mock data only on the client to avoid hydration mismatch
+    const generated = Array.from({ length: 49 }, (_, i) => ({
+      num: i + 1,
+      frequency: Math.floor(Math.random() * 100),
+    }))
+    setNumbers(generated)
+  }, [])
+
+  const maxFreq = numbers.length > 0 ? Math.max(...numbers.map(n => n.frequency)) : 0
 
   const getColor = (freq: number) => {
+    if (maxFreq === 0) return "bg-primary/10"
     const ratio = freq / maxFreq
     if (ratio > 0.8) return "bg-primary"
     if (ratio > 0.6) return "bg-primary/80"
@@ -24,9 +31,13 @@ export function LotteryHeatmap() {
   }
 
   const getTextColor = (freq: number) => {
+    if (maxFreq === 0) return "text-primary"
     const ratio = freq / maxFreq
     return ratio > 0.5 ? "text-white" : "text-primary"
   }
+
+  // Use empty placeholders during SSR/Hydration
+  const displayNumbers = numbers.length > 0 ? numbers : Array.from({ length: 49 }, (_, i) => ({ num: i + 1, frequency: 0 }))
 
   return (
     <Card className="border-none shadow-lg bg-white overflow-hidden">
@@ -51,7 +62,7 @@ export function LotteryHeatmap() {
       <CardContent>
         <TooltipProvider>
           <div className="grid grid-cols-7 sm:grid-cols-10 md:grid-cols-7 lg:grid-cols-10 gap-2">
-            {numbers.map((item) => (
+            {displayNumbers.map((item) => (
               <Tooltip key={item.num}>
                 <TooltipTrigger asChild>
                   <div 
@@ -75,8 +86,4 @@ export function LotteryHeatmap() {
       </CardContent>
     </Card>
   )
-}
-
-function cn(...classes: any[]) {
-  return classes.filter(Boolean).join(' ')
 }
