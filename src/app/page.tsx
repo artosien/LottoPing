@@ -1,3 +1,4 @@
+
 "use client"
 
 import { AppShell } from "@/components/layout/app-shell"
@@ -31,23 +32,32 @@ export default function DashboardPage() {
   return (
     <AppShell>
       <div className="space-y-6 md:space-y-8 pb-12">
-        {/* Hero Image Section - Fitted Horizontally */}
+        {/* Hero Image Section - Fitted Horizontally with Floating Animation */}
         {heroImage && (
-          <div className="relative w-full aspect-[21/9] md:aspect-[3/1] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/10 bg-muted">
+          <div className="relative w-full aspect-[21/9] md:aspect-[3/1] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/10 bg-muted group animate-float">
             <Image 
               src={heroImage.imageUrl} 
               alt={heroImage.description}
               fill
-              className="object-cover"
+              className="object-cover transition-transform duration-[10s] group-hover:scale-110"
               priority
               data-ai-hint={heroImage.imageHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6 md:p-10">
-              <div className="space-y-1">
-                <p className="text-secondary font-black text-[10px] uppercase tracking-[0.3em] drop-shadow-md">Professional Lotto Analysis</p>
-                <h2 className="text-white text-xl md:text-4xl font-black tracking-tight drop-shadow-lg">Real-Time PCSO Studio</h2>
+            {/* Animated Glow Overlay */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6 md:p-10">
+              <div className="space-y-1 relative z-10">
+                <div className="flex items-center gap-2 mb-1">
+                   <div className="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_10px_rgba(0,255,255,1)]" />
+                   <p className="text-secondary font-black text-[10px] uppercase tracking-[0.3em] drop-shadow-md">Professional Lotto Analysis</p>
+                </div>
+                <h2 className="text-white text-xl md:text-5xl font-black tracking-tighter drop-shadow-lg leading-tight">
+                  Real-Time <br />
+                  <span className="text-secondary">PCSO Studio</span>
+                </h2>
               </div>
             </div>
+            {/* Floating Dust/Particles Simulation */}
+            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-[100px] animate-pulse" />
           </div>
         )}
 
@@ -98,7 +108,7 @@ export default function DashboardPage() {
           </div>
           <div className="hidden lg:block border-2 border-dashed border-primary/10 rounded-3xl p-4 bg-primary/5">
             <div className="flex flex-col items-center justify-center h-full text-center space-y-4">
-              <TrendingUp className="w-12 h-12 text-primary opacity-20" />
+              <TrendingUp className="w-12 h-12 text-primary opacity-20 animate-bounce" />
               <div className="space-y-1">
                 <p className="text-sm font-bold text-primary">Advanced Frequency Analysis</p>
                 <p className="text-xs text-muted-foreground max-w-[200px]">Launch the Pattern Heatmap Studio from the sidebar for deep statistical insights.</p>

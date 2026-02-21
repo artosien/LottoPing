@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -35,6 +36,7 @@ import { UserBehaviorDashboard } from "@/components/analytics/user-behavior-dash
 import { TicketList } from "@/components/tickets/ticket-list"
 import { DrawAlerts } from "@/components/alerts/draw-alerts"
 import { LiveBroadcast } from "@/components/live/live-broadcast"
+import { AnimatedBanner } from "@/components/layout/animated-banner"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -224,6 +226,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <main className="flex-1 md:pl-64 flex flex-col min-h-screen">
+        {/* Animated Banner */}
+        <AnimatedBanner />
+
         {/* Mobile Header */}
         <header className="md:hidden flex items-center justify-between p-4 bg-card border-b sticky top-0 z-40 shadow-sm">
           <div className="flex items-center gap-2.5 font-headline font-black text-xl text-primary">
