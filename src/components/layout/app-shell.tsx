@@ -21,20 +21,18 @@ import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet"
 import { 
   Dialog, 
   DialogContent, 
-  DialogTrigger,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription
+  DialogTrigger
 } from "@/components/ui/dialog"
 import { LotteryHeatmap } from "@/components/analytics/heatmap"
+import { TicketScanner } from "@/components/scanner/ticket-scanner"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
-  { name: "Ticket Scanner", href: "/scanner", icon: Scan },
+  { name: "Ticket Scanner", href: "#scanner", icon: Scan, isScanner: true },
   { name: "Analytics", href: "/analytics", icon: BarChart3 },
   { name: "My Tickets", href: "/tickets", icon: Ticket },
   { name: "Alerts", href: "/alerts", icon: Bell },
@@ -43,12 +41,20 @@ const navItems = [
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const [isPwaInstallable, setIsPwaInstallable] = React.useState(false)
+  const [isScannerOpen, setIsScannerOpen] = React.useState(false)
 
   React.useEffect(() => {
     window.addEventListener('beforeinstallprompt', (e: any) => {
       e.preventDefault()
       setIsPwaInstallable(true)
     })
+
+    const handleOpenScanner = () => setIsScannerOpen(true)
+    window.addEventListener('open-scanner', handleOpenScanner)
+    
+    return () => {
+      window.removeEventListener('open-scanner', handleOpenScanner)
+    }
   }, [])
 
   const SidebarContent = () => (
@@ -61,20 +67,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </div>
       <ScrollArea className="flex-1 px-4">
         <nav className="space-y-2 py-4">
-          {navItems.map((item) => (
-            <Link key={item.name} href={item.href}>
-              <span className={cn(
-                "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
-                pathname === item.href 
-                  ? "bg-primary text-primary-foreground shadow-lg" 
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
-              )}>
-                <item.icon className="w-5 h-5" />
-                {item.name}
-                {pathname === item.href && <ChevronRight className="ml-auto w-4 h-4 opacity-70" />}
-              </span>
-            </Link>
-          ))}
+          {navItems.map((item) => {
+            if (item.isScanner) {
+              return (
+                <button 
+                  key={item.name} 
+                  onClick={() => setIsScannerOpen(true)}
+                  className={cn(
+                    "w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-left",
+                    isScannerOpen 
+                      ? "bg-primary text-primary-foreground shadow-lg" 
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  <item.icon className="w-5 h-5" />
+                  {item.name}
+                </button>
+              )
+            }
+            return (
+              <Link key={item.name} href={item.href}>
+                <span className={cn(
+                  "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                  pathname === item.href 
+                    ? "bg-primary text-primary-foreground shadow-lg" 
+                    : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                )}>
+                  <item.icon className="w-5 h-5" />
+                  {item.name}
+                  {pathname === item.href && <ChevronRight className="ml-auto w-4 h-4 opacity-70" />}
+                </span>
+              </Link>
+            )
+          })}
         </nav>
 
         {/* Tools Section */}
@@ -144,16 +169,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <div className="w-6 h-6 rounded bg-primary flex items-center justify-center text-white text-xs">L</div>
             <span>Lottoping</span>
           </div>
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button variant="ghost" size="icon">
-                <Menu className="w-6 h-6" />
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="p-0 w-64">
-              <SidebarContent />
-            </SheetContent>
-          </Sheet>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="icon" onClick={() => setIsScannerOpen(true)}>
+              <Scan className="w-5 h-5 text-primary" />
+            </Button>
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="w-6 h-6" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="left" className="p-0 w-64">
+                <SidebarContent />
+              </SheetContent>
+            </Sheet>
+          </div>
         </header>
 
         {/* Page Area */}
@@ -161,6 +191,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {children}
         </div>
       </main>
+
+      {/* Global Slide-up Scanner Sheet */}
+      <Sheet open={isScannerOpen} onOpenChange={setIsScannerOpen}>
+        <SheetContent 
+          side="bottom" 
+          className="h-[92vh] sm:h-[85vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] overflow-hidden focus:outline-none"
+        >
+          <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-3 mb-1" />
+          <ScrollArea className="h-full">
+            <div className="p-4 md:p-8">
+              <TicketScanner onClose={() => setIsScannerOpen(false)} />
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
     </div>
   )
 }

@@ -1,4 +1,6 @@
 
+"use client"
+
 import { AppShell } from "@/components/layout/app-shell"
 import { LiveResults } from "@/components/dashboard/live-results"
 import { LotteryHeatmap } from "@/components/analytics/heatmap"
@@ -6,15 +8,17 @@ import { TrendsChart } from "@/components/analytics/trends-chart"
 import { Button } from "@/components/ui/button"
 import { 
   CirclePlus, 
-  ArrowRight, 
   Wallet, 
   ShieldCheck, 
   Zap,
   TrendingUp
 } from "lucide-react"
-import Link from "next/link"
 
 export default function DashboardPage() {
+  const handleOpenScanner = () => {
+    window.dispatchEvent(new CustomEvent('open-scanner'));
+  };
+
   return (
     <AppShell>
       <div className="space-y-8 pb-12">
@@ -31,12 +35,10 @@ export default function DashboardPage() {
               <Wallet className="mr-2 h-4 w-4" />
               Manage Funds
             </Button>
-            <Link href="/scanner">
-              <Button className="shadow-lg shadow-primary/20 font-bold">
-                <CirclePlus className="mr-2 h-4 w-4" />
-                Scan New Ticket
-              </Button>
-            </Link>
+            <Button onClick={handleOpenScanner} className="shadow-lg shadow-primary/20 font-bold">
+              <CirclePlus className="mr-2 h-4 w-4" />
+              Scan New Ticket
+            </Button>
           </div>
         </div>
 
@@ -47,9 +49,6 @@ export default function DashboardPage() {
               <Zap className="w-5 h-5 text-secondary" />
               Real-Time Results
             </h2>
-            <Button variant="link" className="text-primary font-bold">
-              All Results <ArrowRight className="ml-1 w-4 h-4" />
-            </Button>
           </div>
           <LiveResults />
         </section>
@@ -83,7 +82,6 @@ export default function DashboardPage() {
               </div>
             </div>
           </div>
-          {/* Abstract blobs */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-secondary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-3xl" />
           <div className="absolute bottom-0 left-0 w-32 h-32 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-2xl" />
         </section>
