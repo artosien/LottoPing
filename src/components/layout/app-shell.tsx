@@ -102,8 +102,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-card border-r">
       <div className="p-6">
-        <div className="flex items-center gap-3 font-headline font-bold text-2xl text-primary">
-          <div className="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">L</div>
+        <div className="flex items-center gap-3 font-headline font-black text-2xl text-primary">
+          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/30">L</div>
           <span>Lottoping</span>
         </div>
       </div>
@@ -220,17 +220,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Desktop Sidebar */}
-      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50">
+      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-2xl">
         <SidebarContent />
       </aside>
 
       {/* Main Content */}
-      <main className="flex-1 md:pl-64 flex flex-col min-h-screen">
+      <main className="flex-1 md:pl-64 flex flex-col min-h-screen w-full">
         {/* Animated Banner */}
         <AnimatedBanner />
 
         {/* Mobile Header */}
-        <header className="md:hidden flex items-center justify-between p-4 bg-card border-b sticky top-0 z-40 shadow-sm">
+        <header className="md:hidden flex items-center justify-between p-4 bg-card border-b sticky top-0 z-40 shadow-sm backdrop-blur-md bg-white/90">
           <div className="flex items-center gap-2.5 font-headline font-black text-xl text-primary">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm shadow-md shadow-primary/20">L</div>
             <span>Lottoping</span>
@@ -266,10 +266,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {showScrollTop && (
         <Button
           onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full shadow-2xl animate-in fade-in slide-in-from-bottom-4 transition-all hover:scale-110 active:scale-95 bg-primary/90 backdrop-blur-sm border-2 border-white/20"
+          className="fixed bottom-6 right-6 z-40 w-14 h-14 rounded-full shadow-[0_15px_30px_-5px_rgba(103,58,183,0.3)] animate-in fade-in slide-in-from-bottom-8 transition-all hover:scale-110 active:scale-95 bg-primary backdrop-blur-sm border-2 border-white/20 text-white"
           size="icon"
         >
-          <ArrowUp className="w-6 h-6" />
+          <ArrowUp className="w-7 h-7" />
         </Button>
       )}
 
