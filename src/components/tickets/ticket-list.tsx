@@ -2,21 +2,22 @@
 "use client"
 
 import * as React from "react"
-import { Search, Filter, ArrowRight, CheckCircle2, Clock, Ticket, Plus, Dices } from "lucide-react"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
+import { Search, Filter, ArrowRight, CheckCircle2, Clock, Ticket, Plus, Dices, X } from "lucide-react"
+import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-} from "@/components/ui/dialog"
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+  SheetFooter,
+  SheetClose,
+} from "@/components/ui/sheet"
 import {
   Select,
   SelectContent,
@@ -64,7 +65,7 @@ const formSchema = z.object({
 export function TicketList() {
   const { toast } = useToast()
   const [tickets, setTickets] = React.useState(INITIAL_TICKETS)
-  const [open, setOpen] = React.useState(false)
+  const [isOpen, setIsOpen] = React.useState(false)
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -90,7 +91,7 @@ export function TicketList() {
     }
 
     setTickets([newTicket, ...tickets])
-    setOpen(false)
+    setIsOpen(false)
     form.reset()
     
     toast({
@@ -128,95 +129,107 @@ export function TicketList() {
             Filters
           </Button>
           
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
+          <Sheet open={isOpen} onOpenChange={setIsOpen}>
+            <SheetTrigger asChild>
               <Button className="flex-2 shadow-lg shadow-primary/20 font-black h-12 rounded-xl text-xs uppercase tracking-widest bg-primary text-white hover:bg-primary/90">
                 <Plus className="mr-2 h-4 w-4" />
                 New Entry
               </Button>
-            </DialogTrigger>
-            <DialogContent className="sm:max-w-[425px] rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-background">
-              <DialogHeader className="p-8 pb-4 bg-primary text-white">
-                <DialogTitle className="text-2xl font-black tracking-tight">Add New Entry</DialogTitle>
-                <DialogDescription className="text-white/70 font-medium">
-                  Select your draw and enter your lucky numbers.
-                </DialogDescription>
-              </DialogHeader>
-              <div className="p-8">
-                <Form {...form}>
-                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                    <FormField
-                      control={form.control}
-                      name="game"
-                      render={({ field }) => (
-                        <FormItem>
-                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Select Lotto Type</FormLabel>
-                          <Select onValueChange={field.onChange} defaultValue={field.value}>
-                            <FormControl>
-                              <SelectTrigger className="h-12 rounded-xl border-primary/10 bg-muted/30 font-bold">
-                                <SelectValue placeholder="Select a game" />
-                              </SelectTrigger>
-                            </FormControl>
-                            <SelectContent className="rounded-2xl border-primary/10">
-                              {LOTTO_GAMES.map(game => (
-                                <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-3">
-                                  {game.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                          <FormMessage />
-                        </FormItem>
-                      )}
-                    />
+            </SheetTrigger>
+            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-2xl focus:outline-none">
+              <div className="h-full flex flex-col bg-background">
+                <SheetHeader className="p-8 pb-8 bg-primary text-white relative">
+                  <SheetClose className="absolute right-6 top-6 text-white/50 hover:text-white transition-colors">
+                    <X className="w-6 h-6" />
+                  </SheetClose>
+                  <SheetTitle className="text-2xl font-black tracking-tight text-white">Create New Entry</SheetTitle>
+                  <SheetDescription className="text-white/70 font-medium">
+                    Select your draw type and choose your numbers manually or use Quick Pick.
+                  </SheetDescription>
+                </SheetHeader>
+                
+                <div className="flex-1 p-8 space-y-8">
+                  <Form {...form}>
+                    <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+                      <FormField
+                        control={form.control}
+                        name="game"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Lotto Game Type</FormLabel>
+                            <Select onValueChange={field.onChange} defaultValue={field.value}>
+                              <FormControl>
+                                <SelectTrigger className="h-14 rounded-2xl border-primary/10 bg-muted/30 font-bold text-base">
+                                  <SelectValue placeholder="Select a game" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent className="rounded-[2rem] border-primary/10">
+                                {LOTTO_GAMES.map(game => (
+                                  <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-4 text-base">
+                                    {game.name}
+                                  </SelectItem>
+                                ))}
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
 
-                    <div className="space-y-3">
-                      <div className="flex items-center justify-between">
-                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Enter 6 Numbers</FormLabel>
-                        <Button 
-                          type="button" 
-                          variant="ghost" 
-                          size="sm" 
-                          onClick={handleQuickPick}
-                          className="h-7 text-[9px] font-black uppercase tracking-widest text-primary hover:bg-primary/5"
-                        >
-                          <Dices className="w-3 h-3 mr-1" /> Quick Pick
+                      <div className="space-y-4">
+                        <div className="flex items-center justify-between">
+                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Chosen Numbers</FormLabel>
+                          <Button 
+                            type="button" 
+                            variant="ghost" 
+                            size="sm" 
+                            onClick={handleQuickPick}
+                            className="h-8 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-full px-4"
+                          >
+                            <Dices className="w-3.5 h-3.5 mr-2" /> Quick Pick
+                          </Button>
+                        </div>
+                        <div className="grid grid-cols-3 gap-4">
+                          {["n1", "n2", "n3", "n4", "n5", "n6"].map((name) => (
+                            <FormField
+                              key={name}
+                              control={form.control}
+                              name={name as any}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormControl>
+                                    <div className="relative">
+                                      <Input 
+                                        {...field} 
+                                        className="h-16 w-full text-center font-black text-2xl p-0 rounded-2xl border-primary/10 bg-muted/30 focus-visible:ring-primary shadow-inner"
+                                        maxLength={2}
+                                        placeholder="00"
+                                      />
+                                      <div className="absolute top-1 right-1.5 w-1.5 h-1.5 rounded-full bg-primary/10" />
+                                    </div>
+                                  </FormControl>
+                                </FormItem>
+                              )}
+                            />
+                          ))}
+                        </div>
+                        <FormMessage className="text-[10px] font-bold text-center" />
+                      </div>
+
+                      <div className="pt-8">
+                        <Button type="submit" className="w-full h-16 rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-95">
+                          Add Ticket to Wallet
                         </Button>
+                        <p className="text-[9px] text-center text-muted-foreground mt-4 uppercase tracking-widest font-bold">
+                          Encrypted Verification Active
+                        </p>
                       </div>
-                      <div className="grid grid-cols-6 gap-2">
-                        {["n1", "n2", "n3", "n4", "n5", "n6"].map((name, i) => (
-                          <FormField
-                            key={name}
-                            control={form.control}
-                            name={name as any}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <Input 
-                                    {...field} 
-                                    className="h-12 w-full text-center font-black text-lg p-0 rounded-xl border-primary/10 bg-muted/30 focus-visible:ring-primary"
-                                    maxLength={2}
-                                    placeholder="?"
-                                  />
-                                </FormControl>
-                              </FormItem>
-                            )}
-                          />
-                        ))}
-                      </div>
-                      <FormMessage className="text-[10px] font-bold" />
-                    </div>
-
-                    <DialogFooter className="pt-4">
-                      <Button type="submit" className="w-full h-14 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
-                        Confirm & Add Entry
-                      </Button>
-                    </DialogFooter>
-                  </form>
-                </Form>
+                    </form>
+                  </Form>
+                </div>
               </div>
-            </DialogContent>
-          </Dialog>
+            </SheetContent>
+          </Sheet>
         </div>
       </div>
 
