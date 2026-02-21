@@ -1,11 +1,19 @@
 "use client"
 
 import * as React from "react"
-import { Play, Pause, Volume2, Maximize, Tv, RefreshCcw, Radio } from "lucide-react"
+import { Play, Pause, Volume2, Maximize, Tv, RefreshCcw, Radio, Info } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
 
 export function LiveBroadcast() {
+  const [isLive, setIsLive] = React.useState(true);
+  
+  // Official PCSO YouTube Channel ID would go here. 
+  // Using a placeholder live stream URL pattern.
+  const PCSO_CHANNEL_ID = "UCG_T7W_L-KjC0_vN_vA"; // Example ID
+  const embedUrl = `https://www.youtube.com/embed/live_stream?channel=${PCSO_CHANNEL_ID}&autoplay=1&mute=1`;
+
   return (
     <div className="space-y-8 pb-12">
       <div className="flex items-center justify-between">
@@ -18,84 +26,82 @@ export function LiveBroadcast() {
             <p className="text-sm text-muted-foreground">Official PCSO Broadcast Studio</p>
           </div>
         </div>
-        <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/5">
-          <Tv className="w-5 h-5 text-muted-foreground" />
-        </Button>
+        <div className="flex items-center gap-2">
+           <Badge variant="outline" className="border-green-200 text-green-600 bg-green-50 animate-pulse">
+            Signal Connected
+          </Badge>
+        </div>
       </div>
 
-      {/* Media Player UI */}
+      {/* Media Player UI with YouTube Embed */}
       <div className="relative aspect-video bg-black rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
-        <img 
-          src="https://picsum.photos/seed/pcso-live-broadcast/1280/720" 
-          alt="Live PCSO Broadcast"
-          className="w-full h-full object-cover opacity-60"
-        />
+        <iframe
+          src={embedUrl}
+          title="PCSO Live Draw"
+          className="w-full h-full border-none"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+        ></iframe>
         
-        {/* Live Indicator Overlay */}
-        <div className="absolute top-6 left-6 flex items-center gap-2">
-          <Badge className="bg-red-600 text-white border-none px-3 py-1 font-black animate-pulse text-[10px] tracking-widest uppercase">LIVE</Badge>
-          <div className="px-3 py-1 rounded-full bg-black/40 backdrop-blur-md text-[10px] font-bold text-white/80 border border-white/10">
-            12,482 Watching
-          </div>
-        </div>
-
-        {/* Central Play Button */}
-        <div className="absolute inset-0 flex items-center justify-center">
-          <Button variant="ghost" size="icon" className="w-20 h-20 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white hover:bg-white/20 transition-all hover:scale-110 active:scale-95 shadow-2xl group-hover:bg-white/30">
-            <Play className="w-10 h-10 fill-white ml-1.5" />
-          </Button>
-        </div>
-
-        {/* Player Controls Bar */}
-        <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex items-end pb-4 px-8 opacity-0 group-hover:opacity-100 transition-opacity">
-          <div className="flex items-center justify-between w-full">
-            <div className="flex items-center gap-6 text-white">
-               <Pause className="w-5 h-5 cursor-pointer hover:text-red-400 transition-colors" />
-               <Volume2 className="w-5 h-5 cursor-pointer hover:text-red-400 transition-colors" />
-               <span className="text-[10px] font-black font-code tracking-widest text-white/70">DRAW_SESSION_2026_02_21</span>
-            </div>
-            <Maximize className="w-5 h-5 text-white cursor-pointer hover:scale-110 transition-transform" />
+        {/* Overlay when not active or loading */}
+        <div className="absolute top-6 left-6 flex items-center gap-2 pointer-events-none">
+          <Badge className="bg-red-600 text-white border-none px-3 py-1 font-black animate-pulse text-[10px] tracking-widest uppercase shadow-lg">
+            LIVE
+          </Badge>
+          <div className="px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-[10px] font-bold text-white border border-white/10 shadow-lg">
+            Direct from Studio
           </div>
         </div>
       </div>
 
-      {/* Broadcast Info */}
+      {/* Broadcast Info Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-6 rounded-[2rem] bg-primary/5 border border-primary/10 space-y-3">
-          <div className="flex items-center justify-between">
-            <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">Next Major Draw</p>
-            <Badge variant="outline" className="border-primary/20 text-primary bg-white text-[9px] font-bold">In 3h 12m</Badge>
-          </div>
-          <div>
-            <p className="text-xl font-black text-foreground">Ultra Lotto 6/58</p>
-            <p className="text-xs text-muted-foreground mt-0.5 font-medium italic">Estimated Jackpot: ₱120.5M</p>
-          </div>
-        </div>
-        
-        <div className="p-6 rounded-[2rem] bg-secondary/5 border border-secondary/10 space-y-3">
-          <div className="flex items-center justify-between">
-            <p className="text-[10px] font-black text-secondary uppercase tracking-[0.2em]">Broadcast Status</p>
-            <div className="flex items-center gap-1.5">
-              <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-              <span className="text-[9px] font-bold text-green-600 uppercase">Signal Strong</span>
+        <Card className="rounded-[2rem] bg-primary/5 border-primary/10 shadow-none">
+          <CardContent className="p-6 space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">Next Major Draw</p>
+              <Badge variant="outline" className="border-primary/20 text-primary bg-white text-[9px] font-bold">Today 9:00 PM</Badge>
             </div>
-          </div>
-          <div>
-            <p className="text-xl font-black text-foreground">Studio Manila 7</p>
-            <p className="text-xs text-muted-foreground mt-0.5 font-medium">Synced with PCSO Central Data</p>
-          </div>
-        </div>
+            <div>
+              <p className="text-xl font-black text-foreground">Ultra Lotto 6/58</p>
+              <p className="text-xs text-muted-foreground mt-0.5 font-medium italic">Estimated Jackpot: ₱120.5M</p>
+            </div>
+          </CardContent>
+        </Card>
+        
+        <Card className="rounded-[2rem] bg-secondary/5 border-secondary/10 shadow-none">
+          <CardContent className="p-6 space-y-3">
+            <div className="flex items-center justify-between">
+              <p className="text-[10px] font-black text-secondary uppercase tracking-[0.2em]">Current Status</p>
+              <div className="flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                <span className="text-[9px] font-bold text-green-600 uppercase tracking-widest">Broadcasting</span>
+              </div>
+            </div>
+            <div>
+              <p className="text-xl font-black text-foreground">PCSO Studio Manila</p>
+              <p className="text-xs text-muted-foreground mt-0.5 font-medium">Daily Draw Results Stream</p>
+            </div>
+          </CardContent>
+        </Card>
       </div>
 
       {/* Interaction Actions */}
       <div className="flex flex-col sm:flex-row gap-4 pt-4">
         <Button className="flex-1 h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black uppercase tracking-widest text-xs shadow-xl shadow-primary/20 gap-2">
           <RefreshCcw className="w-4 h-4" />
-          Reconnect Signal
+          Refresh Stream
         </Button>
-        <Button variant="outline" className="flex-1 h-14 rounded-2xl border-primary/10 font-black uppercase tracking-widest text-xs">
-          View Previous Broadcasts
+        <Button variant="outline" className="flex-1 h-14 rounded-2xl border-primary/10 font-black uppercase tracking-widest text-xs hover:bg-primary/5">
+          View Draw Results History
         </Button>
+      </div>
+
+      <div className="flex items-start gap-3 p-4 rounded-2xl bg-muted/30 border border-dashed text-muted-foreground">
+        <Info className="w-5 h-5 mt-0.5 shrink-0" />
+        <p className="text-[10px] leading-relaxed">
+          The live broadcast is provided by the Philippine Charity Sweepstakes Office. Streaming times are usually at 2:00 PM, 5:00 PM, and 9:00 PM daily.
+        </p>
       </div>
     </div>
   )
