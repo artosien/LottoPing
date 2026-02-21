@@ -12,12 +12,18 @@ import {
   Wallet, 
   ShieldCheck, 
   Zap,
-  TrendingUp
+  TrendingUp,
+  Tv,
+  Radio
 } from "lucide-react"
 
 export default function DashboardPage() {
   const handleOpenScanner = () => {
     window.dispatchEvent(new CustomEvent('open-scanner'));
+  };
+
+  const handleOpenLive = () => {
+    window.dispatchEvent(new CustomEvent('open-live'));
   };
 
   const heroImage = PlaceHolderImages.find(img => img.id === 'lottery-hero');
@@ -65,13 +71,22 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {/* Real-Time Results */}
+        {/* Real-Time Results Section */}
         <section className="space-y-4">
-          <div className="flex items-center justify-between">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <h2 className="text-lg md:text-xl font-bold flex items-center gap-2">
               <Zap className="w-5 h-5 text-secondary" />
               Real-Time PCSO Results
             </h2>
+            <Button 
+              onClick={handleOpenLive}
+              className="bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-200 h-10 px-6 rounded-xl font-black text-[10px] tracking-widest uppercase group relative overflow-hidden"
+            >
+              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
+              <Radio className="mr-2 h-4 w-4 animate-pulse" />
+              Watch Live Draw
+              <span className="ml-2 w-1.5 h-1.5 rounded-full bg-white animate-ping" />
+            </Button>
           </div>
           <LiveResults />
         </section>

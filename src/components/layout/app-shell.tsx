@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -15,7 +14,8 @@ import {
   Wrench,
   Maximize2,
   X,
-  ArrowUp
+  ArrowUp,
+  Tv
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -34,9 +34,11 @@ import { TicketScanner } from "@/components/scanner/ticket-scanner"
 import { UserBehaviorDashboard } from "@/components/analytics/user-behavior-dashboard"
 import { TicketList } from "@/components/tickets/ticket-list"
 import { DrawAlerts } from "@/components/alerts/draw-alerts"
+import { LiveBroadcast } from "@/components/live/live-broadcast"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
+  { name: "Watch Live", href: "#live", icon: Tv, isLive: true },
   { name: "Scanner", href: "#scanner", icon: Scan, isScanner: true },
   { name: "Analytics", href: "#analytics", icon: BarChart3, isAnalytics: true },
   { name: "My Tickets", href: "#tickets", icon: Ticket, isTickets: true },
@@ -50,6 +52,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isAnalyticsOpen, setIsAnalyticsOpen] = React.useState(false)
   const [isTicketsOpen, setIsTicketsOpen] = React.useState(false)
   const [isAlertsOpen, setIsAlertsOpen] = React.useState(false)
+  const [isLiveOpen, setIsLiveOpen] = React.useState(false)
   const [showScrollTop, setShowScrollTop] = React.useState(false)
 
   React.useEffect(() => {
@@ -62,11 +65,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const handleOpenAnalytics = () => setIsAnalyticsOpen(true)
     const handleOpenTickets = () => setIsTicketsOpen(true)
     const handleOpenAlerts = () => setIsAlertsOpen(true)
+    const handleOpenLive = () => setIsLiveOpen(true)
     
     window.addEventListener('open-scanner', handleOpenScanner)
     window.addEventListener('open-analytics', handleOpenAnalytics)
     window.addEventListener('open-tickets', handleOpenTickets)
     window.addEventListener('open-alerts', handleOpenAlerts)
+    window.addEventListener('open-live', handleOpenLive)
 
     const handleScroll = () => {
       if (window.scrollY > 400) {
@@ -83,6 +88,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       window.removeEventListener('open-analytics', handleOpenAnalytics)
       window.removeEventListener('open-tickets', handleOpenTickets)
       window.removeEventListener('open-alerts', handleOpenAlerts)
+      window.removeEventListener('open-live', handleOpenLive)
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
@@ -106,22 +112,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                            (item.isAnalytics && isAnalyticsOpen) || 
                            (item.isTickets && isTicketsOpen) ||
                            (item.isAlerts && isAlertsOpen) ||
-                           (pathname === item.href && !item.isScanner && !item.isAnalytics && !item.isTickets && !item.isAlerts)
+                           (item.isLive && isLiveOpen) ||
+                           (pathname === item.href && !item.isScanner && !item.isAnalytics && !item.isTickets && !item.isAlerts && !item.isLive)
 
             const handleClick = () => {
               if (item.isScanner) setIsScannerOpen(true)
               else if (item.isAnalytics) setIsAnalyticsOpen(true)
               else if (item.isTickets) setIsTicketsOpen(true)
               else if (item.isAlerts) setIsAlertsOpen(true)
+              else if (item.isLive) setIsLiveOpen(true)
             }
 
-            if (item.isScanner || item.isAnalytics || item.isTickets || item.isAlerts) {
+            if (item.isScanner || item.isAnalytics || item.isTickets || item.isAlerts || item.isLive) {
               return (
                 <button 
                   key={item.name} 
                   onClick={handleClick}
                   className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all text-left group",
+                    "w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all text-left group relative",
                     isActive 
                       ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
                       : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
@@ -129,6 +137,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 >
                   <item.icon className={cn("w-5 h-5", isActive ? "text-white" : "text-muted-foreground group-hover:text-primary")} />
                   {item.name}
+                  {item.isLive && (
+                    <span className="absolute right-4 top-1/2 -translate-y-1/2 w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+                  )}
                 </button>
               )
             }
@@ -220,8 +231,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span>Lottoping</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Button variant="ghost" size="icon" className="rounded-full h-10 w-10" onClick={() => setIsAlertsOpen(true)}>
-              <Bell className="w-5 h-5 text-primary" />
+            <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 relative" onClick={() => setIsLiveOpen(true)}>
+              <Tv className="w-5 h-5 text-primary" />
+              <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-red-500 animate-pulse border-2 border-white" />
             </Button>
             <Sheet>
               <SheetTrigger asChild>
@@ -255,6 +267,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <ArrowUp className="w-6 h-6" />
         </Button>
       )}
+
+      {/* Global Slide-up Live Broadcast Sheet */}
+      <Sheet open={isLiveOpen} onOpenChange={setIsLiveOpen}>
+        <SheetContent 
+          side="bottom" 
+          className="h-[92vh] sm:h-[88vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden focus:outline-none"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Live Broadcast</SheetTitle>
+          </SheetHeader>
+          <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
+          <ScrollArea className="h-full">
+            <div className="p-4 md:p-10 max-w-5xl mx-auto">
+              <LiveBroadcast />
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
 
       {/* Global Slide-up Scanner Sheet */}
       <Sheet open={isScannerOpen} onOpenChange={setIsScannerOpen}>
