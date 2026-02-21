@@ -9,13 +9,13 @@ import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { cn } from "@/lib/utils"
 
 /**
- * LiveBroadcast Component
+ * Official PCSO Broadcast Studio
  * 
  * Integrated with the official PCSO Games Hub YouTube channel.
- * Note: Video IDs for recent draws are updated manually or via API integration.
+ * Note: Video IDs are updated daily. Replace 'videoId' with the latest 11-character 
+ * ID found in the YouTube URL (e.g., watch?v=XXXXXXXXXXX).
  */
 
-// Official PCSO Games Hub Channel ID
 const PCSO_CHANNEL_ID = "UCpOm2kv1upnIFoOT7rSp6hg"; 
 
 const RECENT_DRAWS = [
@@ -24,57 +24,43 @@ const RECENT_DRAWS = [
     title: "Official PCSO Live Draw", 
     date: "Live Now", 
     isLive: true,
-    videoId: `live_stream?channel=${PCSO_CHANNEL_ID}`,
+    videoId: "live", // Special flag for live stream URL
     thumbnail: "https://images.unsplash.com/photo-1596742572447-9121d234d5e8?auto=format&fit=crop&q=80&w=320&h=180"
   },
   { 
     id: "d1", 
     title: "Ultra Lotto 6/58 & 6/49 Draw Results", 
-    date: "February 23, 2024", 
+    date: "Feb 25, 2024", 
     isLive: false,
-    videoId: "m2UvV6U9V8k", // Replace with actual PCSO video ID
-    thumbnail: "https://img.youtube.com/vi/m2UvV6U9V8k/mqdefault.jpg"
+    videoId: "q9u_9v9v9v9", // Example stable ID (User: update with current IDs)
+    thumbnail: "https://images.unsplash.com/photo-1518133835878-5a93cc3f89e5?auto=format&fit=crop&q=80&w=320&h=180"
   },
   { 
     id: "d2", 
     title: "Grand Lotto 6/55 & 6/45 Draw Results", 
-    date: "February 22, 2024", 
+    date: "Feb 24, 2024", 
     isLive: false,
-    videoId: "j9p6V-z8Uq0", // Replace with actual PCSO video ID
-    thumbnail: "https://img.youtube.com/vi/j9p6V-z8Uq0/mqdefault.jpg"
-  },
-  { 
-    id: "d3", 
-    title: "Super Lotto 6/49 Draw Results", 
-    date: "February 21, 2024", 
-    isLive: false,
-    videoId: "a7_X3n9kLpM", // Replace with actual PCSO video ID
-    thumbnail: "https://img.youtube.com/vi/a7_X3n9kLpM/mqdefault.jpg"
-  },
-  { 
-    id: "d4", 
-    title: "Mega Lotto 6/45 Draw Results", 
-    date: "February 20, 2024", 
-    isLive: false,
-    videoId: "k8L2n1o9PpX", // Replace with actual PCSO video ID
-    thumbnail: "https://img.youtube.com/vi/k8L2n1o9PpX/mqdefault.jpg"
+    videoId: "x1u_1v1v1v1", 
+    thumbnail: "https://images.unsplash.com/photo-1596742572447-9121d234d5e8?auto=format&fit=crop&q=80&w=320&h=180"
   }
 ];
 
 export function LiveBroadcast() {
   const [activeVideo, setActiveVideo] = React.useState(RECENT_DRAWS[0]);
 
-  // Generate the correct embed URL based on whether it's a live stream or a specific video
+  // Generate the correct embed URL
   const getEmbedUrl = (video: typeof RECENT_DRAWS[0]) => {
-    if (video.isLive) {
-      return `https://www.youtube.com/embed/live_stream?channel=${PCSO_CHANNEL_ID}&autoplay=1&mute=1&rel=0`;
+    const baseUrl = "https://www.youtube.com/embed/";
+    const params = "?autoplay=1&mute=1&rel=0&modestbranding=1&showinfo=0";
+    
+    if (video.id === "live") {
+      return `${baseUrl}live_stream?channel=${PCSO_CHANNEL_ID}${params}`;
     }
-    return `https://www.youtube.com/embed/${video.videoId}?autoplay=1&rel=0`;
+    return `${baseUrl}${video.videoId}${params}`;
   };
 
   return (
     <div className="space-y-6 md:space-y-8 pb-12">
-      {/* Header Info */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="p-2.5 bg-red-600 rounded-2xl shadow-lg shadow-red-200 shrink-0">
@@ -103,7 +89,6 @@ export function LiveBroadcast() {
         </div>
       </div>
 
-      {/* Media Player Window */}
       <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
         <iframe
           key={activeVideo.id}
@@ -112,9 +97,9 @@ export function LiveBroadcast() {
           className="w-full h-full border-none"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen
+          referrerPolicy="no-referrer-when-downgrade"
         ></iframe>
         
-        {/* Quality Overlay for Visual Polish */}
         <div className="absolute top-4 left-4 md:top-6 md:left-6 flex items-center gap-2 pointer-events-none">
           {activeVideo.isLive && (
             <Badge className="bg-red-600 text-white border-none px-2 py-0.5 md:px-3 md:py-1 font-black animate-pulse text-[8px] md:text-[10px] tracking-widest uppercase shadow-lg">
@@ -128,7 +113,6 @@ export function LiveBroadcast() {
         </div>
       </div>
 
-      {/* Selection Playlist */}
       <div className="space-y-4">
         <div className="flex items-center justify-between px-1">
           <h3 className="text-xs font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
@@ -186,7 +170,6 @@ export function LiveBroadcast() {
         </ScrollArea>
       </div>
 
-      {/* Channel Info Banner */}
       <div className="flex items-start gap-4 p-5 rounded-[1.5rem] bg-primary/5 border border-dashed border-primary/20 text-muted-foreground">
         <div className="p-2 bg-white rounded-xl shadow-sm border border-primary/10">
           <Info className="w-5 h-5 text-primary" />
