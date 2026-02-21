@@ -16,7 +16,7 @@ import { Card, CardContent } from "@/components/ui/card"
  * The embed URL pattern 'live_stream?channel=[ID]' automatically 
  * picks up the active live broadcast from that channel.
  */
-const PCSO_CHANNEL_ID = "UCG_T7W_L-KjC0_vN_vA"; // Official PCSO Games Hub ID placeholder
+const PCSO_CHANNEL_ID = "UCpOm2kv1upnIFoOT7rSp6hg"; // Official PCSO Games Hub ID placeholder
 
 export function LiveBroadcast() {
   const embedUrl = `https://www.youtube.com/embed/live_stream?channel=${PCSO_CHANNEL_ID}&autoplay=1&mute=1`;

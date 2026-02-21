@@ -2,20 +2,119 @@
 "use client"
 
 import * as React from "react"
-import { Search, Filter, ArrowRight, CheckCircle2, Clock, Ticket } from "lucide-react"
-import { Card, CardContent } from "@/components/ui/card"
+import { Search, Filter, ArrowRight, CheckCircle2, Clock, Ticket, Plus, Dices } from "lucide-react"
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+} from "@/components/ui/dialog"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { useToast } from "@/hooks/use-toast"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { useForm } from "react-hook-form"
+import * as z from "zod"
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form"
 
-const SAVED_TICKETS = [
-  { id: "PB-9421", game: "Ultra Lotto 6/58", numbers: [8, 15, 22, 39, 45], bonus: 52, status: "Verified", date: "Oct 24, 2023" },
-  { id: "MM-3829", game: "Grand Lotto 6/55", numbers: [3, 11, 28, 33, 41], bonus: 54, status: "Pending", date: "Oct 25, 2023" },
-  { id: "EM-2210", game: "Super Lotto 6/49", numbers: [5, 12, 21, 30, 38], bonus: 44, status: "Verified", date: "Oct 22, 2023" },
+const LOTTO_GAMES = [
+  { id: "642", name: "Lotto 6/42", max: 42 },
+  { id: "645", name: "Mega Lotto 6/45", max: 45 },
+  { id: "649", name: "Super Lotto 6/49", max: 49 },
+  { id: "655", name: "Grand Lotto 6/55", max: 55 },
+  { id: "658", name: "Ultra Lotto 6/58", max: 58 },
 ]
 
+const INITIAL_TICKETS = [
+  { id: "PB-9421", game: "Ultra Lotto 6/58", numbers: [8, 15, 22, 39, 45, 52], status: "Verified", date: "Oct 24, 2023" },
+  { id: "MM-3829", game: "Grand Lotto 6/55", numbers: [3, 11, 28, 33, 41, 54], status: "Pending", date: "Oct 25, 2023" },
+  { id: "EM-2210", game: "Super Lotto 6/49", numbers: [5, 12, 21, 30, 38, 44], status: "Verified", date: "Oct 22, 2023" },
+]
+
+const formSchema = z.object({
+  game: z.string().min(1, "Please select a game type."),
+  n1: z.string().min(1).max(2),
+  n2: z.string().min(1).max(2),
+  n3: z.string().min(1).max(2),
+  n4: z.string().min(1).max(2),
+  n5: z.string().min(1).max(2),
+  n6: z.string().min(1).max(2),
+})
+
 export function TicketList() {
+  const { toast } = useToast()
+  const [tickets, setTickets] = React.useState(INITIAL_TICKETS)
+  const [open, setOpen] = React.useState(false)
+
+  const form = useForm<z.infer<typeof formSchema>>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      game: "658",
+      n1: "", n2: "", n3: "", n4: "", n5: "", n6: "",
+    },
+  })
+
+  function onSubmit(values: z.infer<typeof formSchema>) {
+    const gameObj = LOTTO_GAMES.find(g => g.id === values.game)
+    const newNumbers = [
+      parseInt(values.n1), parseInt(values.n2), parseInt(values.n3),
+      parseInt(values.n4), parseInt(values.n5), parseInt(values.n6)
+    ].sort((a, b) => a - b)
+
+    const newTicket = {
+      id: `TX-${Math.floor(1000 + Math.random() * 9000)}`,
+      game: gameObj?.name || "Lotto",
+      numbers: newNumbers,
+      status: "Pending",
+      date: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+    }
+
+    setTickets([newTicket, ...tickets])
+    setOpen(false)
+    form.reset()
+    
+    toast({
+      title: "Entry Added Successfully!",
+      description: `Your ticket for ${newTicket.game} has been added to your wallet.`,
+    })
+  }
+
+  const handleQuickPick = () => {
+    const gameId = form.getValues("game")
+    const max = LOTTO_GAMES.find(g => g.id === gameId)?.max || 58
+    const nums = new Set<number>()
+    while(nums.size < 6) {
+      nums.add(Math.floor(Math.random() * max) + 1)
+    }
+    const sorted = Array.from(nums).sort((a, b) => a - b)
+    form.setValue("n1", sorted[0].toString())
+    form.setValue("n2", sorted[1].toString())
+    form.setValue("n3", sorted[2].toString())
+    form.setValue("n4", sorted[3].toString())
+    form.setValue("n5", sorted[4].toString())
+    form.setValue("n6", sorted[5].toString())
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3">
@@ -28,15 +127,101 @@ export function TicketList() {
             <Filter className="mr-2 h-4 w-4" />
             Filters
           </Button>
-          <Button className="flex-2 shadow-lg shadow-primary/20 font-black h-12 rounded-xl text-xs uppercase tracking-widest">
-            <Ticket className="mr-2 h-4 w-4" />
-            New Entry
-          </Button>
+          
+          <Dialog open={open} onOpenChange={setOpen}>
+            <DialogTrigger asChild>
+              <Button className="flex-2 shadow-lg shadow-primary/20 font-black h-12 rounded-xl text-xs uppercase tracking-widest bg-primary text-white hover:bg-primary/90">
+                <Plus className="mr-2 h-4 w-4" />
+                New Entry
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="sm:max-w-[425px] rounded-[2.5rem] border-none shadow-2xl p-0 overflow-hidden bg-background">
+              <DialogHeader className="p-8 pb-4 bg-primary text-white">
+                <DialogTitle className="text-2xl font-black tracking-tight">Add New Entry</DialogTitle>
+                <DialogDescription className="text-white/70 font-medium">
+                  Select your draw and enter your lucky numbers.
+                </DialogDescription>
+              </DialogHeader>
+              <div className="p-8">
+                <Form {...form}>
+                  <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
+                    <FormField
+                      control={form.control}
+                      name="game"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Select Lotto Type</FormLabel>
+                          <Select onValueChange={field.onChange} defaultValue={field.value}>
+                            <FormControl>
+                              <SelectTrigger className="h-12 rounded-xl border-primary/10 bg-muted/30 font-bold">
+                                <SelectValue placeholder="Select a game" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent className="rounded-2xl border-primary/10">
+                              {LOTTO_GAMES.map(game => (
+                                <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-3">
+                                  {game.name}
+                                </SelectItem>
+                              ))}
+                            </SelectContent>
+                          </Select>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Enter 6 Numbers</FormLabel>
+                        <Button 
+                          type="button" 
+                          variant="ghost" 
+                          size="sm" 
+                          onClick={handleQuickPick}
+                          className="h-7 text-[9px] font-black uppercase tracking-widest text-primary hover:bg-primary/5"
+                        >
+                          <Dices className="w-3 h-3 mr-1" /> Quick Pick
+                        </Button>
+                      </div>
+                      <div className="grid grid-cols-6 gap-2">
+                        {["n1", "n2", "n3", "n4", "n5", "n6"].map((name, i) => (
+                          <FormField
+                            key={name}
+                            control={form.control}
+                            name={name as any}
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormControl>
+                                  <Input 
+                                    {...field} 
+                                    className="h-12 w-full text-center font-black text-lg p-0 rounded-xl border-primary/10 bg-muted/30 focus-visible:ring-primary"
+                                    maxLength={2}
+                                    placeholder="?"
+                                  />
+                                </FormControl>
+                              </FormItem>
+                            )}
+                          />
+                        ))}
+                      </div>
+                      <FormMessage className="text-[10px] font-bold" />
+                    </div>
+
+                    <DialogFooter className="pt-4">
+                      <Button type="submit" className="w-full h-14 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+                        Confirm & Add Entry
+                      </Button>
+                    </DialogFooter>
+                  </form>
+                </Form>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </div>
 
       <div className="grid gap-4">
-        {SAVED_TICKETS.map((ticket) => (
+        {tickets.map((ticket) => (
           <Card key={ticket.id} className="border-none shadow-sm hover:shadow-md transition-all group bg-white overflow-hidden rounded-[2rem]">
             <CardContent className="p-0">
               <div className="flex flex-col">
@@ -66,12 +251,6 @@ export function TicketList() {
                         <span className="relative z-10">{n}</span>
                       </div>
                     ))}
-                    <div 
-                      className="w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm text-white relative overflow-hidden bg-secondary shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.3),inset_2px_2px_5px_rgba(255,255,255,0.4),0_6px_12px_-3px_rgba(0,0,0,0.2)]"
-                    >
-                      <div className="absolute top-[15%] left-[20%] w-[35%] h-[25%] bg-white/30 rounded-full blur-[1px]" />
-                      <span className="relative z-10">{ticket.bonus}</span>
-                    </div>
                   </div>
                   <Button variant="ghost" size="sm" className="w-full text-[10px] text-primary font-black uppercase tracking-widest hover:bg-primary/5 border border-primary/10 rounded-2xl py-6 transition-all">
                     Ticket Details <ArrowRight className="ml-2 w-3.5 h-3.5" />
