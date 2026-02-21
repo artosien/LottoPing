@@ -20,7 +20,8 @@ import {
   BrainCircuit,
   Sparkles,
   ShieldAlert,
-  Lock
+  Lock,
+  Scale
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -44,6 +45,7 @@ import { LiveBroadcast } from "@/components/live/live-broadcast"
 import { AnimatedBanner } from "@/components/layout/animated-banner"
 import { AboutContent } from "@/components/about/about-content"
 import { PrivacyContent } from "@/components/legal/privacy-content"
+import { TermsContent } from "@/components/legal/terms-content"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -65,6 +67,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isLiveOpen, setIsLiveOpen] = React.useState(false)
   const [isAboutOpen, setIsAboutOpen] = React.useState(false)
   const [isPrivacyOpen, setIsPrivacyOpen] = React.useState(false)
+  const [isTermsOpen, setIsTermsOpen] = React.useState(false)
   const [showScrollTop, setShowScrollTop] = React.useState(false)
 
   React.useEffect(() => {
@@ -80,6 +83,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const handleOpenLive = () => setIsLiveOpen(true)
     const handleOpenAbout = () => setIsAboutOpen(true)
     const handleOpenPrivacy = () => setIsPrivacyOpen(true)
+    const handleOpenTerms = () => setIsTermsOpen(true)
     
     window.addEventListener('open-scanner', handleOpenScanner)
     window.addEventListener('open-analytics', handleOpenAnalytics)
@@ -88,6 +92,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener('open-live', handleOpenLive)
     window.addEventListener('open-about', handleOpenAbout)
     window.addEventListener('open-privacy', handleOpenPrivacy)
+    window.addEventListener('open-terms', handleOpenTerms)
 
     const handleScroll = () => {
       if (window.scrollY > 400) {
@@ -107,6 +112,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       window.removeEventListener('open-live', handleOpenLive)
       window.removeEventListener('open-about', handleOpenAbout)
       window.removeEventListener('open-privacy', handleOpenPrivacy)
+      window.removeEventListener('open-terms', handleOpenTerms)
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
@@ -368,7 +374,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 © {new Date().getFullYear()} LottoPing Studio. Not affiliated with PCSO.
               </p>
               <div className="flex gap-6">
-                <button onClick={() => setIsAboutOpen(true)} className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Legal</button>
+                <button onClick={() => setIsTermsOpen(true)} className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Terms</button>
                 <button onClick={() => setIsPrivacyOpen(true)} className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Privacy</button>
               </div>
             </div>
@@ -472,6 +478,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <ScrollArea className="h-full">
             <div className="p-6 md:p-12">
               <PrivacyContent />
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
+
+      {/* Global Slide-up Terms Sheet */}
+      <Sheet open={isTermsOpen} onOpenChange={setIsTermsOpen}>
+        <SheetContent 
+          side="bottom" 
+          className="h-[92vh] sm:h-[88vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden focus:outline-none"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Terms of Use</SheetTitle>
+          </SheetHeader>
+          <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
+          <ScrollArea className="h-full">
+            <div className="p-6 md:p-12">
+              <TermsContent />
             </div>
           </ScrollArea>
         </SheetContent>
