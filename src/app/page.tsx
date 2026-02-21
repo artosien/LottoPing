@@ -1,4 +1,3 @@
-
 "use client"
 
 import { AppShell } from "@/components/layout/app-shell"
@@ -26,9 +25,9 @@ export default function DashboardPage() {
   return (
     <AppShell>
       <div className="space-y-6 md:space-y-8 pb-12">
-        {/* Hero Image Section */}
+        {/* Hero Image Section - Fitted Horizontally */}
         {heroImage && (
-          <div className="relative w-full aspect-[21/9] md:aspect-[3/1] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/10">
+          <div className="relative w-full aspect-[21/9] md:aspect-[3/1] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/10 bg-muted">
             <Image 
               src={heroImage.imageUrl} 
               alt={heroImage.description}
@@ -37,10 +36,10 @@ export default function DashboardPage() {
               priority
               data-ai-hint={heroImage.imageHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6 md:p-10">
+            <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent flex items-end p-6 md:p-10">
               <div className="space-y-1">
-                <p className="text-secondary font-black text-[10px] uppercase tracking-[0.3em]">Next Generation Analysis</p>
-                <h2 className="text-white text-xl md:text-3xl font-black tracking-tight">Real-Time PCSO Insights</h2>
+                <p className="text-secondary font-black text-[10px] uppercase tracking-[0.3em] drop-shadow-md">Professional Lotto Analysis</p>
+                <h2 className="text-white text-xl md:text-4xl font-black tracking-tight drop-shadow-lg">Real-Time PCSO Studio</h2>
               </div>
             </div>
           </div>
@@ -55,11 +54,11 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" className="flex-1 md:flex-none bg-white shadow-sm border-none text-xs md:text-sm">
+            <Button variant="outline" className="flex-1 md:flex-none bg-white shadow-sm border-none text-xs md:text-sm h-11 px-6 rounded-xl font-bold">
               <Wallet className="mr-2 h-4 w-4" />
               Manage Funds
             </Button>
-            <Button onClick={handleOpenScanner} className="flex-1 md:flex-none shadow-lg shadow-primary/20 font-bold text-xs md:text-sm">
+            <Button onClick={handleOpenScanner} className="flex-1 md:flex-none shadow-lg shadow-primary/20 font-bold text-xs md:text-sm h-11 px-6 rounded-xl">
               <CirclePlus className="mr-2 h-4 w-4" />
               Scan New Ticket
             </Button>
@@ -71,7 +70,7 @@ export default function DashboardPage() {
           <div className="flex items-center justify-between">
             <h2 className="text-lg md:text-xl font-bold flex items-center gap-2">
               <Zap className="w-5 h-5 text-secondary" />
-              Real-Time Results
+              Real-Time PCSO Results
             </h2>
           </div>
           <LiveResults />
@@ -83,7 +82,21 @@ export default function DashboardPage() {
             <TrendsChart />
           </div>
           <div className="hidden lg:block border-2 border-dashed border-primary/10 rounded-3xl p-4 bg-primary/5">
-            <LotteryHeatmap />
+            <div className="flex flex-col items-center justify-center h-full text-center space-y-4">
+              <TrendingUp className="w-12 h-12 text-primary opacity-20" />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-primary">Advanced Frequency Analysis</p>
+                <p className="text-xs text-muted-foreground max-w-[200px]">Launch the Pattern Heatmap Studio from the sidebar for deep statistical insights.</p>
+              </div>
+              <Button 
+                variant="outline" 
+                size="sm" 
+                className="rounded-full border-primary/20 text-xs font-bold"
+                onClick={() => window.dispatchEvent(new CustomEvent('open-analytics'))}
+              >
+                Open Analytics
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -91,11 +104,11 @@ export default function DashboardPage() {
         <section className="rounded-2xl md:rounded-[2.5rem] bg-gradient-to-br from-primary to-primary/80 p-6 md:p-10 text-white shadow-xl relative overflow-hidden">
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
             <div className="max-w-md">
-              <h3 className="text-xl md:text-2xl font-bold mb-2">Maximize Your Winning Odds</h3>
-              <p className="text-sm text-white/80 mb-6">
+              <h3 className="text-xl md:text-2xl font-bold mb-2 tracking-tight">Maximize Your Winning Odds</h3>
+              <p className="text-sm text-white/80 mb-6 leading-relaxed">
                 Use our AI-driven historical trend analysis to make informed decisions for your next draw.
               </p>
-              <Button className="w-full sm:w-auto bg-secondary hover:bg-secondary/90 text-white font-bold border-none shadow-lg px-8">
+              <Button className="w-full sm:w-auto bg-secondary hover:bg-secondary/90 text-white font-bold border-none shadow-lg px-8 h-12 rounded-xl">
                 Get Premium Analytics
               </Button>
             </div>
@@ -123,7 +136,7 @@ export default function DashboardPage() {
           <div className="hidden sm:block w-1 h-1 bg-muted-foreground rounded-full" />
           <div className="flex items-center gap-2 text-[10px] md:text-xs font-medium uppercase tracking-wider">
             <TrendingUp className="w-4 h-4" />
-            Verified Statistics
+            Verified PCSO Statistics
           </div>
         </div>
       </div>
