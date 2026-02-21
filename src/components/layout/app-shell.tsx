@@ -31,13 +31,14 @@ import { LotteryHeatmap } from "@/components/analytics/heatmap"
 import { TicketScanner } from "@/components/scanner/ticket-scanner"
 import { UserBehaviorDashboard } from "@/components/analytics/user-behavior-dashboard"
 import { TicketList } from "@/components/tickets/ticket-list"
+import { DrawAlerts } from "@/components/alerts/draw-alerts"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
   { name: "Scanner", href: "#scanner", icon: Scan, isScanner: true },
   { name: "Analytics", href: "#analytics", icon: BarChart3, isAnalytics: true },
   { name: "My Tickets", href: "#tickets", icon: Ticket, isTickets: true },
-  { name: "Alerts", href: "/alerts", icon: Bell },
+  { name: "Alerts", href: "#alerts", icon: Bell, isAlerts: true },
 ]
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -46,6 +47,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isScannerOpen, setIsScannerOpen] = React.useState(false)
   const [isAnalyticsOpen, setIsAnalyticsOpen] = React.useState(false)
   const [isTicketsOpen, setIsTicketsOpen] = React.useState(false)
+  const [isAlertsOpen, setIsAlertsOpen] = React.useState(false)
 
   React.useEffect(() => {
     window.addEventListener('beforeinstallprompt', (e: any) => {
@@ -56,15 +58,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const handleOpenScanner = () => setIsScannerOpen(true)
     const handleOpenAnalytics = () => setIsAnalyticsOpen(true)
     const handleOpenTickets = () => setIsTicketsOpen(true)
+    const handleOpenAlerts = () => setIsAlertsOpen(true)
     
     window.addEventListener('open-scanner', handleOpenScanner)
     window.addEventListener('open-analytics', handleOpenAnalytics)
     window.addEventListener('open-tickets', handleOpenTickets)
+    window.addEventListener('open-alerts', handleOpenAlerts)
     
     return () => {
       window.removeEventListener('open-scanner', handleOpenScanner)
       window.removeEventListener('open-analytics', handleOpenAnalytics)
       window.removeEventListener('open-tickets', handleOpenTickets)
+      window.removeEventListener('open-alerts', handleOpenAlerts)
     }
   }, [])
 
@@ -79,48 +84,27 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <ScrollArea className="flex-1 px-4">
         <nav className="space-y-2 py-4">
           {navItems.map((item) => {
-            if (item.isScanner) {
-              return (
-                <button 
-                  key={item.name} 
-                  onClick={() => setIsScannerOpen(true)}
-                  className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left",
-                    isScannerOpen 
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                >
-                  <item.icon className="w-5 h-5" />
-                  {item.name}
-                </button>
-              )
+            const isActive = (item.isScanner && isScannerOpen) || 
+                           (item.isAnalytics && isAnalyticsOpen) || 
+                           (item.isTickets && isTicketsOpen) ||
+                           (item.isAlerts && isAlertsOpen) ||
+                           (pathname === item.href && !item.isScanner && !item.isAnalytics && !item.isTickets && !item.isAlerts)
+
+            const handleClick = () => {
+              if (item.isScanner) setIsScannerOpen(true)
+              else if (item.isAnalytics) setIsAnalyticsOpen(true)
+              else if (item.isTickets) setIsTicketsOpen(true)
+              else if (item.isAlerts) setIsAlertsOpen(true)
             }
-            if (item.isAnalytics) {
+
+            if (item.isScanner || item.isAnalytics || item.isTickets || item.isAlerts) {
               return (
                 <button 
                   key={item.name} 
-                  onClick={() => setIsAnalyticsOpen(true)}
+                  onClick={handleClick}
                   className={cn(
                     "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left",
-                    isAnalyticsOpen 
-                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
-                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
-                  )}
-                >
-                  <item.icon className="w-5 h-5" />
-                  {item.name}
-                </button>
-              )
-            }
-            if (item.isTickets) {
-              return (
-                <button 
-                  key={item.name} 
-                  onClick={() => setIsTicketsOpen(true)}
-                  className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left",
-                    isTicketsOpen 
+                    isActive 
                       ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
@@ -134,13 +118,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <Link key={item.name} href={item.href}>
                 <span className={cn(
                   "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
-                  pathname === item.href 
+                  isActive 
                     ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}>
                   <item.icon className="w-5 h-5" />
                   {item.name}
-                  {pathname === item.href && <ChevronRight className="ml-auto w-4 h-4 opacity-70" />}
+                  {isActive && <ChevronRight className="ml-auto w-4 h-4 opacity-70" />}
                 </span>
               </Link>
             )
@@ -215,8 +199,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span>Lottoping</span>
           </div>
           <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon" onClick={() => setIsScannerOpen(true)}>
-              <Scan className="w-5 h-5 text-primary" />
+            <Button variant="ghost" size="icon" onClick={() => setIsAlertsOpen(true)}>
+              <Bell className="w-5 h-5 text-primary" />
             </Button>
             <Sheet>
               <SheetTrigger asChild>
@@ -247,6 +231,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <ScrollArea className="h-full">
             <div className="p-4 md:p-8">
               <TicketScanner onClose={() => setIsScannerOpen(false)} />
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
+
+      {/* Global Slide-up Alerts Sheet */}
+      <Sheet open={isAlertsOpen} onOpenChange={setIsAlertsOpen}>
+        <SheetContent 
+          side="bottom" 
+          className="h-[80vh] sm:h-[70vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] overflow-hidden focus:outline-none"
+        >
+          <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-3 mb-1" />
+          <ScrollArea className="h-full">
+            <div className="p-6 md:p-10 max-w-3xl mx-auto">
+              <DrawAlerts />
             </div>
           </ScrollArea>
         </SheetContent>
