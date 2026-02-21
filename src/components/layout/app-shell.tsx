@@ -1,3 +1,4 @@
+
 "use client"
 
 import * as React from "react"
@@ -136,7 +137,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="px-4 mb-4">
             <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
               <Wrench className="w-3 h-3" />
-              Tools
+              Power Tools
             </h3>
           </div>
           <div className="px-2">
@@ -144,23 +145,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DialogTrigger asChild>
                 <Button 
                   variant="outline" 
-                  className="w-full flex flex-col items-start gap-1 p-4 h-auto bg-muted/30 border-muted/50 hover:bg-muted/50 hover:border-primary/20 group transition-all text-left rounded-2xl"
+                  className="w-full flex flex-col items-start gap-1 p-5 h-auto bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 group transition-all text-left rounded-2xl relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between w-full">
-                    <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight flex items-center gap-2">
+                    <p className="text-[10px] font-bold text-primary uppercase tracking-tight flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
-                      Frequency Data
+                      Frequency Studio
                     </p>
-                    <Maximize2 className="w-3 h-3 text-muted-foreground group-hover:text-primary transition-colors" />
+                    <Maximize2 className="w-3 h-3 text-primary group-hover:scale-125 transition-transform" />
                   </div>
-                  <p className="text-sm font-bold text-foreground mt-1">Number Heatmap</p>
-                  <p className="text-[9px] text-muted-foreground italic leading-tight mt-1">
-                    Analyze historical patterns in full screen mode.
+                  <p className="text-sm font-black text-foreground mt-1 tracking-tight">Heatmap Analyzer</p>
+                  <p className="text-[9px] text-muted-foreground italic leading-tight mt-1 max-w-[140px]">
+                    Launch the full-screen analysis window for deeper insights.
                   </p>
+                  <div className="absolute bottom-0 right-0 p-2 opacity-5 group-hover:opacity-10 transition-opacity">
+                    <BarChart3 className="w-12 h-12" />
+                  </div>
                 </Button>
               </DialogTrigger>
-              <DialogContent className="max-w-4xl p-0 border-none bg-transparent shadow-none overflow-hidden">
-                <div className="bg-background rounded-3xl overflow-hidden border shadow-2xl">
+              <DialogContent className="max-w-[95vw] w-[1400px] p-0 border-none bg-transparent shadow-none overflow-hidden h-[90vh]">
+                <div className="bg-background rounded-[3rem] overflow-hidden border-4 border-primary/10 shadow-2xl h-full">
                   <LotteryHeatmap />
                 </div>
               </DialogContent>
