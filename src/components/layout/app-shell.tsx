@@ -14,7 +14,8 @@ import {
   Download,
   Wrench,
   Maximize2,
-  X
+  X,
+  ArrowUp
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -49,6 +50,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isAnalyticsOpen, setIsAnalyticsOpen] = React.useState(false)
   const [isTicketsOpen, setIsTicketsOpen] = React.useState(false)
   const [isAlertsOpen, setIsAlertsOpen] = React.useState(false)
+  const [showScrollTop, setShowScrollTop] = React.useState(false)
 
   React.useEffect(() => {
     window.addEventListener('beforeinstallprompt', (e: any) => {
@@ -65,14 +67,29 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener('open-analytics', handleOpenAnalytics)
     window.addEventListener('open-tickets', handleOpenTickets)
     window.addEventListener('open-alerts', handleOpenAlerts)
+
+    const handleScroll = () => {
+      if (window.scrollY > 400) {
+        setShowScrollTop(true)
+      } else {
+        setShowScrollTop(false)
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll)
     
     return () => {
       window.removeEventListener('open-scanner', handleOpenScanner)
       window.removeEventListener('open-analytics', handleOpenAnalytics)
       window.removeEventListener('open-tickets', handleOpenTickets)
       window.removeEventListener('open-alerts', handleOpenAlerts)
+      window.removeEventListener('scroll', handleScroll)
     }
   }, [])
+
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-card border-r">
@@ -227,6 +244,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           {children}
         </div>
       </main>
+
+      {/* Scroll to Top Button */}
+      {showScrollTop && (
+        <Button
+          onClick={scrollToTop}
+          className="fixed bottom-6 right-6 z-40 w-12 h-12 rounded-full shadow-2xl animate-in fade-in slide-in-from-bottom-4 transition-all hover:scale-110 active:scale-95 bg-primary/90 backdrop-blur-sm border-2 border-white/20"
+          size="icon"
+        >
+          <ArrowUp className="w-6 h-6" />
+        </Button>
+      )}
 
       {/* Global Slide-up Scanner Sheet */}
       <Sheet open={isScannerOpen} onOpenChange={setIsScannerOpen}>
