@@ -16,7 +16,9 @@ import {
   X,
   ArrowUp,
   Tv,
-  Info
+  Info,
+  BrainCircuit,
+  Sparkles
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -24,13 +26,14 @@ import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetClose } from "@/components/ui/sheet"
 import { 
   Dialog, 
   DialogContent, 
   DialogTrigger
 } from "@/components/ui/dialog"
 import { LotteryHeatmap } from "@/components/analytics/heatmap"
+import { SmartPickGenerator } from "@/components/generator/smart-pick-generator"
 import { TicketScanner } from "@/components/scanner/ticket-scanner"
 import { UserBehaviorDashboard } from "@/components/analytics/user-behavior-dashboard"
 import { TicketList } from "@/components/tickets/ticket-list"
@@ -170,7 +173,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        {/* Tools Section */}
+        {/* Power Tools Section */}
         <div className="mt-6 pt-6 border-t border-dashed border-muted">
           <div className="px-4 mb-4">
             <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
@@ -178,7 +181,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Power Tools
             </h3>
           </div>
-          <div className="px-2">
+          <div className="px-2 space-y-4">
+            {/* Heatmap Tool */}
             <Dialog>
               <DialogTrigger asChild>
                 <Button 
@@ -207,6 +211,42 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               </DialogContent>
             </Dialog>
+
+            {/* Smart Pick Generator Tool */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button 
+                  variant="outline" 
+                  className="w-full flex flex-col items-start gap-1.5 p-5 h-auto bg-secondary/5 border-secondary/20 hover:bg-secondary/10 hover:border-secondary/40 group transition-all text-left rounded-[2rem] relative overflow-hidden"
+                >
+                  <div className="flex items-center justify-between w-full">
+                    <p className="text-[9px] font-black text-secondary uppercase tracking-tight flex items-center gap-2">
+                      <Sparkles className="w-3 h-3 animate-spin-slow" />
+                      AI Generator
+                    </p>
+                    <Maximize2 className="w-3.5 h-3.5 text-secondary group-hover:scale-125 transition-transform" />
+                  </div>
+                  <p className="text-base font-black text-foreground mt-1 tracking-tight">Smart Pick Studio</p>
+                  <p className="text-[10px] text-muted-foreground italic leading-tight mt-1 max-w-[150px]">
+                    Generate weighted numbers using pattern intelligence.
+                  </p>
+                  <div className="absolute bottom-0 right-0 p-3 opacity-5 group-hover:opacity-10 transition-opacity text-secondary">
+                    <BrainCircuit className="w-14 h-14" />
+                  </div>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="bottom" className="h-[92vh] sm:h-[88vh] p-0 border-t-2 border-secondary/20 rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden focus:outline-none">
+                <SheetHeader className="sr-only">
+                  <SheetTitle>Smart Pick Studio</SheetTitle>
+                </SheetHeader>
+                <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
+                <ScrollArea className="h-full">
+                  <div className="p-4 md:p-10 max-w-5xl mx-auto">
+                    <SmartPickGenerator />
+                  </div>
+                </ScrollArea>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </ScrollArea>
