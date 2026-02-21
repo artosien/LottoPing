@@ -1,4 +1,3 @@
-
 "use client"
 
 import { AppShell } from "@/components/layout/app-shell"
@@ -7,6 +6,7 @@ import { TrendsChart } from "@/components/analytics/trends-chart"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
+import { ContactForm } from "@/components/contact/contact-form"
 import { 
   CirclePlus, 
   Wallet, 
@@ -14,7 +14,8 @@ import {
   Zap,
   TrendingUp,
   Radio,
-  ArrowRight
+  ArrowRight,
+  MessageSquare
 } from "lucide-react"
 
 export default function DashboardPage() {
@@ -31,7 +32,7 @@ export default function DashboardPage() {
   return (
     <AppShell>
       <div className="space-y-6 md:space-y-8 pb-12">
-        {/* Hero Image Section - Optimized for horizontal fit and mobile responsiveness */}
+        {/* Hero Image Section */}
         {heroImage && (
           <div className="relative w-full aspect-[21/9] md:aspect-[3.5/1] rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 bg-muted group animate-float">
             <Image 
@@ -42,7 +43,6 @@ export default function DashboardPage() {
               priority
               data-ai-hint={heroImage.imageHint}
             />
-            {/* Animated Glow Overlay */}
             <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6 md:p-10">
               <div className="space-y-1 relative z-10">
                 <div className="flex items-center gap-2 mb-1">
@@ -55,7 +55,6 @@ export default function DashboardPage() {
                 </h2>
               </div>
             </div>
-            {/* Floating Dust/Particles Simulation */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-[100px] animate-pulse" />
           </div>
         )}
@@ -148,6 +147,36 @@ export default function DashboardPage() {
           </div>
           <div className="absolute top-0 right-0 w-80 h-80 bg-secondary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-[120px]" />
           <div className="absolute bottom-0 left-0 w-40 h-40 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-[80px]" />
+        </section>
+
+        {/* Home Contact Form Section */}
+        <section className="pt-20">
+          <div className="max-w-4xl mx-auto p-8 md:p-12 rounded-[2.5rem] bg-white shadow-xl border border-primary/5">
+            <div className="flex flex-col md:flex-row gap-12">
+              <div className="md:w-1/3 space-y-6">
+                <div className="p-3 bg-primary/10 rounded-2xl w-fit">
+                  <MessageSquare className="w-6 h-6 text-primary" />
+                </div>
+                <div>
+                  <h2 className="text-3xl font-black text-primary tracking-tighter uppercase leading-tight">Get in Touch</h2>
+                  <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
+                    Have a technical question or need help with a scan? Send us a message and we'll respond as soon as possible.
+                  </p>
+                </div>
+                <div className="space-y-3 pt-4 border-t border-dashed">
+                  <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-primary">
+                    <ShieldCheck className="w-4 h-4" /> Secure Communication
+                  </div>
+                  <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-primary">
+                    <TrendingUp className="w-4 h-4" /> 24/7 Support Monitor
+                  </div>
+                </div>
+              </div>
+              <div className="md:w-2/3">
+                <ContactForm />
+              </div>
+            </div>
+          </div>
         </section>
 
         {/* Security Footer Info */}

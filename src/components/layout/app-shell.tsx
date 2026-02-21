@@ -20,8 +20,7 @@ import {
   BrainCircuit,
   Sparkles,
   ShieldAlert,
-  Lock,
-  Scale
+  Mail
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -46,6 +45,7 @@ import { AnimatedBanner } from "@/components/layout/animated-banner"
 import { AboutContent } from "@/components/about/about-content"
 import { PrivacyContent } from "@/components/legal/privacy-content"
 import { TermsContent } from "@/components/legal/terms-content"
+import { ContactContent } from "@/components/contact/contact-content"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -54,6 +54,7 @@ const navItems = [
   { name: "Analytics", href: "#analytics", icon: BarChart3, isAnalytics: true },
   { name: "My Tickets", href: "#tickets", icon: Ticket, isTickets: true },
   { name: "Alerts", href: "#alerts", icon: Bell, isAlerts: true },
+  { name: "Contact Us", href: "#contact", icon: Mail, isContact: true },
   { name: "About Us", href: "#about", icon: Info, isAbout: true },
 ]
 
@@ -68,6 +69,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isAboutOpen, setIsAboutOpen] = React.useState(false)
   const [isPrivacyOpen, setIsPrivacyOpen] = React.useState(false)
   const [isTermsOpen, setIsTermsOpen] = React.useState(false)
+  const [isContactOpen, setIsContactOpen] = React.useState(false)
   const [showScrollTop, setShowScrollTop] = React.useState(false)
 
   React.useEffect(() => {
@@ -84,6 +86,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const handleOpenAbout = () => setIsAboutOpen(true)
     const handleOpenPrivacy = () => setIsPrivacyOpen(true)
     const handleOpenTerms = () => setIsTermsOpen(true)
+    const handleOpenContact = () => setIsContactOpen(true)
     
     window.addEventListener('open-scanner', handleOpenScanner)
     window.addEventListener('open-analytics', handleOpenAnalytics)
@@ -93,6 +96,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener('open-about', handleOpenAbout)
     window.addEventListener('open-privacy', handleOpenPrivacy)
     window.addEventListener('open-terms', handleOpenTerms)
+    window.addEventListener('open-contact', handleOpenContact)
 
     const handleScroll = () => {
       if (window.scrollY > 400) {
@@ -113,6 +117,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       window.removeEventListener('open-about', handleOpenAbout)
       window.removeEventListener('open-privacy', handleOpenPrivacy)
       window.removeEventListener('open-terms', handleOpenTerms)
+      window.removeEventListener('open-contact', handleOpenContact)
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
@@ -138,7 +143,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                            (item.isAlerts && isAlertsOpen) ||
                            (item.isLive && isLiveOpen) ||
                            (item.isAbout && isAboutOpen) ||
-                           (pathname === item.href && !item.isScanner && !item.isAnalytics && !item.isTickets && !item.isAlerts && !item.isLive && !item.isAbout)
+                           (item.isContact && isContactOpen) ||
+                           (pathname === item.href && !item.isScanner && !item.isAnalytics && !item.isTickets && !item.isAlerts && !item.isLive && !item.isAbout && !item.isContact)
 
             const handleClick = () => {
               if (item.isScanner) setIsScannerOpen(true)
@@ -147,9 +153,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               else if (item.isAlerts) setIsAlertsOpen(true)
               else if (item.isLive) setIsLiveOpen(true)
               else if (item.isAbout) setIsAboutOpen(true)
+              else if (item.isContact) setIsContactOpen(true)
             }
 
-            if (item.isScanner || item.isAnalytics || item.isTickets || item.isAlerts || item.isLive || item.isAbout) {
+            if (item.isScanner || item.isAnalytics || item.isTickets || item.isAlerts || item.isLive || item.isAbout || item.isContact) {
               return (
                 <button 
                   key={item.name} 
@@ -195,7 +202,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             </h3>
           </div>
           <div className="px-2 space-y-4">
-            {/* Heatmap Tool */}
             <Dialog>
               <DialogTrigger asChild>
                 <Button 
@@ -225,7 +231,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </DialogContent>
             </Dialog>
 
-            {/* Smart Pick Generator Tool */}
             <Sheet>
               <SheetTrigger asChild>
                 <Button 
@@ -280,17 +285,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground overflow-x-hidden">
-      {/* Desktop Sidebar */}
       <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-2xl">
         <SidebarContent />
       </aside>
 
-      {/* Main Content */}
       <main className="flex-1 md:pl-64 flex flex-col min-h-screen w-full">
-        {/* Animated Banner */}
         <AnimatedBanner />
 
-        {/* Mobile Header */}
         <header className="md:hidden flex items-center justify-between p-4 bg-card border-b sticky top-0 z-40 shadow-sm backdrop-blur-md bg-white/90">
           <div className="flex items-center gap-2.5 font-headline font-black text-xl text-primary">
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm shadow-md shadow-primary/20">L</div>
@@ -317,11 +318,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        {/* Page Area */}
         <div className="flex-1 p-3 md:p-8 max-w-7xl mx-auto w-full">
           {children}
 
-          {/* Footer Section */}
           <footer className="mt-20 pt-12 pb-12 border-t border-primary/5">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
               <div className="space-y-4">
@@ -337,6 +336,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <h4 className="text-xs font-black uppercase tracking-[0.2em] text-primary">Quick Links</h4>
                 <nav className="flex flex-col gap-2">
                   <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Dashboard</Link>
+                  <button onClick={() => setIsContactOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">Contact Us</button>
                   <button onClick={() => setIsAboutOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">About Us</button>
                   <button onClick={() => setIsAboutOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">Feedback</button>
                   <button onClick={() => setIsAlertsOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">Notification Settings</button>
@@ -358,7 +358,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            {/* Legal Disclaimer Section */}
             <div className="mt-16 p-6 rounded-[2rem] bg-muted/30 border border-primary/5 space-y-4">
               <div className="flex items-center gap-2 text-primary">
                 <ShieldAlert className="w-4 h-4" />
@@ -382,7 +381,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </main>
 
-      {/* Scroll to Top Button */}
       {showScrollTop && (
         <Button
           onClick={scrollToTop}
@@ -393,7 +391,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </Button>
       )}
 
-      {/* Global Slide-up Live Broadcast Sheet */}
       <Sheet open={isLiveOpen} onOpenChange={setIsLiveOpen}>
         <SheetContent 
           side="bottom" 
@@ -411,7 +408,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SheetContent>
       </Sheet>
 
-      {/* Global Slide-up Scanner Sheet */}
       <Sheet open={isScannerOpen} onOpenChange={setIsScannerOpen}>
         <SheetContent 
           side="bottom" 
@@ -429,7 +425,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SheetContent>
       </Sheet>
 
-      {/* Global Slide-up Alerts Sheet */}
       <Sheet open={isAlertsOpen} onOpenChange={setIsAlertsOpen}>
         <SheetContent 
           side="bottom" 
@@ -447,7 +442,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SheetContent>
       </Sheet>
 
-      {/* Global Slide-up About Sheet */}
       <Sheet open={isAboutOpen} onOpenChange={setIsAboutOpen}>
         <SheetContent 
           side="bottom" 
@@ -465,7 +459,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SheetContent>
       </Sheet>
 
-      {/* Global Slide-up Privacy Sheet */}
       <Sheet open={isPrivacyOpen} onOpenChange={setIsPrivacyOpen}>
         <SheetContent 
           side="bottom" 
@@ -483,7 +476,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SheetContent>
       </Sheet>
 
-      {/* Global Slide-up Terms Sheet */}
       <Sheet open={isTermsOpen} onOpenChange={setIsTermsOpen}>
         <SheetContent 
           side="bottom" 
@@ -501,7 +493,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SheetContent>
       </Sheet>
 
-      {/* Global Slide-in Analytics Sheet */}
+      {/* Contact Us Slide-up Sheet */}
+      <Sheet open={isContactOpen} onOpenChange={setIsContactOpen}>
+        <SheetContent 
+          side="bottom" 
+          className="h-[92vh] sm:h-[88vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden focus:outline-none"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Contact Support</SheetTitle>
+          </SheetHeader>
+          <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
+          <ScrollArea className="h-full">
+            <div className="p-6 md:p-12">
+              <ContactContent />
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
+
       <Sheet open={isAnalyticsOpen} onOpenChange={setIsAnalyticsOpen}>
         <SheetContent 
           side="right" 
@@ -528,7 +537,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </SheetContent>
       </Sheet>
 
-      {/* Global Slide-in Tickets Sheet */}
       <Sheet open={isTicketsOpen} onOpenChange={setIsTicketsOpen}>
         <SheetContent 
           side="right" 
