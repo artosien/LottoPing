@@ -3,9 +3,9 @@
   "placeholderImages": [
     {
       "id": "lottery-hero",
-      "description": "Abstract purple and teal gradient background",
-      "imageUrl": "https://picsum.photos/seed/lottery1/1200/600",
-      "imageHint": "abstract purple"
+      "description": "Digital network of lotto balls against a dark city skyline",
+      "imageUrl": "https://picsum.photos/seed/lottery-network/1200/600",
+      "imageHint": "lottery digital"
     },
     {
       "id": "ticket-sample",

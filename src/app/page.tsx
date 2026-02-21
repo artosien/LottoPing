@@ -6,6 +6,8 @@ import { LiveResults } from "@/components/dashboard/live-results"
 import { LotteryHeatmap } from "@/components/analytics/heatmap"
 import { TrendsChart } from "@/components/analytics/trends-chart"
 import { Button } from "@/components/ui/button"
+import Image from "next/image"
+import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { 
   CirclePlus, 
   Wallet, 
@@ -19,9 +21,31 @@ export default function DashboardPage() {
     window.dispatchEvent(new CustomEvent('open-scanner'));
   };
 
+  const heroImage = PlaceHolderImages.find(img => img.id === 'lottery-hero');
+
   return (
     <AppShell>
       <div className="space-y-6 md:space-y-8 pb-12">
+        {/* Hero Image Section */}
+        {heroImage && (
+          <div className="relative w-full aspect-[21/9] md:aspect-[3/1] rounded-[2rem] overflow-hidden shadow-2xl border-4 border-white/10">
+            <Image 
+              src={heroImage.imageUrl} 
+              alt={heroImage.description}
+              fill
+              className="object-cover"
+              priority
+              data-ai-hint={heroImage.imageHint}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6 md:p-10">
+              <div className="space-y-1">
+                <p className="text-secondary font-black text-[10px] uppercase tracking-[0.3em]">Next Generation Analysis</p>
+                <h2 className="text-white text-xl md:text-3xl font-black tracking-tight">Real-Time PCSO Insights</h2>
+              </div>
+            </div>
+          </div>
+        )}
+
         {/* Welcome Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
