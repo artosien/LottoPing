@@ -2,7 +2,7 @@
 "use client"
 
 import * as React from "react"
-import { Search, Filter, ArrowRight, CheckCircle2, Clock, Ticket, Plus, Dices, X } from "lucide-react"
+import { Search, Filter, ArrowRight, CheckCircle2, Clock, Ticket, Plus, Dices, X, Calendar as CalendarIcon, RotateCcw } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -37,6 +37,9 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form"
+import { Calendar } from "@/components/ui/calendar"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { format } from "date-fns"
 
 const LOTTO_GAMES = [
   { id: "642", name: "Lotto 6/42", max: 42 },
@@ -66,6 +69,12 @@ export function TicketList() {
   const { toast } = useToast()
   const [tickets, setTickets] = React.useState(INITIAL_TICKETS)
   const [isOpen, setIsOpen] = React.useState(false)
+  const [isFilterOpen, setIsFilterOpen] = React.useState(false)
+  const [filterDate, setFilterDate] = React.useState<Date | undefined>()
+  
+  // Filter States
+  const [selectedGame, setSelectedGame] = React.useState<string>("all")
+  const [selectedStatus, setSelectedStatus] = React.useState<string>("all")
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -116,6 +125,25 @@ export function TicketList() {
     form.setValue("n6", sorted[5].toString())
   }
 
+  const handleApplyFilters = () => {
+    toast({
+      title: "Filters Applied",
+      description: "Showing entries based on your refined search criteria.",
+    })
+    setIsFilterOpen(false)
+  }
+
+  const handleResetFilters = () => {
+    setSelectedGame("all")
+    setSelectedStatus("all")
+    setFilterDate(undefined)
+    toast({
+      variant: "outline",
+      title: "Filters Reset",
+      description: "Showing all ticket entries.",
+    })
+  }
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col gap-3">
@@ -124,21 +152,131 @@ export function TicketList() {
           <Input className="pl-10 bg-white border-none shadow-sm h-12 rounded-xl text-sm" placeholder="Search entries..." />
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" className="flex-1 bg-white border-none shadow-sm h-12 rounded-xl text-xs font-bold uppercase tracking-wider">
-            <Filter className="mr-2 h-4 w-4" />
-            Filters
-          </Button>
+          {/* Filter Sheet */}
+          <Sheet open={isFilterOpen} onOpenChange={setIsFilterOpen}>
+            <SheetTrigger asChild>
+              <Button variant="outline" className="flex-1 bg-white border-none shadow-sm h-12 rounded-xl text-xs font-bold uppercase tracking-wider group">
+                <Filter className="mr-2 h-4 w-4 text-primary group-hover:rotate-180 transition-transform duration-500" />
+                Filters
+              </Button>
+            </SheetTrigger>
+            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-2xl focus:outline-none">
+              <div className="h-full flex flex-col bg-background">
+                <SheetHeader className="p-8 pb-8 bg-secondary text-white relative rounded-b-[2.5rem]">
+                  <SheetClose className="absolute right-6 top-6 text-white/50 hover:text-white transition-colors">
+                    <X className="w-6 h-6" />
+                  </SheetClose>
+                  <SheetTitle className="text-2xl font-black tracking-tight text-white flex items-center gap-2">
+                    <Filter className="w-6 h-6" /> Filter Studio
+                  </SheetTitle>
+                  <SheetDescription className="text-white/70 font-medium">
+                    Refine your ticket history by game type, date, or status.
+                  </SheetDescription>
+                </SheetHeader>
+
+                <div className="flex-1 p-8 space-y-8 overflow-y-auto">
+                  {/* Game Filter */}
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Lotto Game Type</label>
+                    <Select value={selectedGame} onValueChange={setSelectedGame}>
+                      <SelectTrigger className="h-14 rounded-2xl border-primary/10 bg-muted/30 font-bold text-base">
+                        <SelectValue placeholder="All Games" />
+                      </SelectTrigger>
+                      <SelectContent className="rounded-[2rem] border-primary/10">
+                        <SelectItem value="all" className="rounded-xl font-bold py-4">All Games</SelectItem>
+                        {LOTTO_GAMES.map(game => (
+                          <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-4">
+                            {game.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+
+                  {/* Status Filter */}
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Verification Status</label>
+                    <div className="flex gap-2">
+                      {["all", "Verified", "Pending"].map((status) => (
+                        <Button
+                          key={status}
+                          variant={selectedStatus === status ? "default" : "outline"}
+                          onClick={() => setSelectedStatus(status)}
+                          className={cn(
+                            "flex-1 rounded-xl h-11 text-[10px] font-black uppercase tracking-wider transition-all",
+                            selectedStatus === status ? "bg-primary shadow-lg shadow-primary/20" : "bg-white border-primary/5 hover:bg-primary/5"
+                          )}
+                        >
+                          {status}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Date Filter */}
+                  <div className="space-y-3">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Draw Date</label>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "w-full h-14 justify-start text-left font-bold rounded-2xl border-primary/10 bg-muted/30 px-4",
+                            !filterDate && "text-muted-foreground"
+                          )}
+                        >
+                          <CalendarIcon className="mr-3 h-5 w-5 text-primary" />
+                          {filterDate ? format(filterDate, "PPP") : <span>Select a specific date</span>}
+                        </Button>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={filterDate}
+                          onSelect={setFilterDate}
+                          initialFocus
+                          className="rounded-[2rem]"
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </div>
+
+                  {/* Quick Filters */}
+                  <div className="space-y-3 pt-4 border-t border-dashed">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Quick Timeframes</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      {["Today", "This Week", "This Month", "Last Quarter"].map((range) => (
+                        <Button key={range} variant="ghost" className="h-10 rounded-xl text-[9px] font-bold uppercase tracking-widest hover:bg-primary/5 text-primary border border-primary/5">
+                          {range}
+                        </Button>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <SheetFooter className="p-8 bg-white border-t space-x-2">
+                  <Button variant="ghost" onClick={handleResetFilters} className="flex-1 h-14 rounded-2xl font-black text-xs uppercase tracking-widest text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors">
+                    <RotateCcw className="w-4 h-4 mr-2" /> Reset
+                  </Button>
+                  <Button onClick={handleApplyFilters} className="flex-[2] h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+                    Apply Filters
+                  </Button>
+                </SheetFooter>
+              </div>
+            </SheetContent>
+          </Sheet>
           
+          {/* New Entry Sheet */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button className="flex-2 shadow-lg shadow-primary/20 font-black h-12 rounded-xl text-xs uppercase tracking-widest bg-primary text-white hover:bg-primary/90">
-                <Plus className="mr-2 h-4 w-4" />
+              <Button className="flex-[2] shadow-lg shadow-primary/20 font-black h-12 rounded-xl text-xs uppercase tracking-widest bg-primary text-white hover:bg-primary/90 group">
+                <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform" />
                 New Entry
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-2xl focus:outline-none">
               <div className="h-full flex flex-col bg-background">
-                <SheetHeader className="p-8 pb-8 bg-primary text-white relative">
+                <SheetHeader className="p-8 pb-8 bg-primary text-white relative rounded-b-[2.5rem]">
                   <SheetClose className="absolute right-6 top-6 text-white/50 hover:text-white transition-colors">
                     <X className="w-6 h-6" />
                   </SheetClose>
@@ -148,7 +286,7 @@ export function TicketList() {
                   </SheetDescription>
                 </SheetHeader>
                 
-                <div className="flex-1 p-8 space-y-8">
+                <div className="flex-1 p-8 space-y-8 overflow-y-auto">
                   <Form {...form}>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
                       <FormField
