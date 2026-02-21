@@ -42,38 +42,38 @@ export function LiveResults() {
 
   if (!mounted) {
     return (
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {INITIAL_RESULTS.map((res) => (
-          <div key={res.id} className="h-[250px] rounded-lg bg-muted animate-pulse" />
+          <div key={res.id} className="h-[220px] rounded-2xl bg-muted animate-pulse" />
         ))}
       </div>
     )
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
       {results.map((lottery) => (
-        <Card key={lottery.id} className="overflow-hidden border-none shadow-md hover:shadow-xl transition-all group">
-          <CardHeader className="flex flex-row items-center justify-between pb-2 space-y-0 bg-primary/5">
-            <div>
-              <CardTitle className="text-lg font-bold text-primary">{lottery.name}</CardTitle>
-              <p className="text-xs text-muted-foreground flex items-center gap-1 mt-1">
-                <Zap className="w-3 h-3 text-secondary" />
-                Next Draw: {lottery.nextDraw}
+        <Card key={lottery.id} className="overflow-hidden border-none shadow-sm hover:shadow-xl transition-all group bg-card rounded-2xl">
+          <CardHeader className="flex flex-row items-center justify-between pb-3 space-y-0 bg-primary/5 p-4">
+            <div className="space-y-0.5">
+              <CardTitle className="text-base font-bold text-primary">{lottery.name}</CardTitle>
+              <p className="text-[10px] text-muted-foreground flex items-center gap-1">
+                <Zap className="w-2.5 h-2.5 text-secondary" />
+                {lottery.nextDraw}
               </p>
             </div>
-            <Badge variant="secondary" className="font-bold text-sm py-1 px-3">
+            <Badge variant="secondary" className="font-bold text-xs py-0.5 px-2">
               {lottery.jackpot}
             </Badge>
           </CardHeader>
-          <CardContent className="pt-6">
-            <div className="flex flex-wrap gap-2 justify-center mb-4">
+          <CardContent className="p-4 pt-6">
+            <div className="flex flex-wrap gap-2 justify-center mb-6">
               {lottery.numbers.map((num, i) => (
                 <div 
                   key={i} 
                   className={cn(
-                    "w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg transition-all relative overflow-hidden border-none",
-                    "bg-white text-primary shadow-[inset_-3px_-3px_7px_rgba(0,0,0,0.2),inset_3px_3px_7px_rgba(255,255,255,1),0_10px_20px_-5px_rgba(0,0,0,0.2)]",
+                    "w-10 h-10 md:w-11 md:h-11 rounded-full flex items-center justify-center font-bold text-base md:text-lg transition-all relative overflow-hidden border-none",
+                    "bg-white text-primary shadow-[inset_-2px_-2px_5px_rgba(0,0,0,0.15),inset_2px_2px_5px_rgba(255,255,255,1),0_8px_15px_-4px_rgba(0,0,0,0.2)]",
                     isUpdating ? "animate-bounce" : "group-hover:scale-110"
                   )}
                 >
@@ -82,13 +82,13 @@ export function LiveResults() {
                 </div>
               ))}
             </div>
-            <div className="flex items-center justify-between mt-6 pt-4 border-t border-dashed">
-              <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium">
-                <RefreshCw className={cn("w-3 h-3", isUpdating && "animate-spin")} />
-                Live update
+            <div className="flex items-center justify-between pt-3 border-t border-dashed border-primary/10">
+              <div className="flex items-center gap-2 text-[10px] text-muted-foreground font-medium">
+                <RefreshCw className={cn("w-2.5 h-2.5", isUpdating && "animate-spin")} />
+                Live
               </div>
-              <Button variant="ghost" size="sm" className="text-xs text-primary font-bold hover:bg-primary/10">
-                View Trends <TrendingUp className="ml-2 w-3 h-3" />
+              <Button variant="ghost" size="sm" className="h-7 text-[10px] text-primary font-bold hover:bg-primary/5 uppercase tracking-wider">
+                Trends <TrendingUp className="ml-1.5 w-3 h-3" />
               </Button>
             </div>
           </CardContent>

@@ -21,21 +21,21 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="space-y-8 pb-12">
+      <div className="space-y-6 md:space-y-8 pb-12">
         {/* Welcome Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div>
-            <h1 className="text-3xl font-bold tracking-tight text-primary">Good Morning, Alexander</h1>
-            <p className="text-muted-foreground mt-1">
+          <div className="space-y-1">
+            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">Good Morning, Alexander</h1>
+            <p className="text-sm text-muted-foreground">
               Your ticket dashboard is synced across 3 devices.
             </p>
           </div>
-          <div className="flex gap-2">
-            <Button variant="outline" className="bg-white shadow-sm border-none">
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" className="flex-1 md:flex-none bg-white shadow-sm border-none text-xs md:text-sm">
               <Wallet className="mr-2 h-4 w-4" />
               Manage Funds
             </Button>
-            <Button onClick={handleOpenScanner} className="shadow-lg shadow-primary/20 font-bold">
+            <Button onClick={handleOpenScanner} className="flex-1 md:flex-none shadow-lg shadow-primary/20 font-bold text-xs md:text-sm">
               <CirclePlus className="mr-2 h-4 w-4" />
               Scan New Ticket
             </Button>
@@ -45,7 +45,7 @@ export default function DashboardPage() {
         {/* Real-Time Results */}
         <section className="space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold flex items-center gap-2">
+            <h2 className="text-lg md:text-xl font-bold flex items-center gap-2">
               <Zap className="w-5 h-5 text-secondary" />
               Real-Time Results
             </h2>
@@ -54,31 +54,35 @@ export default function DashboardPage() {
         </section>
 
         {/* Analytics Overview */}
-        <section className="grid gap-6 md:grid-cols-2">
-          <LotteryHeatmap />
-          <TrendsChart />
+        <section className="grid gap-6 grid-cols-1 lg:grid-cols-2">
+          <div className="overflow-hidden">
+            <TrendsChart />
+          </div>
+          <div className="hidden lg:block border-2 border-dashed border-primary/10 rounded-3xl p-4 bg-primary/5">
+            <LotteryHeatmap />
+          </div>
         </section>
 
         {/* Bottom Banner */}
-        <section className="rounded-2xl bg-gradient-to-br from-primary to-primary/80 p-8 text-white shadow-xl relative overflow-hidden">
-          <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
-            <div className="max-w-md text-center md:text-left">
-              <h3 className="text-2xl font-bold mb-2">Maximize Your Winning Odds</h3>
-              <p className="text-white/80 mb-6">
+        <section className="rounded-2xl md:rounded-[2.5rem] bg-gradient-to-br from-primary to-primary/80 p-6 md:p-10 text-white shadow-xl relative overflow-hidden">
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
+            <div className="max-w-md">
+              <h3 className="text-xl md:text-2xl font-bold mb-2">Maximize Your Winning Odds</h3>
+              <p className="text-sm text-white/80 mb-6">
                 Use our AI-driven historical trend analysis to make informed decisions for your next draw.
               </p>
-              <Button className="bg-secondary hover:bg-secondary/90 text-white font-bold border-none shadow-lg px-8">
+              <Button className="w-full sm:w-auto bg-secondary hover:bg-secondary/90 text-white font-bold border-none shadow-lg px-8">
                 Get Premium Analytics
               </Button>
             </div>
-            <div className="flex gap-4">
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 text-center">
-                <p className="text-3xl font-bold mb-1">94%</p>
-                <p className="text-xs uppercase font-bold tracking-widest text-white/70">Sync Rate</p>
+            <div className="flex gap-3 md:gap-4 w-full sm:w-auto">
+              <div className="flex-1 bg-white/10 backdrop-blur-md p-4 md:p-6 rounded-xl border border-white/20 text-center">
+                <p className="text-2xl md:text-3xl font-bold mb-1">94%</p>
+                <p className="text-[10px] uppercase font-bold tracking-widest text-white/70">Sync Rate</p>
               </div>
-              <div className="bg-white/10 backdrop-blur-md p-6 rounded-xl border border-white/20 text-center">
-                <p className="text-3xl font-bold mb-1">2ms</p>
-                <p className="text-xs uppercase font-bold tracking-widest text-white/70">Scan Time</p>
+              <div className="flex-1 bg-white/10 backdrop-blur-md p-4 md:p-6 rounded-xl border border-white/20 text-center">
+                <p className="text-2xl md:text-3xl font-bold mb-1">2ms</p>
+                <p className="text-[10px] uppercase font-bold tracking-widest text-white/70">Scan Time</p>
               </div>
             </div>
           </div>
@@ -87,12 +91,13 @@ export default function DashboardPage() {
         </section>
 
         {/* Security Footer Info */}
-        <div className="flex items-center justify-center gap-6 text-muted-foreground py-4 opacity-60">
-          <div className="flex items-center gap-2 text-xs font-medium">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-6 text-muted-foreground py-4 opacity-60">
+          <div className="flex items-center gap-2 text-[10px] md:text-xs font-medium uppercase tracking-wider">
             <ShieldCheck className="w-4 h-4" />
             256-bit Encrypted
           </div>
-          <div className="flex items-center gap-2 text-xs font-medium">
+          <div className="hidden sm:block w-1 h-1 bg-muted-foreground rounded-full" />
+          <div className="flex items-center gap-2 text-[10px] md:text-xs font-medium uppercase tracking-wider">
             <TrendingUp className="w-4 h-4" />
             Verified Statistics
           </div>
