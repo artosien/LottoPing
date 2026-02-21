@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -13,7 +12,8 @@ import {
   ChevronRight,
   Download,
   Wrench,
-  Maximize2
+  Maximize2,
+  X
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -29,11 +29,12 @@ import {
 } from "@/components/ui/dialog"
 import { LotteryHeatmap } from "@/components/analytics/heatmap"
 import { TicketScanner } from "@/components/scanner/ticket-scanner"
+import { UserBehaviorDashboard } from "@/components/analytics/user-behavior-dashboard"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
   { name: "Ticket Scanner", href: "#scanner", icon: Scan, isScanner: true },
-  { name: "Analytics", href: "/analytics", icon: BarChart3 },
+  { name: "Analytics", href: "#analytics", icon: BarChart3, isAnalytics: true },
   { name: "My Tickets", href: "/tickets", icon: Ticket },
   { name: "Alerts", href: "/alerts", icon: Bell },
 ]
@@ -42,6 +43,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
   const [isPwaInstallable, setIsPwaInstallable] = React.useState(false)
   const [isScannerOpen, setIsScannerOpen] = React.useState(false)
+  const [isAnalyticsOpen, setIsAnalyticsOpen] = React.useState(false)
 
   React.useEffect(() => {
     window.addEventListener('beforeinstallprompt', (e: any) => {
@@ -50,10 +52,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     })
 
     const handleOpenScanner = () => setIsScannerOpen(true)
+    const handleOpenAnalytics = () => setIsAnalyticsOpen(true)
+    
     window.addEventListener('open-scanner', handleOpenScanner)
+    window.addEventListener('open-analytics', handleOpenAnalytics)
     
     return () => {
       window.removeEventListener('open-scanner', handleOpenScanner)
+      window.removeEventListener('open-analytics', handleOpenAnalytics)
     }
   }, [])
 
@@ -76,6 +82,23 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   className={cn(
                     "w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-left",
                     isScannerOpen 
+                      ? "bg-primary text-primary-foreground shadow-lg" 
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  <item.icon className="w-5 h-5" />
+                  {item.name}
+                </button>
+              )
+            }
+            if (item.isAnalytics) {
+              return (
+                <button 
+                  key={item.name} 
+                  onClick={() => setIsAnalyticsOpen(true)}
+                  className={cn(
+                    "w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-left",
+                    isAnalyticsOpen 
                       ? "bg-primary text-primary-foreground shadow-lg" 
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
@@ -115,7 +138,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DialogTrigger asChild>
                 <Button 
                   variant="outline" 
-                  className="w-full flex flex-col items-start gap-1 p-4 h-auto bg-muted/30 border-muted/50 hover:bg-muted/50 hover:border-primary/20 group transition-all"
+                  className="w-full flex flex-col items-start gap-1 p-4 h-auto bg-muted/30 border-muted/50 hover:bg-muted/50 hover:border-primary/20 group transition-all text-left"
                 >
                   <div className="flex items-center justify-between w-full">
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight flex items-center gap-2">
@@ -204,6 +227,33 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <TicketScanner onClose={() => setIsScannerOpen(false)} />
             </div>
           </ScrollArea>
+        </SheetContent>
+      </Sheet>
+
+      {/* Global Slide-in Analytics Sheet */}
+      <Sheet open={isAnalyticsOpen} onOpenChange={setIsAnalyticsOpen}>
+        <SheetContent 
+          side="right" 
+          className="w-full sm:max-w-xl p-0 border-l-2 border-primary/10 shadow-2xl overflow-hidden focus:outline-none"
+        >
+          <div className="h-full flex flex-col bg-white">
+            <div className="p-6 border-b flex items-center justify-between bg-primary/5">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary rounded-lg">
+                  <BarChart3 className="w-5 h-5 text-white" />
+                </div>
+                <SheetTitle className="text-xl font-bold text-primary">Analytics Dashboard</SheetTitle>
+              </div>
+              <Button variant="ghost" size="icon" onClick={() => setIsAnalyticsOpen(false)} className="rounded-full">
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+            <ScrollArea className="flex-1">
+              <div className="p-6">
+                <UserBehaviorDashboard />
+              </div>
+            </ScrollArea>
+          </div>
         </SheetContent>
       </Sheet>
     </div>
