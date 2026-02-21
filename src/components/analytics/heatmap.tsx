@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -20,7 +19,8 @@ import {
   Dices,
   Info,
   Calendar as CalendarIcon,
-  LineChart as LineChartIcon
+  LineChart as LineChartIcon,
+  ShieldAlert
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -451,6 +451,26 @@ export function LotteryHeatmap() {
               </div>
             </div>
           </section>
+
+          {/* Disclaimer & Info Section */}
+          <div className="space-y-4 pb-8">
+            <div className="flex items-start gap-4 p-6 rounded-3xl bg-secondary/5 border border-dashed border-secondary/20">
+              <Info className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
+              <p className="text-[11px] text-muted-foreground leading-relaxed italic">
+                <strong>Analysis Tip:</strong> Statistical variance is higher over shorter custom ranges. We recommend looking at least 180 days of history for consistent pattern identification.
+              </p>
+            </div>
+
+            <div className="flex items-start gap-4 p-6 rounded-3xl bg-destructive/5 border border-dashed border-destructive/20">
+              <ShieldAlert className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
+              <div className="space-y-1">
+                <h4 className="text-[10px] font-black uppercase tracking-widest text-destructive">Responsible Play Disclaimer</h4>
+                <p className="text-[11px] text-muted-foreground leading-relaxed">
+                  This tool is for entertainment and statistical analysis purposes only. The lottery is a game of pure chance. Using these historical insights or statistical data does not increase your odds of winning or guarantee any financial gain. Please play responsibly. If you or someone you know is struggling with gambling, please seek professional support.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </ScrollArea>
 
