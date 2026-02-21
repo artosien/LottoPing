@@ -1,4 +1,3 @@
-
 "use client"
 
 import * as React from "react"
@@ -38,6 +37,7 @@ import { TicketList } from "@/components/tickets/ticket-list"
 import { DrawAlerts } from "@/components/alerts/draw-alerts"
 import { LiveBroadcast } from "@/components/live/live-broadcast"
 import { AnimatedBanner } from "@/components/layout/animated-banner"
+import { AboutContent } from "@/components/about/about-content"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -46,7 +46,7 @@ const navItems = [
   { name: "Analytics", href: "#analytics", icon: BarChart3, isAnalytics: true },
   { name: "My Tickets", href: "#tickets", icon: Ticket, isTickets: true },
   { name: "Alerts", href: "#alerts", icon: Bell, isAlerts: true },
-  { name: "About Us", href: "/about", icon: Info },
+  { name: "About Us", href: "#about", icon: Info, isAbout: true },
 ]
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -57,6 +57,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isTicketsOpen, setIsTicketsOpen] = React.useState(false)
   const [isAlertsOpen, setIsAlertsOpen] = React.useState(false)
   const [isLiveOpen, setIsLiveOpen] = React.useState(false)
+  const [isAboutOpen, setIsAboutOpen] = React.useState(false)
   const [showScrollTop, setShowScrollTop] = React.useState(false)
 
   React.useEffect(() => {
@@ -70,12 +71,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     const handleOpenTickets = () => setIsTicketsOpen(true)
     const handleOpenAlerts = () => setIsAlertsOpen(true)
     const handleOpenLive = () => setIsLiveOpen(true)
+    const handleOpenAbout = () => setIsAboutOpen(true)
     
     window.addEventListener('open-scanner', handleOpenScanner)
     window.addEventListener('open-analytics', handleOpenAnalytics)
     window.addEventListener('open-tickets', handleOpenTickets)
     window.addEventListener('open-alerts', handleOpenAlerts)
     window.addEventListener('open-live', handleOpenLive)
+    window.addEventListener('open-about', handleOpenAbout)
 
     const handleScroll = () => {
       if (window.scrollY > 400) {
@@ -93,6 +96,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       window.removeEventListener('open-tickets', handleOpenTickets)
       window.removeEventListener('open-alerts', handleOpenAlerts)
       window.removeEventListener('open-live', handleOpenLive)
+      window.removeEventListener('open-about', handleOpenAbout)
       window.removeEventListener('scroll', handleScroll)
     }
   }, [])
@@ -117,7 +121,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                            (item.isTickets && isTicketsOpen) ||
                            (item.isAlerts && isAlertsOpen) ||
                            (item.isLive && isLiveOpen) ||
-                           (pathname === item.href && !item.isScanner && !item.isAnalytics && !item.isTickets && !item.isAlerts && !item.isLive)
+                           (item.isAbout && isAboutOpen) ||
+                           (pathname === item.href && !item.isScanner && !item.isAnalytics && !item.isTickets && !item.isAlerts && !item.isLive && !item.isAbout)
 
             const handleClick = () => {
               if (item.isScanner) setIsScannerOpen(true)
@@ -125,9 +130,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               else if (item.isTickets) setIsTicketsOpen(true)
               else if (item.isAlerts) setIsAlertsOpen(true)
               else if (item.isLive) setIsLiveOpen(true)
+              else if (item.isAbout) setIsAboutOpen(true)
             }
 
-            if (item.isScanner || item.isAnalytics || item.isTickets || item.isAlerts || item.isLive) {
+            if (item.isScanner || item.isAnalytics || item.isTickets || item.isAlerts || item.isLive || item.isAbout) {
               return (
                 <button 
                   key={item.name} 
@@ -278,8 +284,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 <h4 className="text-xs font-black uppercase tracking-[0.2em] text-primary">Quick Links</h4>
                 <nav className="flex flex-col gap-2">
                   <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Dashboard</Link>
-                  <Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About Us</Link>
-                  <Link href="/about#feedback" className="text-sm text-muted-foreground hover:text-primary transition-colors">Feedback</Link>
+                  <button onClick={() => setIsAboutOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">About Us</button>
+                  <button onClick={() => setIsAboutOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">Feedback</button>
                   <button onClick={() => setIsAlertsOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">Notification Settings</button>
                 </nav>
               </div>
@@ -303,8 +309,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 © {new Date().getFullYear()} LottoPing Studio. Not affiliated with PCSO.
               </p>
               <div className="flex gap-6">
-                <Link href="/about" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Legal</Link>
-                <Link href="/about" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Privacy</Link>
+                <button onClick={() => setIsAboutOpen(true)} className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Legal</button>
+                <button onClick={() => setIsAboutOpen(true)} className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Privacy</button>
               </div>
             </div>
           </footer>
@@ -371,6 +377,24 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <ScrollArea className="h-full">
             <div className="p-6 md:p-12 max-w-3xl mx-auto">
               <DrawAlerts />
+            </div>
+          </ScrollArea>
+        </SheetContent>
+      </Sheet>
+
+      {/* Global Slide-up About Sheet */}
+      <Sheet open={isAboutOpen} onOpenChange={setIsAboutOpen}>
+        <SheetContent 
+          side="bottom" 
+          className="h-[92vh] sm:h-[88vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden focus:outline-none"
+        >
+          <SheetHeader className="sr-only">
+            <SheetTitle>About LottoPing</SheetTitle>
+          </SheetHeader>
+          <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
+          <ScrollArea className="h-full">
+            <div className="p-6 md:p-12">
+              <AboutContent />
             </div>
           </ScrollArea>
         </SheetContent>
