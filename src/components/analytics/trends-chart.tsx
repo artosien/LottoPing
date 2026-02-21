@@ -41,6 +41,20 @@ const chartConfig = {
 } satisfies ChartConfig
 
 export function TrendsChart() {
+  const [mounted, setMounted] = React.useState(false)
+
+  React.useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  if (!mounted) {
+    return (
+      <Card className="border-none shadow-lg h-[400px] flex items-center justify-center">
+        <div className="text-muted-foreground animate-pulse">Loading Trends...</div>
+      </Card>
+    )
+  }
+
   return (
     <Card className="border-none shadow-lg">
       <CardHeader>
@@ -69,7 +83,7 @@ export function TrendsChart() {
               tickLine={false}
               axisLine={false}
               tickMargin={8}
-              tickFormatter={(value) => `$${value}M`}
+              tickFormatter={(value) => `₱${value}M`}
             />
             <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
             <Line

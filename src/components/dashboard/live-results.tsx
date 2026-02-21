@@ -17,14 +17,14 @@ const INITIAL_RESULTS = [
 export function LiveResults() {
   const [results, setResults] = React.useState(INITIAL_RESULTS)
   const [isUpdating, setIsUpdating] = React.useState(false)
+  const [mounted, setMounted] = React.useState(false)
 
-  // Simulate real-time updates
   React.useEffect(() => {
+    setMounted(true)
     const interval = setInterval(() => {
       setIsUpdating(true)
       setTimeout(() => {
         setResults(prev => prev.map(res => {
-          // Determine max number based on game type
           let maxNum = 49;
           if (res.name.includes("58")) maxNum = 58;
           else if (res.name.includes("55")) maxNum = 55;
@@ -39,6 +39,16 @@ export function LiveResults() {
     }, 15000)
     return () => clearInterval(interval)
   }, [])
+
+  if (!mounted) {
+    return (
+      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {INITIAL_RESULTS.map((res) => (
+          <div key={res.id} className="h-[250px] rounded-lg bg-muted animate-pulse" />
+        ))}
+      </div>
+    )
+  }
 
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -71,18 +81,6 @@ export function LiveResults() {
                   <span className="relative z-10">{num}</span>
                 </div>
               ))}
-              {lottery.bonus && (
-                <div 
-                  className={cn(
-                    "w-11 h-11 rounded-full flex items-center justify-center font-bold text-lg text-white transition-all relative overflow-hidden border-none",
-                    "bg-secondary shadow-[inset_-3px_-3px_7px_rgba(0,0,0,0.3),inset_3px_3px_7px_rgba(255,255,255,0.4),0_10px_20px_-5px_rgba(0,0,0,0.3)]",
-                    "group-hover:scale-110"
-                  )}
-                >
-                  <div className="absolute top-[15%] left-[20%] w-[35%] h-[25%] bg-white/30 rounded-full blur-[1px]" />
-                  <span className="relative z-10">{lottery.bonus}</span>
-                </div>
-              )}
             </div>
             <div className="flex items-center justify-between mt-6 pt-4 border-t border-dashed">
               <div className="flex items-center gap-2 text-xs text-muted-foreground font-medium">

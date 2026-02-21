@@ -5,7 +5,7 @@ import { LotteryHeatmap } from "@/components/analytics/heatmap"
 import { TrendsChart } from "@/components/analytics/trends-chart"
 import { Button } from "@/components/ui/button"
 import { 
-  PlusCircle, 
+  CirclePlus, 
   ArrowRight, 
   Wallet, 
   ShieldCheck, 
@@ -33,7 +33,7 @@ export default function DashboardPage() {
             </Button>
             <Link href="/scanner">
               <Button className="shadow-lg shadow-primary/20 font-bold">
-                <PlusCircle className="mr-2 h-4 w-4" />
+                <CirclePlus className="mr-2 h-4 w-4" />
                 Scan New Ticket
               </Button>
             </Link>
