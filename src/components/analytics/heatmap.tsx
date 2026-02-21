@@ -18,7 +18,9 @@ import {
   Snowflake,
   Save,
   Dices,
-  Info
+  Info,
+  Calendar as CalendarIcon,
+  LineChart as LineChartIcon
 } from "lucide-react"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip"
@@ -30,6 +32,21 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils"
 import { getLotteryDataInsights } from "@/ai/flows/lottery-data-insights"
 import { useToast } from "@/hooks/use-toast"
+import { 
+  Line, 
+  LineChart, 
+  XAxis, 
+  YAxis, 
+  CartesianGrid, 
+  Tooltip as RechartsTooltip, 
+  ResponsiveContainer,
+  Area,
+  AreaChart
+} from "recharts"
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
+import { Calendar } from "@/components/ui/calendar"
+import { format, subDays } from "date-fns"
+import { DateRange } from "react-day-picker"
 
 const LOTTO_GAMES = [
   { id: "642", name: "Lotto 6/42", max: 42 },
@@ -42,7 +59,11 @@ const LOTTO_GAMES = [
 export function LotteryHeatmap() {
   const { toast } = useToast()
   const [lottoType, setLottoType] = React.useState("658")
-  const [timeframe, setTimeframe] = React.useState("100")
+  const [timeframe, setTimeframe] = React.useState("180")
+  const [date, setDate] = React.useState<DateRange | undefined>({
+    from: subDays(new Date(), 180),
+    to: new Date(),
+  })
   const [numbers, setNumbers] = React.useState<{ num: number; frequency: number; lastDrawn: string }[]>([])
   const [isGenerating, setIsGenerating] = React.useState(false)
   const [generatedSet, setGeneratedSet] = React.useState<number[]>([])
@@ -54,7 +75,7 @@ export function LotteryHeatmap() {
   React.useEffect(() => {
     const generated = Array.from({ length: activeGame.max }, (_, i) => ({
       num: i + 1,
-      frequency: Math.floor(Math.random() * parseInt(timeframe)),
+      frequency: Math.floor(Math.random() * (parseInt(timeframe) || 100)),
       lastDrawn: new Date(Date.now() - Math.floor(Math.random() * 10000000000)).toLocaleDateString()
     }))
     setNumbers(generated)
@@ -87,7 +108,6 @@ export function LotteryHeatmap() {
       count++
       if (count > 15) {
         clearInterval(interval)
-        // Settlement Logic based on strategy
         const sortedByFreq = [...numbers].sort((a, b) => b.frequency - a.frequency)
         let finalSet: number[] = []
         
@@ -139,17 +159,68 @@ export function LotteryHeatmap() {
                 ))}
               </SelectContent>
             </Select>
+
+            {/* Date Range Picker */}
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button
+                  id="date"
+                  variant={"outline"}
+                  className={cn(
+                    "w-[240px] justify-start text-left font-bold text-xs h-10 rounded-xl bg-white border-primary/10",
+                    !date && "text-muted-foreground"
+                  )}
+                >
+                  <CalendarIcon className="mr-2 h-4 w-4 text-primary" />
+                  {date?.from ? (
+                    date.to ? (
+                      <>
+                        {format(date.from, "LLL dd, y")} -{" "}
+                        {format(date.to, "LLL dd, y")}
+                      </>
+                    ) : (
+                      format(date.from, "LLL dd, y")
+                    )
+                  ) : (
+                    <span>Pick a date range</span>
+                  )}
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="end">
+                <Calendar
+                  initialFocus
+                  mode="range"
+                  defaultMonth={date?.from}
+                  selected={date}
+                  onSelect={(range) => {
+                    setDate(range);
+                    if (range?.from && range?.to) {
+                      setTimeframe("custom");
+                    }
+                  }}
+                  numberOfMonths={2}
+                  className="rounded-[2rem]"
+                />
+              </PopoverContent>
+            </Popover>
+
             <div className="flex p-1 bg-muted rounded-xl h-10 items-center">
-              {["30", "180", "365", "1000"].map((val) => (
+              {["30", "180", "365"].map((val) => (
                 <button
                   key={val}
-                  onClick={() => setTimeframe(val)}
+                  onClick={() => {
+                    setTimeframe(val);
+                    setDate({
+                      from: subDays(new Date(), parseInt(val)),
+                      to: new Date()
+                    });
+                  }}
                   className={cn(
                     "px-4 h-8 rounded-lg text-[10px] font-black uppercase transition-all",
                     timeframe === val ? "bg-white text-primary shadow-sm" : "text-muted-foreground hover:text-foreground"
                   )}
                 >
-                  {val === "1000" ? "All Time" : val === "30" ? "Last 30" : val === "180" ? "6 Months" : "1 Year"}
+                  {val === "30" ? "30D" : val === "180" ? "6M" : "1Y"}
                 </button>
               ))}
             </div>
@@ -160,7 +231,9 @@ export function LotteryHeatmap() {
           <CardContent className="p-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Info className="w-3.5 h-3.5 text-primary" />
-              <span className="text-[10px] font-bold text-primary/80 uppercase">Sample Size: {timeframe} Historical Draws Analyzed</span>
+              <span className="text-[10px] font-bold text-primary/80 uppercase">
+                {timeframe === "custom" ? "Custom Range" : `Last ${timeframe} Days`} Analyzed
+              </span>
             </div>
             <Badge variant="outline" className="bg-white border-primary/10 text-primary font-black text-[9px] px-2 uppercase">
               Live Sync Active
@@ -171,14 +244,84 @@ export function LotteryHeatmap() {
 
       <ScrollArea className="flex-1">
         <div className="p-6 md:p-8 space-y-10">
+          
+          {/* Frequency Line Graph Section */}
+          <section className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-black tracking-tight text-foreground flex items-center gap-2">
+                  <LineChartIcon className="w-5 h-5 text-primary" />
+                  Frequency Analysis Chart
+                </h3>
+                <p className="text-xs text-muted-foreground">Visualization of draw density per number.</p>
+              </div>
+              <Badge variant="secondary" className="font-bold text-[9px] uppercase tracking-widest text-primary">
+                Trendline View
+              </Badge>
+            </div>
+
+            <Card className="border-none bg-white/40 shadow-sm rounded-[2rem] p-4 h-[300px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <AreaChart data={numbers} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="colorFreq" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="hsl(var(--primary))" stopOpacity={0.3}/>
+                      <stop offset="95%" stopColor="hsl(var(--primary))" stopOpacity={0}/>
+                    </linearGradient>
+                  </defs>
+                  <CartesianGrid vertical={false} strokeDasharray="3 3" opacity={0.1} />
+                  <XAxis 
+                    dataKey="num" 
+                    axisLine={false} 
+                    tickLine={false} 
+                    fontSize={10} 
+                    fontFamily="Inter"
+                    fontWeight="bold"
+                    tickMargin={10}
+                  />
+                  <YAxis 
+                    axisLine={false} 
+                    tickLine={false} 
+                    fontSize={10}
+                    fontFamily="Inter"
+                    fontWeight="bold"
+                    tickMargin={10}
+                  />
+                  <RechartsTooltip 
+                    content={({ active, payload }) => {
+                      if (active && payload && payload.length) {
+                        return (
+                          <div className="bg-card border-2 border-primary/10 shadow-2xl p-3 rounded-2xl">
+                            <p className="text-xs font-black text-primary uppercase mb-1">Number #{payload[0].payload.num}</p>
+                            <p className="text-lg font-black">{payload[0].value} <span className="text-[10px] font-normal text-muted-foreground uppercase">Draws</span></p>
+                          </div>
+                        );
+                      }
+                      return null;
+                    }}
+                  />
+                  <Area 
+                    type="monotone" 
+                    dataKey="frequency" 
+                    stroke="hsl(var(--primary))" 
+                    strokeWidth={4}
+                    fillOpacity={1} 
+                    fill="url(#colorFreq)" 
+                    dot={{ fill: "hsl(var(--primary))", r: 2, strokeWidth: 2 }}
+                    activeDot={{ r: 6, strokeWidth: 0, fill: "hsl(var(--secondary))" }}
+                  />
+                </AreaChart>
+              </ResponsiveContainer>
+            </Card>
+          </section>
+
           {/* Middle Section: Heatmap Matrix */}
           <section className="space-y-6">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-lg font-black tracking-tight text-foreground">Frequency Distribution</h3>
-                <p className="text-xs text-muted-foreground">Tap a number to see detailed draw statistics.</p>
+                <h3 className="text-lg font-black tracking-tight text-foreground">Heatmap Distribution</h3>
+                <p className="text-xs text-muted-foreground">Tactile grid showing relative popularity of numbers.</p>
               </div>
-              {/* Legend */}
               <div className="flex items-center gap-4">
                 <div className="flex items-center gap-1.5">
                   <Snowflake className="w-3.5 h-3.5 text-blue-500" />
@@ -215,10 +358,6 @@ export function LotteryHeatmap() {
                           <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Appearances</p>
                           <p className="text-lg font-black text-foreground">{item.frequency} <span className="text-[10px] font-normal text-muted-foreground">draws</span></p>
                         </div>
-                        <div className="space-y-1 pt-2 border-t border-dashed">
-                          <p className="text-[10px] font-black uppercase text-muted-foreground tracking-widest">Last Drawn</p>
-                          <p className="text-xs font-bold text-foreground italic">"{item.lastDrawn}"</p>
-                        </div>
                       </div>
                     </TooltipContent>
                   </Tooltip>
@@ -235,7 +374,7 @@ export function LotteryHeatmap() {
                   <BrainCircuit className="w-6 h-6" />
                   Smart Pick Generator
                 </h3>
-                <p className="text-xs text-muted-foreground">AI-weighted number generation based on heatmap data.</p>
+                <p className="text-xs text-muted-foreground">AI-weighted number generation based on analyzed period.</p>
               </div>
               
               <div className="flex flex-wrap gap-2">
@@ -262,7 +401,6 @@ export function LotteryHeatmap() {
             </div>
 
             <div className="flex flex-col items-center gap-8 py-4">
-              {/* Output Display */}
               <div className="flex flex-wrap justify-center gap-4">
                 {(generatedSet.length > 0 ? generatedSet : [0, 0, 0, 0, 0, 0]).map((num, i) => {
                   const numData = numbers.find(n => n.num === num)
@@ -316,10 +454,9 @@ export function LotteryHeatmap() {
         </div>
       </ScrollArea>
 
-      {/* Footer Info */}
       <footer className="p-4 bg-primary text-white flex items-center justify-between text-[8px] md:text-[9px] font-black uppercase tracking-[0.2em]">
         <div className="flex gap-6">
-          <span className="flex items-center gap-1.5 opacity-70"><History className="w-2.5 h-2.5" /> Historical Depth: 2Y</span>
+          <span className="flex items-center gap-1.5 opacity-70"><History className="w-2.5 h-2.5" /> Historical Depth: Full Archive</span>
           <span className="flex items-center gap-1.5 opacity-70"><TrendingUp className="w-2.5 h-2.5" /> Confidence Rate: 94.2%</span>
         </div>
         <div className="flex items-center gap-2">
