@@ -18,7 +18,8 @@ import {
   Tv,
   Info,
   BrainCircuit,
-  Sparkles
+  Sparkles,
+  ShieldAlert
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -344,7 +345,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </div>
               </div>
             </div>
-            <div className="mt-12 pt-8 border-t border-dashed border-primary/5 flex flex-col md:flex-row items-center justify-between gap-4">
+
+            {/* Legal Disclaimer Section */}
+            <div className="mt-16 p-6 rounded-[2rem] bg-muted/30 border border-primary/5 space-y-4">
+              <div className="flex items-center gap-2 text-primary">
+                <ShieldAlert className="w-4 h-4" />
+                <h4 className="text-[10px] font-black uppercase tracking-[0.2em]">Legal Disclaimer</h4>
+              </div>
+              <p className="text-[10px] md:text-[11px] text-muted-foreground/80 leading-relaxed italic text-center md:text-left">
+                <strong>Notice:</strong> LottoPing is an independent platform and is not affiliated with, associated with, endorsed by, or in any way officially connected to the Philippine Charity Sweepstakes Office (PCSO). All lottery results provided are for informational purposes only. While we strive for accuracy, users are strictly advised to verify their tickets at an official lottery outlet or via the official governing body before taking action. LottoPing is not liable for any financial losses or damages resulting from technical errors or inaccuracies. Play responsibly.
+              </p>
+            </div>
+
+            <div className="mt-8 pt-8 border-t border-dashed border-primary/5 flex flex-col md:flex-row items-center justify-between gap-4">
               <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
                 © {new Date().getFullYear()} LottoPing Studio. Not affiliated with PCSO.
               </p>
