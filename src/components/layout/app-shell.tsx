@@ -16,7 +16,8 @@ import {
   Maximize2,
   X,
   ArrowUp,
-  Tv
+  Tv,
+  Info
 } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -45,6 +46,7 @@ const navItems = [
   { name: "Analytics", href: "#analytics", icon: BarChart3, isAnalytics: true },
   { name: "My Tickets", href: "#tickets", icon: Ticket, isTickets: true },
   { name: "Alerts", href: "#alerts", icon: Bell, isAlerts: true },
+  { name: "About Us", href: "/about", icon: Info },
 ]
 
 export function AppShell({ children }: { children: React.ReactNode }) {
@@ -259,6 +261,53 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Page Area */}
         <div className="flex-1 p-3 md:p-8 max-w-7xl mx-auto w-full">
           {children}
+
+          {/* Footer Section */}
+          <footer className="mt-20 pt-12 pb-12 border-t border-primary/5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
+              <div className="space-y-4">
+                <div className="flex items-center justify-center md:justify-start gap-3 font-headline font-black text-2xl text-primary">
+                  <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">L</div>
+                  <span>Lottoping</span>
+                </div>
+                <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto md:mx-0">
+                  Professional lottery insights, real-time results, and historical trend analysis in one sleek package.
+                </p>
+              </div>
+              <div className="space-y-4">
+                <h4 className="text-xs font-black uppercase tracking-[0.2em] text-primary">Quick Links</h4>
+                <nav className="flex flex-col gap-2">
+                  <Link href="/" className="text-sm text-muted-foreground hover:text-primary transition-colors">Dashboard</Link>
+                  <Link href="/about" className="text-sm text-muted-foreground hover:text-primary transition-colors">About Us</Link>
+                  <Link href="/about#feedback" className="text-sm text-muted-foreground hover:text-primary transition-colors">Feedback</Link>
+                  <button onClick={() => setIsAlertsOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors text-center md:text-left">Notification Settings</button>
+                </nav>
+              </div>
+              <div className="space-y-4">
+                <h4 className="text-xs font-black uppercase tracking-[0.2em] text-primary">Community</h4>
+                <p className="text-xs text-muted-foreground leading-relaxed">
+                  Join thousands of users tracking their winning numbers. Play responsibly and verify all results with official outlets.
+                </p>
+                <div className="flex justify-center md:justify-start gap-4">
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary hover:text-white transition-all">
+                    <Tv className="w-4 h-4" />
+                  </div>
+                  <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary cursor-pointer hover:bg-primary hover:text-white transition-all">
+                    <BarChart3 className="w-4 h-4" />
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="mt-12 pt-8 border-t border-dashed border-primary/5 flex flex-col md:flex-row items-center justify-between gap-4">
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60">
+                © {new Date().getFullYear()} LottoPing Studio. Not affiliated with PCSO.
+              </p>
+              <div className="flex gap-6">
+                <Link href="/about" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Legal</Link>
+                <Link href="/about" className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground/60 hover:text-primary transition-colors">Privacy</Link>
+              </div>
+            </div>
+          </footer>
         </div>
       </main>
 
