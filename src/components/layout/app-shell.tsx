@@ -213,6 +213,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Button>
               </SheetTrigger>
               <SheetContent side="left" className="p-0 w-[280px] border-r-2 border-primary/10">
+                <SheetHeader className="sr-only">
+                  <SheetTitle>Navigation Menu</SheetTitle>
+                </SheetHeader>
                 <SidebarContent />
               </SheetContent>
             </Sheet>
@@ -231,6 +234,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           side="bottom" 
           className="h-[92vh] sm:h-[88vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden focus:outline-none"
         >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Ticket Scanner</SheetTitle>
+          </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
             <div className="p-4 md:p-10">
@@ -246,6 +252,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           side="bottom" 
           className="h-[80vh] sm:h-[75vh] p-0 border-t-2 border-primary/20 rounded-t-[2.5rem] md:rounded-t-[3.5rem] overflow-hidden focus:outline-none"
         >
+          <SheetHeader className="sr-only">
+            <SheetTitle>Draw Alerts</SheetTitle>
+          </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
             <div className="p-6 md:p-12 max-w-3xl mx-auto">
