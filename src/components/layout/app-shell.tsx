@@ -30,12 +30,13 @@ import {
 import { LotteryHeatmap } from "@/components/analytics/heatmap"
 import { TicketScanner } from "@/components/scanner/ticket-scanner"
 import { UserBehaviorDashboard } from "@/components/analytics/user-behavior-dashboard"
+import { TicketList } from "@/components/tickets/ticket-list"
 
 const navItems = [
   { name: "Dashboard", href: "/", icon: LayoutDashboard },
-  { name: "Ticket Scanner", href: "#scanner", icon: Scan, isScanner: true },
+  { name: "Scanner", href: "#scanner", icon: Scan, isScanner: true },
   { name: "Analytics", href: "#analytics", icon: BarChart3, isAnalytics: true },
-  { name: "My Tickets", href: "/tickets", icon: Ticket },
+  { name: "My Tickets", href: "#tickets", icon: Ticket, isTickets: true },
   { name: "Alerts", href: "/alerts", icon: Bell },
 ]
 
@@ -44,6 +45,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isPwaInstallable, setIsPwaInstallable] = React.useState(false)
   const [isScannerOpen, setIsScannerOpen] = React.useState(false)
   const [isAnalyticsOpen, setIsAnalyticsOpen] = React.useState(false)
+  const [isTicketsOpen, setIsTicketsOpen] = React.useState(false)
 
   React.useEffect(() => {
     window.addEventListener('beforeinstallprompt', (e: any) => {
@@ -53,13 +55,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
     const handleOpenScanner = () => setIsScannerOpen(true)
     const handleOpenAnalytics = () => setIsAnalyticsOpen(true)
+    const handleOpenTickets = () => setIsTicketsOpen(true)
     
     window.addEventListener('open-scanner', handleOpenScanner)
     window.addEventListener('open-analytics', handleOpenAnalytics)
+    window.addEventListener('open-tickets', handleOpenTickets)
     
     return () => {
       window.removeEventListener('open-scanner', handleOpenScanner)
       window.removeEventListener('open-analytics', handleOpenAnalytics)
+      window.removeEventListener('open-tickets', handleOpenTickets)
     }
   }, [])
 
@@ -80,9 +85,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   key={item.name} 
                   onClick={() => setIsScannerOpen(true)}
                   className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-left",
+                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left",
                     isScannerOpen 
-                      ? "bg-primary text-primary-foreground shadow-lg" 
+                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
                 >
@@ -97,9 +102,26 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   key={item.name} 
                   onClick={() => setIsAnalyticsOpen(true)}
                   className={cn(
-                    "w-full flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors text-left",
+                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left",
                     isAnalyticsOpen 
-                      ? "bg-primary text-primary-foreground shadow-lg" 
+                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
+                      : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                  )}
+                >
+                  <item.icon className="w-5 h-5" />
+                  {item.name}
+                </button>
+              )
+            }
+            if (item.isTickets) {
+              return (
+                <button 
+                  key={item.name} 
+                  onClick={() => setIsTicketsOpen(true)}
+                  className={cn(
+                    "w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all text-left",
+                    isTicketsOpen 
+                      ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
                       : "text-muted-foreground hover:bg-muted hover:text-foreground"
                   )}
                 >
@@ -111,9 +133,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <Link key={item.name} href={item.href}>
                 <span className={cn(
-                  "flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors",
+                  "flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all",
                   pathname === item.href 
-                    ? "bg-primary text-primary-foreground shadow-lg" 
+                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-[1.02]" 
                     : "text-muted-foreground hover:bg-muted hover:text-foreground"
                 )}>
                   <item.icon className="w-5 h-5" />
@@ -138,7 +160,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DialogTrigger asChild>
                 <Button 
                   variant="outline" 
-                  className="w-full flex flex-col items-start gap-1 p-4 h-auto bg-muted/30 border-muted/50 hover:bg-muted/50 hover:border-primary/20 group transition-all text-left"
+                  className="w-full flex flex-col items-start gap-1 p-4 h-auto bg-muted/30 border-muted/50 hover:bg-muted/50 hover:border-primary/20 group transition-all text-left rounded-2xl"
                 >
                   <div className="flex items-center justify-between w-full">
                     <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-tight flex items-center gap-2">
@@ -154,7 +176,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-4xl p-0 border-none bg-transparent shadow-none overflow-hidden">
-                <div className="bg-background rounded-lg overflow-hidden border shadow-2xl">
+                <div className="bg-background rounded-3xl overflow-hidden border shadow-2xl">
                   <LotteryHeatmap />
                 </div>
               </DialogContent>
@@ -164,12 +186,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </ScrollArea>
       <div className="p-4 border-t mt-auto space-y-4">
         {isPwaInstallable && (
-          <Button variant="outline" className="w-full gap-2 text-xs border-dashed" onClick={() => {}}>
+          <Button variant="outline" className="w-full gap-2 text-xs border-dashed rounded-xl" onClick={() => {}}>
             <Download className="w-4 h-4" />
             Install Web App
           </Button>
         )}
-        <div className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-muted-foreground hover:bg-muted cursor-pointer">
+        <div className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-muted-foreground hover:bg-muted cursor-pointer transition-colors">
           <Settings className="w-5 h-5" />
           Settings
         </div>
@@ -239,7 +261,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="h-full flex flex-col bg-white">
             <div className="p-6 border-b flex items-center justify-between bg-primary/5">
               <div className="flex items-center gap-3">
-                <div className="p-2 bg-primary rounded-lg">
+                <div className="p-2 bg-primary rounded-lg shadow-md">
                   <BarChart3 className="w-5 h-5 text-white" />
                 </div>
                 <SheetTitle className="text-xl font-bold text-primary">Analytics Dashboard</SheetTitle>
@@ -251,6 +273,37 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <ScrollArea className="flex-1">
               <div className="p-6">
                 <UserBehaviorDashboard />
+              </div>
+            </ScrollArea>
+          </div>
+        </SheetContent>
+      </Sheet>
+
+      {/* Global Slide-in Tickets Sheet */}
+      <Sheet open={isTicketsOpen} onOpenChange={setIsTicketsOpen}>
+        <SheetContent 
+          side="right" 
+          className="w-full sm:max-w-xl p-0 border-l-2 border-primary/10 shadow-2xl overflow-hidden focus:outline-none"
+        >
+          <div className="h-full flex flex-col bg-white">
+            <div className="p-6 border-b flex items-center justify-between bg-primary/5">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-primary rounded-lg shadow-md">
+                  <Ticket className="w-5 h-5 text-white" />
+                </div>
+                <SheetTitle className="text-xl font-bold text-primary">My Tickets</SheetTitle>
+              </div>
+              <Button variant="ghost" size="icon" onClick={() => setIsTicketsOpen(false)} className="rounded-full">
+                <X className="w-5 h-5" />
+              </Button>
+            </div>
+            <ScrollArea className="flex-1">
+              <div className="p-6">
+                <div className="mb-6">
+                  <h2 className="text-2xl font-bold text-primary tracking-tight">Entry History</h2>
+                  <p className="text-muted-foreground text-sm">Previous numbers you've played.</p>
+                </div>
+                <TicketList />
               </div>
             </ScrollArea>
           </div>
