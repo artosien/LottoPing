@@ -67,7 +67,6 @@ const navItems = [
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
-  const [isPwaInstallable, setIsPwaInstallable] = React.useState(false)
   const [isScannerOpen, setIsScannerOpen] = React.useState(false)
   const [isAnalyticsOpen, setIsAnalyticsOpen] = React.useState(false)
   const [isTicketsOpen, setIsTicketsOpen] = React.useState(false)
@@ -77,17 +76,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const [isPrivacyOpen, setIsPrivacyOpen] = React.useState(false)
   const [isTermsOpen, setIsTermsOpen] = React.useState(false)
   const [isContactOpen, setIsContactOpen] = React.useState(false)
-  const [showScrollTop, setShowScrollTop] = React.useState(false)
   const [lastUpdated, setLastUpdated] = React.useState("")
 
   React.useEffect(() => {
     setLastUpdated(new Date().toLocaleString())
     
-    window.addEventListener('beforeinstallprompt', (e: any) => {
-      e.preventDefault()
-      setIsPwaInstallable(true)
-    })
-
     const handleOpenScanner = () => setIsScannerOpen(true)
     const handleOpenAnalytics = () => setIsAnalyticsOpen(true)
     const handleOpenTickets = () => setIsTicketsOpen(true)
@@ -100,19 +93,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     window.addEventListener('open-alerts', handleOpenAlerts)
     window.addEventListener('open-live', handleOpenLive)
 
-    const handleScroll = () => {
-      setShowScrollTop(window.scrollY > 400)
-    }
-
-    window.addEventListener('scroll', handleScroll)
-    
     return () => {
       window.removeEventListener('open-scanner', handleOpenScanner)
       window.removeEventListener('open-analytics', handleOpenAnalytics)
       window.removeEventListener('open-tickets', handleOpenTickets)
       window.removeEventListener('open-alerts', handleOpenAlerts)
       window.removeEventListener('open-live', handleOpenLive)
-      window.removeEventListener('scroll', handleScroll)
     }
   }, [])
 
@@ -148,8 +134,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button 
                 key={item.name} 
                 onClick={item.href.startsWith('/') ? undefined : handleClick}
-                as={item.href.startsWith('/') ? Link : 'button'}
-                href={item.href.startsWith('/') ? item.href : undefined}
                 className={cn(
                   "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative",
                   isActive 
@@ -296,32 +280,39 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-20 glass-morphism z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 glass-morphism z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
         {[
-          { icon: LayoutDashboard, href: "/", label: "Home" },
+          { icon: LayoutDashboard, href: "/", label: "Home", action: () => window.location.href = "/" },
           { icon: Tv, action: () => setIsLiveOpen(true), label: "Live" },
-          { icon: Search, action: () => window.scrollTo({ top: 0, behavior: 'smooth' }), label: "Search" },
+          { 
+            isCenter: true, 
+            icon: Scan, 
+            action: () => setIsScannerOpen(true), 
+            label: "Scan" 
+          },
           { icon: Ticket, action: () => setIsTicketsOpen(true), label: "Wallet" },
-          { icon: Bell, action: () => setIsAlertsOpen(true), label: "Alerts" },
+          { icon: Search, action: () => window.scrollTo({ top: 0, behavior: 'smooth' }), label: "Search" },
         ].map((item, i) => (
-          <button 
-            key={i} 
-            onClick={item.action}
-            className="flex flex-col items-center gap-1 group"
-          >
-            <item.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-            <span className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground group-hover:text-primary">{item.label}</span>
-          </button>
+          item.isCenter ? (
+            <button 
+              key={i} 
+              onClick={item.action}
+              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
+            >
+              <item.icon className="w-8 h-8 text-white" />
+            </button>
+          ) : (
+            <button 
+              key={i} 
+              onClick={item.action}
+              className="flex flex-col items-center gap-1 group"
+            >
+              <item.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
+              <span className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground group-hover:text-primary">{item.label}</span>
+            </button>
+          )
         ))}
       </nav>
-
-      {/* Persistent Mobile FAB */}
-      <Button
-        onClick={() => setIsScannerOpen(true)}
-        className="md:hidden fixed bottom-24 right-6 w-16 h-16 rounded-full shadow-2xl bg-primary text-white border-4 border-white dark:border-black z-40 animate-bounce-subtle"
-      >
-        <Scan className="w-8 h-8" />
-      </Button>
 
       {/* Slide-up Sheets (Consistent experience) */}
       <Sheet open={isLiveOpen} onOpenChange={setIsLiveOpen}>
@@ -359,12 +350,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       <Sheet open={isPrivacyOpen} onOpenChange={setIsPrivacyOpen}>
         <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-primary/20 rounded-t-[4rem] focus:outline-none">
+          <SheetHeader className="sr-only"><SheetTitle>Privacy Policy</SheetTitle></SheetHeader>
           <ScrollArea className="h-full p-8"><PrivacyContent /></ScrollArea>
         </SheetContent>
       </Sheet>
 
       <Sheet open={isTermsOpen} onOpenChange={setIsTermsOpen}>
         <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-primary/20 rounded-t-[4rem] focus:outline-none">
+          <SheetHeader className="sr-only"><SheetTitle>Terms of Use</SheetTitle></SheetHeader>
           <ScrollArea className="h-full p-8"><TermsContent /></ScrollArea>
         </SheetContent>
       </Sheet>
