@@ -2,6 +2,7 @@
 
 import { AppShell } from "@/components/layout/app-shell"
 import { LiveResults } from "@/components/dashboard/live-results"
+import { ResultsSearch } from "@/components/dashboard/results-search"
 import { TrendsChart } from "@/components/analytics/trends-chart"
 import { Button } from "@/components/ui/button"
 import Image from "next/image"
@@ -62,7 +63,7 @@ export default function DashboardPage() {
         {/* Welcome Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">Good Morning, Alexander</h1>
+            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">Good Morning, Juan dela Cruz</h1>
             <p className="text-sm text-muted-foreground">
               Your ticket dashboard is synced across 3 devices.
             </p>
@@ -78,6 +79,9 @@ export default function DashboardPage() {
             </Button>
           </div>
         </div>
+
+        {/* Results Search Studio */}
+        <ResultsSearch />
 
         {/* Real-Time Results Section */}
         <section className="space-y-4">
