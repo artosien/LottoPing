@@ -59,7 +59,7 @@ export function ContactForm() {
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Your Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="John Doe" className="h-12 rounded-xl bg-white border-primary/10 shadow-sm" {...field} />
+                  <Input placeholder="Juan dela Cruz" className="h-12 rounded-xl bg-white border-primary/10 shadow-sm" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -72,7 +72,7 @@ export function ContactForm() {
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email Address</FormLabel>
                 <FormControl>
-                  <Input placeholder="john@example.com" className="h-12 rounded-xl bg-white border-primary/10 shadow-sm" {...field} />
+                  <Input placeholder="juan@example.com" className="h-12 rounded-xl bg-white border-primary/10 shadow-sm" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
