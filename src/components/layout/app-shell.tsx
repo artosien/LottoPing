@@ -28,11 +28,14 @@ import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 import { ScrollArea } from "@/components/ui/scroll-area"
-import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetClose } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle, SheetClose, SheetDescription } from "@/components/ui/sheet"
 import { 
   Dialog, 
   DialogContent, 
-  DialogTrigger
+  DialogTrigger,
+  DialogHeader,
+  DialogTitle,
+  DialogDescription
 } from "@/components/ui/dialog"
 import { LotteryHeatmap } from "@/components/analytics/heatmap"
 import { SmartPickGenerator } from "@/components/generator/smart-pick-generator"
@@ -225,6 +228,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-[95vw] w-[1400px] p-0 border-none bg-transparent shadow-none overflow-hidden h-[90vh]">
+                <DialogHeader className="sr-only">
+                  <DialogTitle>Pattern Heatmap Studio</DialogTitle>
+                  <DialogDescription>
+                    Analyze lottery number frequencies and trends with interactive heatmaps.
+                  </DialogDescription>
+                </DialogHeader>
                 <div className="bg-background rounded-[3rem] overflow-hidden border-4 border-primary/10 shadow-2xl h-full">
                   <LotteryHeatmap />
                 </div>
@@ -256,6 +265,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <SheetContent side="bottom" className="h-[92vh] sm:h-[88vh] p-0 border-t-2 border-secondary/20 rounded-t-[2.5rem] md:rounded-t-[4rem] overflow-hidden focus:outline-none">
                 <SheetHeader className="sr-only">
                   <SheetTitle>Smart Pick Studio</SheetTitle>
+                  <SheetDescription>
+                    AI-powered number generator based on historical data.
+                  </SheetDescription>
                 </SheetHeader>
                 <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
                 <ScrollArea className="h-full">
@@ -311,6 +323,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <SheetContent side="left" className="p-0 w-[280px] border-r-2 border-primary/10">
                 <SheetHeader className="sr-only">
                   <SheetTitle>Navigation Menu</SheetTitle>
+                  <SheetDescription>Main navigation and tools for mobile users.</SheetDescription>
                 </SheetHeader>
                 <SidebarContent />
               </SheetContent>
@@ -398,6 +411,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Live Broadcast</SheetTitle>
+            <SheetDescription>Watch official PCSO draws live.</SheetDescription>
           </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
@@ -415,6 +429,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Ticket Scanner</SheetTitle>
+            <SheetDescription>Scan and verify your physical tickets.</SheetDescription>
           </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
@@ -432,6 +447,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Draw Alerts</SheetTitle>
+            <SheetDescription>Configure and view your draw notifications.</SheetDescription>
           </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
@@ -449,6 +465,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SheetHeader className="sr-only">
             <SheetTitle>About LottoPing</SheetTitle>
+            <SheetDescription>Learn more about our mission and disclaimers.</SheetDescription>
           </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
@@ -466,6 +483,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Privacy Policy</SheetTitle>
+            <SheetDescription>How we handle and protect your data.</SheetDescription>
           </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
@@ -483,6 +501,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Terms of Use</SheetTitle>
+            <SheetDescription>Terms and conditions for using our services.</SheetDescription>
           </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
@@ -501,6 +520,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         >
           <SheetHeader className="sr-only">
             <SheetTitle>Contact Support</SheetTitle>
+            <SheetDescription>Get in touch with our support team.</SheetDescription>
           </SheetHeader>
           <div className="w-12 h-1.5 bg-muted rounded-full mx-auto mt-4 mb-2" />
           <ScrollArea className="h-full">
