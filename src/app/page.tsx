@@ -1,3 +1,4 @@
+
 "use client"
 
 import { AppShell } from "@/components/layout/app-shell"
@@ -40,7 +41,7 @@ export default function DashboardPage() {
               src={heroImage.imageUrl} 
               alt={heroImage.description}
               fill
-              className="object-cover transition-transform duration-[10000ms] group-hover:scale-110"
+              className="object-cover transition-transform [transition-duration:10000ms] group-hover:scale-110"
               priority
               data-ai-hint={heroImage.imageHint}
             />
