@@ -15,8 +15,13 @@ import {
   TrendingUp,
   Radio,
   ArrowRight,
-  MessageSquare
+  MessageSquare,
+  Sparkles,
+  Clock,
+  Scan,
+  Trophy
 } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
 
 export default function DashboardPage() {
   const handleOpenScanner = () => {
@@ -31,163 +36,194 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="space-y-6 md:space-y-8 pb-12">
-        {/* Hero Image Section */}
+      <div className="space-y-6 md:space-y-10 pb-20">
+        
+        {/* Premium Redesigned Hero Section */}
         {heroImage && (
-          <div className="relative w-full aspect-[21/9] md:aspect-[3.5/1] rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 bg-muted group animate-float">
+          <div className="relative w-full aspect-[16/9] md:aspect-[3/1] rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl border-4 border-white/20 dark:border-white/5 bg-muted group">
             <Image 
               src={heroImage.imageUrl} 
               alt={heroImage.description}
               fill
-              className="object-cover transition-transform [transition-duration:10000ms] group-hover:scale-110"
+              className="object-cover transition-transform [transition-duration:20000ms] group-hover:scale-125"
               priority
               data-ai-hint={heroImage.imageHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end p-6 md:p-10">
-              <div className="space-y-1 relative z-10">
-                <div className="flex items-center gap-2 mb-1">
-                   <div className="w-2 h-2 rounded-full bg-secondary animate-pulse shadow-[0_0_10px_rgba(0,255,255,1)]" />
-                   <p className="text-secondary font-black text-[10px] uppercase tracking-[0.3em] drop-shadow-md">Professional Lotto Analysis</p>
+            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent flex flex-col justify-end p-8 md:p-14">
+              <div className="max-w-2xl space-y-4 animate-in fade-in slide-in-from-bottom-8 duration-1000">
+                <div className="flex items-center gap-3">
+                  <div className="w-3 h-3 rounded-full bg-secondary animate-pulse shadow-[0_0_15px_rgba(0,255,255,1)]" />
+                  <p className="text-secondary font-black text-xs uppercase tracking-[0.4em] drop-shadow-md">Professional Studio Feed</p>
                 </div>
-                <h2 className="text-white text-xl md:text-5xl font-black tracking-tighter drop-shadow-lg leading-tight">
+                <h2 className="text-white text-3xl md:text-6xl font-black tracking-tighter drop-shadow-2xl leading-[0.9]">
                   Real-Time <br />
-                  <span className="text-secondary">PCSO Studio</span>
+                  <span className="text-secondary">PCSO Analytics</span>
                 </h2>
+                <div className="pt-4 flex flex-wrap gap-4">
+                  <Button 
+                    onClick={handleOpenScanner} 
+                    className="h-14 px-10 rounded-2xl bg-white text-primary hover:bg-white/90 font-black text-xs uppercase tracking-widest shadow-2xl transition-all hover:scale-105 active:scale-95"
+                  >
+                    <Scan className="mr-2 h-5 w-5" />
+                    Scan My Ticket
+                  </Button>
+                  <Button 
+                    variant="outline"
+                    onClick={handleOpenLive}
+                    className="h-14 px-10 rounded-2xl border-white/30 bg-white/10 backdrop-blur-md text-white hover:bg-white/20 font-black text-xs uppercase tracking-widest"
+                  >
+                    <Radio className="mr-2 h-5 w-5 animate-pulse" />
+                    Watch Studio Live
+                  </Button>
+                </div>
               </div>
             </div>
-            <div className="absolute top-0 right-0 w-64 h-64 bg-primary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-[100px] animate-pulse" />
           </div>
         )}
 
-        {/* Welcome Section */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div className="space-y-1">
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-primary">Good Morning, Juan dela Cruz</h1>
-            <p className="text-sm text-muted-foreground">
-              Your ticket dashboard is synced across 3 devices.
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-2">
-            <Button onClick={handleOpenScanner} className="flex-1 md:flex-none shadow-lg shadow-primary/20 font-bold text-xs md:text-sm h-11 px-6 rounded-xl">
-              <CirclePlus className="mr-2 h-4 w-4" />
-              Scan New Ticket
-            </Button>
-          </div>
-        </div>
+        {/* Draw Countdown Feature (New) */}
+        <section className="grid grid-cols-2 md:grid-cols-4 gap-4">
+          {[
+            { game: "6/58", time: "05:12:04", label: "Ultra Lotto" },
+            { game: "6/55", time: "Today 9PM", label: "Grand Lotto" },
+            { game: "6/49", time: "Tomorrow", label: "Super Lotto" },
+            { game: "6/45", time: "In 2 Days", label: "Mega Lotto" },
+          ].map((item, i) => (
+            <div key={i} className="p-4 glass-morphism rounded-3xl space-y-1 text-center border-primary/5">
+              <p className="text-[10px] font-black uppercase tracking-widest text-primary/60">{item.label}</p>
+              <p className="text-lg font-black text-primary">{item.game}</p>
+              <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-muted-foreground">
+                <Clock className="w-3 h-3" /> {item.time}
+              </div>
+            </div>
+          ))}
+        </section>
 
         {/* Results Search Studio */}
-        <ResultsSearch />
+        <div className="relative z-10 -mt-10 md:-mt-16 px-2">
+          <ResultsSearch />
+        </div>
 
-        {/* Real-Time Results Section */}
-        <section className="space-y-4">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <h2 className="text-lg md:text-xl font-bold flex items-center gap-2 text-foreground">
-              <Zap className="w-5 h-5 text-secondary" />
-              Live PCSO Results
-            </h2>
-            <Button 
-              onClick={handleOpenLive}
-              className="bg-red-600 hover:bg-red-700 text-white shadow-lg shadow-red-200 h-10 px-6 rounded-xl font-black text-[10px] tracking-widest uppercase group relative overflow-hidden"
-            >
-              <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity" />
-              <Radio className="mr-2 h-4 w-4 animate-pulse" />
-              Watch Live Draw
-              <span className="ml-2 w-1.5 h-1.5 rounded-full bg-white animate-ping" />
-            </Button>
+        {/* Real-Time Results Section with Enhanced Visuals */}
+        <section className="space-y-6 pt-8">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-2">
+            <div>
+              <h2 className="text-2xl font-black flex items-center gap-3 text-foreground tracking-tight">
+                <Trophy className="w-6 h-6 text-secondary fill-secondary/20" />
+                Latest Draw Results
+              </h2>
+              <p className="text-xs text-muted-foreground font-medium">Verified data from official PCSO feeds.</p>
+            </div>
           </div>
           <LiveResults />
         </section>
 
-        {/* Analytics Overview */}
-        <section className="grid gap-6 grid-cols-1 lg:grid-cols-2">
-          <div className="overflow-hidden h-full">
-            <TrendsChart />
+        {/* Premium Upgrade (Repositioned & Redesigned) */}
+        <section className="rounded-[3rem] bg-gradient-to-br from-primary via-indigo-900 to-black p-10 md:p-16 text-white shadow-2xl relative overflow-hidden group">
+          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 text-center lg:text-left">
+            <div className="max-w-lg space-y-6">
+              <Badge className="bg-secondary text-white border-none px-4 py-1.5 font-black text-[10px] tracking-[0.2em] uppercase">Premium Studio</Badge>
+              <h3 className="text-3xl md:text-5xl font-black tracking-tighter leading-none">Maximize Your Winning Odds</h3>
+              <p className="text-sm md:text-lg text-white/70 leading-relaxed font-medium">
+                Unlock AI-driven historical trend analysis and real-time frequency heatmaps for your next draw.
+              </p>
+              <Button className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 font-black text-xs uppercase tracking-[0.2em] shadow-2xl px-12 h-16 rounded-[2rem]">
+                Start Free Trial <Sparkles className="ml-2 w-5 h-5 text-secondary" />
+              </Button>
+            </div>
+            <div className="grid grid-cols-2 gap-4 w-full sm:w-auto">
+              {[
+                { label: "Sync Rate", value: "99.9%" },
+                { label: "AI Accuracy", value: "94.2%" },
+                { label: "Data Depth", icon: TrendingUp },
+                { label: "Cloud Backup", icon: ShieldCheck },
+              ].map((stat, i) => (stat.value ? (
+                <div key={i} className="bg-white/10 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/20 text-center">
+                  <p className="text-3xl font-black mb-1">{stat.value}</p>
+                  <p className="text-[9px] uppercase font-black tracking-widest text-white/50">{stat.label}</p>
+                </div>
+              ) : (
+                <div key={i} className="bg-white/5 p-8 rounded-[2.5rem] flex items-center justify-center">
+                  <stat.icon className="w-10 h-10 text-white/20" />
+                </div>
+              )))}
+            </div>
           </div>
-          <div className="hidden lg:flex flex-col items-center justify-center border-2 border-dashed border-primary/10 rounded-3xl p-8 bg-primary/5 text-center space-y-4">
-            <TrendingUp className="w-16 h-16 text-primary opacity-20 animate-bounce" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full -translate-y-1/2 translate-x-1/2 blur-[120px] group-hover:bg-secondary/20 transition-all duration-1000" />
+        </section>
+
+        {/* Improved Analytics Overview */}
+        <section className="grid gap-6 grid-cols-1 lg:grid-cols-2">
+          <TrendsChart />
+          <div className="flex flex-col justify-center p-8 glass-morphism rounded-[2.5rem] border-primary/10 space-y-6">
+            <div className="p-4 bg-primary/10 rounded-3xl w-fit">
+              <Zap className="w-8 h-8 text-primary animate-pulse" />
+            </div>
             <div className="space-y-2">
-              <h3 className="text-lg font-bold text-primary">Advanced Frequency Analysis</h3>
-              <p className="text-sm text-muted-foreground max-w-[280px] mx-auto">
-                Discover which numbers are overdue for a draw using our professional Pattern Heatmap Studio.
+              <h3 className="text-2xl font-black text-primary tracking-tight uppercase">Frequency Intelligence</h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                Discover which numbers are overdue for a draw using our professional Pattern Heatmap Studio. Analyzed over 365 days of draw data.
               </p>
             </div>
             <Button 
-              variant="outline" 
-              className="rounded-full border-primary/20 bg-white text-primary font-black text-[10px] tracking-widest uppercase hover:bg-primary hover:text-white transition-all px-8"
+              className="rounded-2xl bg-primary text-white font-black text-xs tracking-widest uppercase hover:bg-primary/90 shadow-xl shadow-primary/20 h-14 w-full"
               onClick={() => window.dispatchEvent(new CustomEvent('open-analytics'))}
             >
-              Open Pattern Studio <ArrowRight className="ml-2 w-3 h-3" />
+              Open Pattern Studio <ArrowRight className="ml-2 w-4 h-4" />
             </Button>
           </div>
         </section>
 
-        {/* Bottom Banner */}
-        <section className="rounded-[1.5rem] md:rounded-[2.5rem] bg-gradient-to-br from-primary to-primary/80 p-6 md:p-12 text-white shadow-xl relative overflow-hidden">
-          <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8 text-center lg:text-left">
-            <div className="max-w-md">
-              <h3 className="text-xl md:text-3xl font-black mb-3 tracking-tighter">Maximize Your Winning Odds</h3>
-              <p className="text-sm md:text-base text-white/80 mb-8 leading-relaxed">
-                Use our AI-driven historical trend analysis to make informed decisions for your next draw.
-              </p>
-              <Button className="w-full sm:w-auto bg-secondary hover:bg-secondary/90 text-white font-black text-xs uppercase tracking-[0.2em] border-none shadow-lg px-10 h-14 rounded-2xl">
-                Upgrade to Premium
-              </Button>
-            </div>
-            <div className="flex gap-4 w-full sm:w-auto">
-              <div className="flex-1 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center min-w-[120px]">
-                <p className="text-2xl md:text-4xl font-black mb-1">94%</p>
-                <p className="text-[10px] uppercase font-black tracking-widest text-white/70">Sync Rate</p>
-              </div>
-              <div className="flex-1 bg-white/10 backdrop-blur-md p-6 rounded-2xl border border-white/20 text-center min-w-[120px]">
-                <p className="text-2xl md:text-4xl font-black mb-1">2ms</p>
-                <p className="text-[10px] uppercase font-black tracking-widest text-white/70">Scan Time</p>
-              </div>
-            </div>
-          </div>
-          <div className="absolute top-0 right-0 w-80 h-80 bg-secondary/20 rounded-full -translate-y-1/2 translate-x-1/2 blur-[120px]" />
-          <div className="absolute bottom-0 left-0 w-40 h-40 bg-white/10 rounded-full translate-y-1/2 -translate-x-1/2 blur-[80px]" />
-        </section>
-
-        {/* Home Contact Form Section */}
-        <section className="pt-20">
-          <div className="max-w-4xl mx-auto p-8 md:p-12 rounded-[2.5rem] bg-white shadow-xl border border-primary/5">
-            <div className="flex flex-col md:flex-row gap-12">
-              <div className="md:w-1/3 space-y-6">
-                <div className="p-3 bg-primary/10 rounded-2xl w-fit">
-                  <MessageSquare className="w-6 h-6 text-primary" />
-                </div>
-                <div>
-                  <h2 className="text-3xl font-black text-primary tracking-tighter uppercase leading-tight">Get in Touch</h2>
-                  <p className="text-muted-foreground mt-4 text-sm leading-relaxed">
-                    Have a technical question or need help with a scan? Send us a message and we'll respond as soon as possible.
+        {/* Homepage Contact Form with FAQ (New Layout) */}
+        <section className="pt-10">
+          <div className="max-w-5xl mx-auto p-8 md:p-16 rounded-[3.5rem] glass-morphism border-primary/5">
+            <div className="flex flex-col md:flex-row gap-16">
+              <div className="md:w-1/2 space-y-10">
+                <div className="space-y-4">
+                  <Badge variant="secondary" className="px-4 py-1">Help Center</Badge>
+                  <h2 className="text-4xl font-black text-primary tracking-tighter uppercase leading-tight">Professional Support</h2>
+                  <p className="text-muted-foreground text-sm font-medium">
+                    Have a technical question or need help with a scan? Our team of analysts is ready to assist you.
                   </p>
                 </div>
-                <div className="space-y-3 pt-4 border-t border-dashed">
-                  <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-primary">
-                    <ShieldCheck className="w-4 h-4" /> Secure Communication
+                
+                {/* FAQ Snippets */}
+                <div className="space-y-4 pt-4">
+                  {[
+                    "How accurate is the ticket scanner?",
+                    "Can I track multiple lotto games?",
+                    "Is my data stored securely?"
+                  ].map((q, i) => (
+                    <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl cursor-pointer hover:bg-primary/10 transition-all group">
+                      <span className="text-xs font-bold text-primary">{q}</span>
+                      <ArrowRight className="w-3 h-3 text-primary opacity-0 group-hover:opacity-100 transition-all" />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="flex items-center gap-4 pt-6 border-t border-dashed">
+                   <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary">
+                    <ShieldCheck className="w-4 h-4" /> 256-bit AES
                   </div>
-                  <div className="flex items-center gap-3 text-[10px] font-black uppercase tracking-widest text-primary">
-                    <TrendingUp className="w-4 h-4" /> 24/7 Support Monitor
+                  <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-primary">
+                    <MessageSquare className="w-4 h-4" /> Live Response
                   </div>
                 </div>
               </div>
-              <div className="md:w-2/3">
+              <div className="md:w-1/2 bg-white dark:bg-white/5 p-8 rounded-[2.5rem] shadow-xl shadow-primary/5 border border-primary/5">
                 <ContactForm />
               </div>
             </div>
           </div>
         </section>
 
-        {/* Security Footer Info */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-8 text-muted-foreground/60 py-6">
-          <div className="flex items-center gap-2.5 text-[10px] font-black uppercase tracking-[0.2em]">
-            <ShieldCheck className="w-4 h-4" />
-            256-bit Encrypted
+        {/* Security Info */}
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-12 text-muted-foreground/60 py-8 opacity-50">
+          <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em]">
+            <ShieldCheck className="w-4 h-4" /> Secure
           </div>
-          <div className="hidden sm:block w-1.5 h-1.5 bg-muted-foreground/20 rounded-full" />
-          <div className="flex items-center gap-2.5 text-[10px] font-black uppercase tracking-[0.2em]">
-            <TrendingUp className="w-4 h-4" />
-            Verified PCSO Stats
+          <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em]">
+            <TrendingUp className="w-4 h-4" /> Verified
           </div>
         </div>
       </div>
