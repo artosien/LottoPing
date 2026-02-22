@@ -1,4 +1,3 @@
-
 "use client"
 
 import { AppShell } from "@/components/layout/app-shell"
@@ -11,7 +10,6 @@ import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { ContactForm } from "@/components/contact/contact-form"
 import { 
   CirclePlus, 
-  Wallet, 
   ShieldCheck, 
   Zap,
   TrendingUp,
@@ -70,10 +68,6 @@ export default function DashboardPage() {
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" className="flex-1 md:flex-none bg-white shadow-sm border-none text-xs md:text-sm h-11 px-6 rounded-xl font-bold">
-              <Wallet className="mr-2 h-4 w-4" />
-              Manage Funds
-            </Button>
             <Button onClick={handleOpenScanner} className="flex-1 md:flex-none shadow-lg shadow-primary/20 font-bold text-xs md:text-sm h-11 px-6 rounded-xl">
               <CirclePlus className="mr-2 h-4 w-4" />
               Scan New Ticket
