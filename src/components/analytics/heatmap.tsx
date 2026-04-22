@@ -84,6 +84,12 @@ export function LotteryHeatmap() {
 
   const maxFreq = Math.max(...numbers.map(n => n.frequency), 1)
 
+  const numbersMap = React.useMemo(() => {
+    const map = new Map<number, typeof numbers[0]>()
+    numbers.forEach(n => map.set(n.num, n))
+    return map
+  }, [numbers])
+
   const getTemperatureColor = (freq: number) => {
     const ratio = freq / maxFreq
     if (ratio > 0.8) return "bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.4)]"
@@ -403,7 +409,7 @@ export function LotteryHeatmap() {
             <div className="flex flex-col items-center gap-8 py-4">
               <div className="flex flex-wrap justify-center gap-4">
                 {(generatedSet.length > 0 ? generatedSet : [0, 0, 0, 0, 0, 0]).map((num, i) => {
-                  const numData = numbers.find(n => n.num === num)
+                  const numData = numbersMap.get(num)
                   const freq = numData?.frequency || 0
                   return (
                     <div 
