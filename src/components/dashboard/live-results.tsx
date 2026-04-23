@@ -60,9 +60,15 @@ export function LiveResults() {
           if (res.name.includes("58")) maxNum = 58;
           else if (res.name.includes("55")) maxNum = 55;
 
+          const newNumbers = new Array(6);
+          for (let i = 0; i < 6; i++) {
+            newNumbers[i] = Math.floor(Math.random() * maxNum) + 1;
+          }
+          newNumbers.sort((a, b) => a - b);
+
           return {
             ...res,
-            numbers: Array.from({ length: 6 }, () => Math.floor(Math.random() * maxNum) + 1).sort((a,b) => a-b)
+            numbers: newNumbers
           }
         }))
         setIsUpdating(false)
