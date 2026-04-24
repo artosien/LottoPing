@@ -56,6 +56,8 @@ const LOTTO_GAMES = [
   { id: "658", name: "Ultra Lotto 6/58", max: 58 },
 ]
 
+const EMPTY_SET = [0, 0, 0, 0, 0, 0]
+
 export function LotteryHeatmap() {
   const { toast } = useToast()
   const [lottoType, setLottoType] = React.useState("658")
@@ -402,7 +404,7 @@ export function LotteryHeatmap() {
 
             <div className="flex flex-col items-center gap-8 py-4">
               <div className="flex flex-wrap justify-center gap-4">
-                {(generatedSet.length > 0 ? generatedSet : [0, 0, 0, 0, 0, 0]).map((num, i) => {
+                {(generatedSet.length > 0 ? generatedSet : EMPTY_SET).map((num, i) => {
                   const numData = numbers.find(n => n.num === num)
                   const freq = numData?.frequency || 0
                   return (
