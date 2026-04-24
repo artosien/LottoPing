@@ -28,6 +28,8 @@ const LOTTO_GAMES = [
   { id: "658", name: "Ultra Lotto 6/58", max: 58 },
 ]
 
+const DEFAULT_SET = [0, 0, 0, 0, 0, 0]
+
 export function SmartPickGenerator() {
   const { toast } = useToast()
   const [lottoType, setLottoType] = React.useState("658")
@@ -138,7 +140,7 @@ export function SmartPickGenerator() {
         {/* Generator Display */}
         <section className="bg-primary/5 rounded-[3rem] p-8 md:p-12 text-center space-y-10 border-2 border-dashed border-primary/10">
           <div className="flex flex-wrap justify-center gap-6">
-            {(generatedSet.length > 0 ? generatedSet : [0, 0, 0, 0, 0, 0]).map((num, i) => (
+            {(generatedSet.length > 0 ? generatedSet : DEFAULT_SET).map((num, i) => (
               <div 
                 key={i} 
                 className={cn(
