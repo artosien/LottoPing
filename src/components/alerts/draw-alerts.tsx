@@ -61,9 +61,9 @@ export function DrawAlerts() {
         </h3>
         <div className="grid gap-3">
           {MOCK_ALERTS.map((alert) => (
-            <Card key={alert.id} className="border-none shadow-sm hover:shadow-md transition-all group bg-white overflow-hidden rounded-2xl">
+            <Card key={alert.id} className="border-none shadow-sm hover:shadow-md transition-all group bg-white overflow-hidden rounded-lg">
               <CardContent className="p-4 flex gap-4">
-                <div className={`p-3 rounded-2xl h-fit shrink-0 ${alert.color}`}>
+                <div className={`p-3 rounded-lg h-fit shrink-0 ${alert.color}`}>
                   <alert.icon className="w-5 h-5" />
                 </div>
                 <div className="flex-1 space-y-1">
@@ -96,7 +96,7 @@ export function DrawAlerts() {
             { label: "Draw Result Updates", desc: "Get winning numbers as soon as they are drawn" },
             { label: "Betting Reminders", desc: "Gentle nudges before draws close" },
           ].map((setting, i) => (
-            <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-transparent hover:border-primary/10 transition-all">
+            <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-lg border border-transparent hover:border-primary/10 transition-all">
               <div className="space-y-0.5">
                 <p className="text-sm font-bold text-primary">{setting.label}</p>
                 <p className="text-[10px] text-muted-foreground">{setting.desc}</p>
@@ -107,7 +107,7 @@ export function DrawAlerts() {
         </div>
       </div>
 
-      <div className="text-center p-6 bg-muted/20 rounded-3xl border-2 border-dashed border-muted/50">
+      <div className="text-center p-6 bg-muted/20 rounded-lg border-2 border-dashed border-muted/50">
         <Bell className="w-8 h-8 text-muted-foreground/30 mx-auto mb-2" />
         <p className="text-xs text-muted-foreground">You are currently subscribed to 2 draw types.</p>
       </div>
