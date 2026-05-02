@@ -11,48 +11,48 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const AITicketScanTroubleshooterInputSchema = z.object({
-  ticketImageUri: z
-    .string()
-    .describe(
-      "A photo of a lottery ticket, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
-    ),
+ ticketImageUri: z
+ .string()
+ .describe(
+"A photo of a lottery ticket, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+ ),
 });
 export type AITicketScanTroubleshooterInput = z.infer<
-  typeof AITicketScanTroubleshooterInputSchema
+ typeof AITicketScanTroubleshooterInputSchema
 >;
 
 const AITicketScanTroubleshooterOutputSchema = z.object({
-  issues: z
-    .array(z.string())
-    .describe(
-      'A list of identified issues with the scanned ticket image, such as blurriness, glare, torn corner, poor lighting, etc.'
-    ),
-  explanation: z
-    .string()
-    .describe(
-      'A detailed explanation of why the scan might have failed, linking the identified issues to potential interpretation problems.'
-    ),
-  suggestions: z
-    .array(z.string())
-    .describe(
-      'A list of clear, actionable suggestions to improve the next scanning attempt.'
-    ),
+ issues: z
+ .array(z.string())
+ .describe(
+ 'A list of identified issues with the scanned ticket image, such as blurriness, glare, torn corner, poor lighting, etc.'
+ ),
+ explanation: z
+ .string()
+ .describe(
+ 'A detailed explanation of why the scan might have failed, linking the identified issues to potential interpretation problems.'
+ ),
+ suggestions: z
+ .array(z.string())
+ .describe(
+ 'A list of clear, actionable suggestions to improve the next scanning attempt.'
+ ),
 });
 export type AITicketScanTroubleshooterOutput = z.infer<
-  typeof AITicketScanTroubleshooterOutputSchema
+ typeof AITicketScanTroubleshooterOutputSchema
 >;
 
 export async function aiTicketScanTroubleshooter(
-  input: AITicketScanTroubleshooterInput
+ input: AITicketScanTroubleshooterInput
 ): Promise<AITicketScanTroubleshooterOutput> {
-  return aiTicketScanTroubleshooterFlow(input);
+ return aiTicketScanTroubleshooterFlow(input);
 }
 
 const prompt = ai.definePrompt({
-  name: 'aiTicketScanTroubleshooterPrompt',
-  input: {schema: AITicketScanTroubleshooterInputSchema},
-  output: {schema: AITicketScanTroubleshooterOutputSchema},
-  prompt: `You are an AI assistant specialized in analyzing images of lottery tickets for scanning issues. Your goal is to identify common problems that might lead to a failed scan and provide actionable advice.
+ name: 'aiTicketScanTroubleshooterPrompt',
+ input: {schema: AITicketScanTroubleshooterInputSchema},
+ output: {schema: AITicketScanTroubleshooterOutputSchema},
+ prompt: `You are an AI assistant specialized in analyzing images of lottery tickets for scanning issues. Your goal is to identify common problems that might lead to a failed scan and provide actionable advice.
 
 Analyze the provided image of a lottery ticket.
 
@@ -76,16 +76,16 @@ Here is the lottery ticket image:
 });
 
 const aiTicketScanTroubleshooterFlow = ai.defineFlow(
-  {
-    name: 'aiTicketScanTroubleshooterFlow',
-    inputSchema: AITicketScanTroubleshooterInputSchema,
-    outputSchema: AITicketScanTroubleshooterOutputSchema,
-  },
-  async input => {
-    const {output} = await prompt(input);
-    if (!output) {
-      throw new Error('Failed to generate output from AI model.');
-    }
-    return output;
-  }
+ {
+ name: 'aiTicketScanTroubleshooterFlow',
+ inputSchema: AITicketScanTroubleshooterInputSchema,
+ outputSchema: AITicketScanTroubleshooterOutputSchema,
+ },
+ async input => {
+ const {output} = await prompt(input);
+ if (!output) {
+ throw new Error('Failed to generate output from AI model.');
+ }
+ return output;
+ }
 );
