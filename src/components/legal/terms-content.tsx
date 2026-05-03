@@ -52,7 +52,7 @@ export function TermsContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-lg shadow-sm ">
             <Scale className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -67,7 +67,7 @@ export function TermsContent() {
 
       {/* Terms Sections */}
       <div className="grid gap-6">
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Info className="w-5 h-5" />
@@ -81,7 +81,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
@@ -89,13 +89,13 @@ export function TermsContent() {
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0 space-y-6">
-            <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+            <div className="p-4 bg-primary/5 rounded-lg border border-primary/10">
               <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">No Guarantee</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 While we aim for real-time accuracy, lottery results are sourced from third-party public records. LottoPing does not guarantee the accuracy, completeness, or timeliness of any results shown.
               </p>
             </div>
-            <div className="p-4 bg-secondary/5 rounded-2xl border border-secondary/10">
+            <div className="p-4 bg-secondary/5 rounded-lg border border-secondary/10">
               <h3 className="font-black text-xs uppercase tracking-widest text-secondary mb-1">Official Verification Required</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 You are strictly required to verify your physical tickets at an official authorized lottery outlet or via the official governing body's website (e.g., PCSO) before claiming a prize or discarding a ticket.
@@ -104,7 +104,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <AlertTriangle className="w-5 h-5" />
@@ -132,7 +132,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldAlert className="w-5 h-5" />
@@ -146,7 +146,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
@@ -211,7 +211,7 @@ export function TermsContent() {
                     <FormControl>
                       <Textarea 
                         placeholder="How can we clarify our terms for you?" 
-                        className="min-h-[150px] rounded-2xl bg-white border-primary/10 resize-none" 
+                        className="min-h-[150px] rounded-lg bg-white border-primary/10 resize-none"
                         {...field} 
                       />
                     </FormControl>
@@ -219,7 +219,7 @@ export function TermsContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-lg bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-sm ">
                 <Send className="w-4 h-4 mr-2" /> Send Inquiry
               </Button>
             </form>
