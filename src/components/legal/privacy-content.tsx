@@ -52,7 +52,7 @@ export function PrivacyContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-xl shadow-sm shadow-primary/20">
             <Lock className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -61,7 +61,7 @@ export function PrivacyContent() {
           </div>
         </div>
         <p className="text-muted-foreground leading-relaxed">
-          This Privacy Policy describes how LottoPing ("we," "our," or "the App") collects, uses, and shares your information when you use our mobile application.
+          This Privacy Policy describes how LottoPing ("we,""our," or "the App") collects, uses, and shares your information when you use our mobile application.
         </p>
       </div>
 
@@ -76,19 +76,19 @@ export function PrivacyContent() {
           </CardHeader>
           <CardContent className="p-8 pt-0 space-y-6">
             <div className="space-y-4">
-              <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <div className="p-4 bg-primary/5 rounded-xl border border-primary/10">
                 <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">Push Notification Tokens</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   To send you real-time lottery results (the "Ping"), we collect a unique identifier from your device (Push Token). This is anonymized and used solely to route notifications to your phone.
                 </p>
               </div>
-              <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <div className="p-4 bg-primary/5 rounded-xl border border-primary/10">
                 <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">Device Information</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   We may collect basic technical data such as your device model, operating system version, and unique device identifiers to ensure app compatibility and bug reporting.
                 </p>
               </div>
-              <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <div className="p-4 bg-primary/5 rounded-xl border border-primary/10">
                 <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">Usage Data</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   We collect non-personal information on how you interact with the app (e.g., which lottery draws you view most frequently) to improve our interface.
@@ -202,7 +202,7 @@ export function PrivacyContent() {
                     <FormControl>
                       <Textarea 
                         placeholder="How can we help with your privacy concerns?" 
-                        className="min-h-[150px] rounded-2xl bg-white border-primary/10 resize-none" 
+                        className="min-h-[150px] rounded-xl bg-white border-primary/10 resize-none"
                         {...field} 
                       />
                     </FormControl>
@@ -210,7 +210,7 @@ export function PrivacyContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-sm shadow-primary/20">
                 <Send className="w-4 h-4 mr-2" /> Send Inquiry
               </Button>
             </form>

@@ -11,7 +11,7 @@ export function ContactContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20 text-white">
+          <div className="p-3 bg-primary rounded-xl shadow-sm shadow-primary/20 text-white">
             <Mail className="w-8 h-8" />
           </div>
           <div>
@@ -27,7 +27,7 @@ export function ContactContent() {
           { icon: MessageCircle, label: "Community", value: "@lottoping_studio", color: "text-secondary" },
           { icon: Globe, label: "Office", value: "Metro Manila, PH", color: "text-primary" },
         ].map((item, i) => (
-          <Card key={i} className="border-none bg-white shadow-sm rounded-2xl overflow-hidden group hover:shadow-md transition-all">
+          <Card key={i} className="border-none bg-white shadow-sm rounded-xl overflow-hidden group hover:shadow-sm transition-all">
             <CardContent className="p-6 flex flex-col items-center text-center space-y-2">
               <div className={`p-3 rounded-xl bg-muted/50 ${item.color} group-hover:scale-110 transition-transform`}>
                 <item.icon className="w-6 h-6" />
