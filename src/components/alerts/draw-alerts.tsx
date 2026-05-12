@@ -48,7 +48,7 @@ export function DrawAlerts() {
           <h2 className="text-2xl font-bold text-primary tracking-tight">Draw Notifications</h2>
           <p className="text-muted-foreground text-sm">Stay updated with real-time lotto results and jackpots.</p>
         </div>
-        <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/5 transition-colors">
+        <Button variant="ghost" size="icon" aria-label="Open settings" className="rounded-full hover:bg-primary/5 transition-colors">
           <Settings2 className="w-5 h-5 text-muted-foreground" />
         </Button>
       </div>
