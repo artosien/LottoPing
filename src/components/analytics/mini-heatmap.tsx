@@ -21,7 +21,7 @@ export function MiniHeatmap() {
     setNumbers(generated)
   }, [])
 
-  const maxFreq = numbers.length > 0 ? Math.max(...numbers.map(n => n.frequency)) : 0
+  const maxFreq = numbers.length > 0 ? numbers.reduce((max, n) => n.frequency > max ? n.frequency : max, 0) : 0
 
   const getColor = (freq: number) => {
     if (maxFreq === 0) return "bg-primary/10"
