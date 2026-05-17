@@ -1,8 +1,7 @@
+"use client";
 
-"use client"
-
-import * as React from "react"
-import { Zap } from "lucide-react"
+import * as React from "react";
+import { Zap } from "lucide-react";
 
 export function AnimatedBanner() {
   const jackpots = [
@@ -12,8 +11,8 @@ export function AnimatedBanner() {
     "Mega Lotto 6/45: ₱8.9M",
     "Lotto 6/42: ₱5.5M",
     "Next Draw: Today 9:00 PM",
-    "Instant Verification Ready"
-  ]
+    "Instant Verification Ready",
+  ];
 
   return (
     <div className="w-full bg-primary/5 border-b border-primary/10 overflow-hidden py-2 whitespace-nowrap select-none">
@@ -29,5 +28,5 @@ export function AnimatedBanner() {
         ))}
       </div>
     </div>
-  )
+  );
 }
