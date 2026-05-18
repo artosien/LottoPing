@@ -121,11 +121,11 @@ export function TicketScanner({ onClose }: TicketScannerProps) {
                   </div>
                 </div>
                 <div className="absolute bottom-8 inset-x-0 flex justify-center gap-6 px-6">
-                  <Button variant="destructive" size="icon" className="rounded-full w-14 h-14" onClick={onClose}><X /></Button>
-                  <Button className="rounded-full w-20 h-20 bg-primary border-4 border-white dark:border-black shadow-2xl" onClick={captureAndScan} disabled={scanning}>
+                  <Button variant="destructive" size="icon" aria-label="Close scanner" className="rounded-full w-14 h-14" onClick={onClose}><X /></Button>
+                  <Button aria-label="Capture and scan" className="rounded-full w-20 h-20 bg-primary border-4 border-white dark:border-black shadow-2xl" onClick={captureAndScan} disabled={scanning}>
                     {scanning ? <RefreshCw className="animate-spin" /> : <Camera className="w-10 h-10" />}
                   </Button>
-                  <Button variant="outline" size="icon" className="rounded-full w-14 h-14 bg-white/20 backdrop-blur-md border-white/30" onClick={() => {stopCamera(); startCamera();}}><RefreshCw /></Button>
+                  <Button variant="outline" size="icon" aria-label="Retake photo" className="rounded-full w-14 h-14 bg-white/20 backdrop-blur-md border-white/30" onClick={() => {stopCamera(); startCamera();}}><RefreshCw /></Button>
                 </div>
                 {scanning && (
                   <div className="absolute inset-0 bg-black/80 backdrop-blur-xl flex items-center justify-center p-12 text-center text-white space-y-4">
@@ -171,7 +171,7 @@ export function TicketScanner({ onClose }: TicketScannerProps) {
 
           <div className="flex gap-4 w-full max-w-sm">
             <Button className="flex-1 h-16 rounded-2xl bg-white text-green-700 font-black text-xs uppercase tracking-widest hover:bg-white/90" onClick={onClose}>Claim Wallet</Button>
-            <Button variant="outline" size="icon" className="w-16 h-16 rounded-2xl border-white/30 bg-white/10" onClick={() => {}}><Share2 className="w-6 h-6" /></Button>
+            <Button variant="outline" size="icon" aria-label="Share result" className="w-16 h-16 rounded-2xl border-white/30 bg-white/10" onClick={() => {}}><Share2 className="w-6 h-6" /></Button>
           </div>
         </div>
       )}
