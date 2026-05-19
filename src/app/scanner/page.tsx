@@ -1,15 +1,14 @@
+"use client";
 
-"use client"
-
-import { AppShell } from "@/components/layout/app-shell"
-import { Button } from "@/components/ui/button"
-import { Scan } from "lucide-react"
-import { useEffect } from "react"
+import { AppShell } from "@/components/layout/app-shell";
+import { Button } from "@/components/ui/button";
+import { Scan } from "lucide-react";
+import { useEffect } from "react";
 
 export default function ScannerPlaceholderPage() {
   // If a user navigates directly to this URL, trigger the scanner drawer on the home page
   useEffect(() => {
-    window.dispatchEvent(new CustomEvent('open-scanner'));
+    window.dispatchEvent(new CustomEvent("open-scanner"));
   }, []);
 
   return (
@@ -19,18 +18,21 @@ export default function ScannerPlaceholderPage() {
           <Scan className="w-10 h-10 text-primary" />
         </div>
         <div className="space-y-2">
-          <h1 className="text-2xl font-bold text-primary">Scanner Initializing...</h1>
+          <h1 className="text-2xl font-bold text-primary">
+            Scanner Initializing...
+          </h1>
           <p className="text-muted-foreground max-w-xs mx-auto">
-            The scanner tool is sliding up. If it doesn't appear, click the button below.
+            The scanner tool is sliding up. If it doesn't appear, click the
+            button below.
           </p>
         </div>
-        <Button 
-          onClick={() => window.dispatchEvent(new CustomEvent('open-scanner'))}
-          className="shadow-xl"
+        <Button
+          onClick={() => window.dispatchEvent(new CustomEvent("open-scanner"))}
+          className=""
         >
           Open Scanner Manually
         </Button>
       </div>
     </AppShell>
-  )
+  );
 }
