@@ -133,6 +133,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             return (
               <button 
                 key={item.name} 
+                aria-label={item.name}
                 onClick={item.href.startsWith('/') ? undefined : handleClick}
                 className={cn(
                   "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative",
@@ -296,6 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           item.isCenter ? (
             <button 
               key={i} 
+              aria-label={item.label}
               onClick={item.action}
               className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
             >
@@ -304,6 +306,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           ) : (
             <button 
               key={i} 
+              aria-label={item.label}
               onClick={item.action}
               className="flex flex-col items-center gap-1 group"
             >
