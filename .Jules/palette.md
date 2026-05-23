@@ -1,0 +1,1 @@
+## 2024-05-24 - Accessibility pattern for icon-only buttons\n**Learning:** The mobile AppShell has an icon-only center "Scan" button without an `aria-label` or visible label text, which is an accessibility anti-pattern that screen readers will miss.\n**Action:** Add `aria-label={item.label}` to visually icon-only interactive elements in navigation patterns.
