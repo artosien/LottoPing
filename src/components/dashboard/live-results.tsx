@@ -76,7 +76,7 @@ export function LiveResults() {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {results.map((lottery) => (
-        <Card key={lottery.id} className="overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 group bg-card rounded-[2.5rem] border border-primary/5">
+        <Card key={lottery.id} className="overflow-hidden border-none shadow-sm hover:shadow-md transition-all duration-500 group bg-card rounded-[2.5rem] border border-primary/5">
           <CardHeader className="flex flex-row items-center justify-between pb-4 space-y-0 bg-primary/5 p-6">
             <div className="space-y-1">
               <CardTitle className="text-xl font-black text-primary tracking-tight">{lottery.name}</CardTitle>
@@ -98,13 +98,13 @@ export function LiveResults() {
                     isUpdating ? "animate-bounce" : "group-hover:scale-110"
                   )}
                 >
-                  <span className="relative z-10 drop-shadow-md">{num}</span>
+                  <span className="relative z-10 ">{num}</span>
                 </div>
               ))}
             </div>
 
             <div className="flex flex-col gap-4">
-              <div className="flex items-center justify-between bg-secondary/10 p-4 rounded-2xl border border-secondary/20">
+              <div className="flex items-center justify-between bg-secondary/10 p-4 rounded-xl border border-secondary/20">
                 <span className="text-[10px] font-black uppercase tracking-widest text-secondary">Current Jackpot</span>
                 <span className="text-2xl font-black text-secondary tracking-tighter">{lottery.jackpot}</span>
               </div>

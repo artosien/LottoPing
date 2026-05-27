@@ -74,7 +74,7 @@
 }
 
 .glass-morphism {
-  @apply bg-white/80 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-2xl;
+  @apply bg-card border shadow-sm;
 }
 
 .animate-spin-slow {
