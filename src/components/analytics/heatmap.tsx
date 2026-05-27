@@ -86,11 +86,11 @@ export function LotteryHeatmap() {
 
   const getTemperatureColor = (freq: number) => {
     const ratio = freq / maxFreq
-    if (ratio > 0.8) return "bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-[0_0_15px_rgba(239,68,68,0.4)]"
+    if (ratio > 0.8) return "bg-gradient-to-br from-orange-500 to-red-600 text-white shadow-sm"
     if (ratio > 0.6) return "bg-orange-400 text-white"
     if (ratio > 0.4) return "bg-muted text-muted-foreground"
     if (ratio > 0.2) return "bg-blue-400 text-white"
-    return "bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-[0_0_15px_rgba(59,130,246,0.3)]"
+    return "bg-gradient-to-br from-blue-600 to-indigo-700 text-white shadow-sm"
   }
 
   const getTempIcon = (freq: number) => {
@@ -133,12 +133,12 @@ export function LotteryHeatmap() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 bg-card border shadow-sm">
       {/* Top Section: Context & Filters */}
       <header className="p-6 border-b bg-white/50 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-primary rounded-2xl shadow-lg">
+            <div className="p-2 bg-primary rounded-xl shadow-sm">
               <BarChart3 className="w-5 h-5 text-white" />
             </div>
             <div>
@@ -151,7 +151,7 @@ export function LotteryHeatmap() {
               <SelectTrigger className="w-[180px] rounded-xl h-10 bg-white border-primary/10 font-bold text-xs">
                 <SelectValue placeholder="Select Game" />
               </SelectTrigger>
-              <SelectContent className="rounded-2xl">
+              <SelectContent className="rounded-xl">
                 {LOTTO_GAMES.map(game => (
                   <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold">
                     {game.name}
@@ -186,7 +186,7 @@ export function LotteryHeatmap() {
                   )}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="end">
+              <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-sm" align="end">
                 <Calendar
                   initialFocus
                   mode="range"
@@ -227,7 +227,7 @@ export function LotteryHeatmap() {
           </div>
         </div>
         
-        <Card className="border-none bg-primary/5 shadow-inner rounded-2xl">
+        <Card className="border-none bg-primary/5 shadow-inner rounded-xl">
           <CardContent className="p-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Info className="w-3.5 h-3.5 text-primary" />
@@ -291,7 +291,7 @@ export function LotteryHeatmap() {
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
-                          <div className="bg-card border-2 border-primary/10 shadow-2xl p-3 rounded-2xl">
+                          <div className="bg-card border-2 border-primary/10 shadow-sm p-3 rounded-xl">
                             <p className="text-xs font-black text-primary uppercase mb-1">Number #{payload[0].payload.num}</p>
                             <p className="text-lg font-black">{payload[0].value} <span className="text-[10px] font-normal text-muted-foreground uppercase">Draws</span></p>
                           </div>
@@ -338,7 +338,7 @@ export function LotteryHeatmap() {
                     <TooltipTrigger asChild>
                       <button 
                         className={cn(
-                          "aspect-square rounded-2xl flex items-center justify-center font-black text-sm md:text-base transition-all duration-300 hover:scale-110 relative group border-none",
+                          "aspect-square rounded-xl flex items-center justify-center font-black text-sm md:text-base transition-all duration-300 hover:scale-110 relative group border-none",
                           getTemperatureColor(item.frequency)
                         )}
                       >
@@ -346,7 +346,7 @@ export function LotteryHeatmap() {
                         <span className="relative z-10 drop-shadow-sm">{item.num}</span>
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent className="bg-card text-foreground border-2 border-primary/10 shadow-2xl p-4 rounded-3xl min-w-[160px]">
+                    <TooltipContent className="bg-card text-foreground border-2 border-primary/10 shadow-sm p-4 rounded-xl min-w-[160px]">
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-2xl font-black text-primary">#{item.num}</span>
@@ -389,7 +389,7 @@ export function LotteryHeatmap() {
                     className={cn(
                       "flex items-center gap-2 px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-wider transition-all border",
                       strategy === s.id 
-                        ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-105" 
+                        ? "bg-primary text-white border-primary shadow-sm shadow-primary/20 scale-105"
                         : "bg-white text-muted-foreground border-transparent hover:border-primary/10"
                     )}
                   >
@@ -434,7 +434,7 @@ export function LotteryHeatmap() {
                 <Button 
                   onClick={handleGeneratePick} 
                   disabled={isGenerating}
-                  className="flex-1 h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-widest shadow-xl shadow-primary/20 group"
+                  className="flex-1 h-14 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-widest shadow-sm shadow-primary/20 group"
                 >
                   {isGenerating ? (
                     <RefreshCw className="w-5 h-5 mr-2 animate-spin" />
@@ -444,7 +444,7 @@ export function LotteryHeatmap() {
                   Generate Smart Pick
                 </Button>
                 {generatedSet.length > 0 && !isGenerating && (
-                  <Button variant="outline" className="h-14 w-14 rounded-2xl bg-white border-primary/10 hover:bg-primary/5">
+                  <Button variant="outline" className="h-14 w-14 rounded-xl bg-white border-primary/10 hover:bg-primary/5">
                     <Save className="w-6 h-6 text-primary" />
                   </Button>
                 )}
@@ -454,14 +454,14 @@ export function LotteryHeatmap() {
 
           {/* Disclaimer & Info Section */}
           <div className="space-y-4 pb-8">
-            <div className="flex items-start gap-4 p-6 rounded-3xl bg-secondary/5 border border-dashed border-secondary/20">
+            <div className="flex items-start gap-4 p-6 rounded-xl bg-secondary/5 border border-dashed border-secondary/20">
               <Info className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
               <p className="text-[11px] text-muted-foreground leading-relaxed italic">
                 <strong>Analysis Tip:</strong> Statistical variance is higher over shorter custom ranges. We recommend looking at least 180 days of history for consistent pattern identification.
               </p>
             </div>
 
-            <div className="flex items-start gap-4 p-6 rounded-3xl bg-destructive/5 border border-dashed border-destructive/20">
+            <div className="flex items-start gap-4 p-6 rounded-xl bg-destructive/5 border border-dashed border-destructive/20">
               <ShieldAlert className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h4 className="text-[10px] font-black uppercase tracking-widest text-destructive">Responsible Play Disclaimer</h4>
@@ -480,7 +480,7 @@ export function LotteryHeatmap() {
           <span className="flex items-center gap-1.5 opacity-70"><TrendingUp className="w-2.5 h-2.5" /> Confidence Rate: 94.2%</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse shadow-[0_0_8px_rgba(74,222,128,0.8)]" />
+          <div className="w-2 h-2 rounded-full bg-green-400 animate-pulse shadow-sm" />
           PCSO Server: Online
         </div>
       </footer>
