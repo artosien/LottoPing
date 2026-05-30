@@ -115,7 +115,7 @@ export function SmartPickGenerator() {
                 key={s.id}
                 onClick={() => setStrategy(s.id as any)}
                 className={cn(
-                  "flex flex-col items-start gap-3 p-5 rounded-[2rem] text-left transition-all border-2",
+                  "flex flex-col items-start gap-3 p-5 rounded-[2rem] text-left transition-all border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   strategy === s.id 
                     ? "bg-primary text-white border-primary shadow-2xl scale-[1.02]" 
                     : "bg-white text-foreground border-primary/5 hover:border-primary/20"
