@@ -135,7 +135,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.name} 
                 onClick={item.href.startsWith('/') ? undefined : handleClick}
                 className={cn(
-                  "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative",
+                  "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                   isActive 
                     ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
                     : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
@@ -189,10 +189,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </ScrollArea>
       <div className="p-4 border-t dark:border-white/10 mt-auto">
-        <div className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-muted-foreground hover:bg-muted cursor-pointer transition-colors group">
+        <button className="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-muted-foreground hover:bg-muted cursor-pointer transition-colors group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2">
           <Settings className="w-5 h-5 group-hover:rotate-45 transition-transform" />
           Settings
-        </div>
+        </button>
       </div>
     </div>
   )
@@ -297,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
+              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               <item.icon className="w-8 h-8 text-white" />
             </button>
@@ -305,7 +305,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center gap-1 group"
+              className="flex flex-col items-center gap-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg p-1"
             >
               <item.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
               <span className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground group-hover:text-primary">{item.label}</span>
