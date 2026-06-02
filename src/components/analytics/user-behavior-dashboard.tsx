@@ -78,7 +78,7 @@ export function UserBehaviorDashboard() {
       </div>
 
       {/* Scan Activity Chart */}
-      <Card className="border-none shadow-md overflow-hidden">
+      <Card className="border-none shadow-sm overflow-hidden">
         <CardHeader className="pb-2">
           <div className="flex items-center justify-between">
             <CardTitle className="text-sm font-bold flex items-center gap-2">
@@ -134,7 +134,7 @@ export function UserBehaviorDashboard() {
       </div>
 
       {/* Habits & Recommendations */}
-      <Card className="border-none shadow-xl bg-gradient-to-br from-primary to-indigo-900 text-white relative overflow-hidden">
+      <Card className="border-none shadow-sm bg-primary text-white relative overflow-hidden">
         <CardHeader>
           <div className="flex items-center gap-2 text-secondary mb-1">
             <BrainCircuit className="w-4 h-4" />
