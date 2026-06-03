@@ -22,7 +22,7 @@ export default function TicketsPage() {
           </div>
         </div>
 
-        <div className="p-1 rounded-3xl">
+        <div className="p-1 rounded-xl">
           <TicketList />
         </div>
       </div>

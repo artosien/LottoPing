@@ -106,7 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col h-full bg-card border-r dark:border-white/5">
       <div className="p-6">
         <div className="flex items-center gap-3 font-headline font-black text-2xl text-primary">
-          <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/30">L</div>
+          <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-sm shadow-primary/30">L</div>
           <span>Lottoping</span>
         </div>
       </div>
@@ -135,9 +135,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.name} 
                 onClick={item.href.startsWith('/') ? undefined : handleClick}
                 className={cn(
-                  "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative",
+                  "w-full flex items-center gap-3 px-4 py-3.5 rounded-xl text-sm font-bold transition-all text-left group relative",
                   isActive 
-                    ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
+                    ? "bg-primary text-primary-foreground shadow-sm shadow-primary/20 scale-[1.02]"
                     : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
                 )}
               >
@@ -180,7 +180,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <DialogTitle>Pattern Heatmap Studio</DialogTitle>
                   <DialogDescription>Advanced statistical number tracking.</DialogDescription>
                 </DialogHeader>
-                <div className="bg-background rounded-[3rem] overflow-hidden border-4 border-primary/10 shadow-2xl h-full">
+                <div className="bg-background rounded-[3rem] overflow-hidden border-4 border-primary/10 shadow-sm h-full">
                   <LotteryHeatmap />
                 </div>
               </DialogContent>
@@ -199,7 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground overflow-x-hidden">
-      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-2xl">
+      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-sm">
         <SidebarContent />
       </aside>
 
@@ -280,7 +280,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 glass-morphism z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 bg-background border shadow-sm z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
         {[
           { icon: LayoutDashboard, href: "/", label: "Home", action: () => window.location.href = "/" },
           { icon: Tv, action: () => setIsLiveOpen(true), label: "Live" },
@@ -297,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
+              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-sm transition-transform active:scale-90"
             >
               <item.icon className="w-8 h-8 text-white" />
             </button>
@@ -337,7 +337,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sheet>
 
       <Sheet open={isTicketsOpen} onOpenChange={setIsTicketsOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-xl p-0 border-l-2 border-primary/10 shadow-2xl overflow-hidden focus:outline-none">
+        <SheetContent side="right" className="w-full sm:max-w-xl p-0 border-l-2 border-primary/10 shadow-sm overflow-hidden focus:outline-none">
           <div className="h-full flex flex-col bg-card">
             <div className="p-6 border-b flex items-center justify-between bg-primary/5">
               <SheetTitle className="text-xl font-black text-primary">Entry Wallet</SheetTitle>
