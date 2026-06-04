@@ -70,10 +70,10 @@ export function SmartPickGenerator() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-xl overflow-hidden border border-primary/10 bg-background border shadow-sm">
       <header className="p-8 border-b bg-white/50 space-y-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-xl shadow-sm shadow-primary/20">
             <BrainCircuit className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -95,7 +95,7 @@ export function SmartPickGenerator() {
               <SelectTrigger className="w-[200px] h-12 rounded-xl bg-white border-primary/10 font-bold">
                 <SelectValue placeholder="Select Game" />
               </SelectTrigger>
-              <SelectContent className="rounded-2xl">
+              <SelectContent className="rounded-xl">
                 {LOTTO_GAMES.map(game => (
                   <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold">
                     {game.name}
@@ -115,9 +115,9 @@ export function SmartPickGenerator() {
                 key={s.id}
                 onClick={() => setStrategy(s.id as any)}
                 className={cn(
-                  "flex flex-col items-start gap-3 p-5 rounded-[2rem] text-left transition-all border-2",
+                  "flex flex-col items-start gap-3 p-5 rounded-xl text-left transition-all border-2",
                   strategy === s.id 
-                    ? "bg-primary text-white border-primary shadow-2xl scale-[1.02]" 
+                    ? "bg-primary text-white border-primary shadow-sm scale-[1.02]"
                     : "bg-white text-foreground border-primary/5 hover:border-primary/20"
                 )}
               >
@@ -136,7 +136,7 @@ export function SmartPickGenerator() {
         </section>
 
         {/* Generator Display */}
-        <section className="bg-primary/5 rounded-[3rem] p-8 md:p-12 text-center space-y-10 border-2 border-dashed border-primary/10">
+        <section className="bg-primary/5 rounded-xl p-8 md:p-12 text-center space-y-10 border-2 border-dashed border-primary/10">
           <div className="flex flex-wrap justify-center gap-6">
             {(generatedSet.length > 0 ? generatedSet : [0, 0, 0, 0, 0, 0]).map((num, i) => (
               <div 
@@ -163,7 +163,7 @@ export function SmartPickGenerator() {
             <Button 
               onClick={handleGeneratePick} 
               disabled={isGenerating}
-              className="w-full h-16 rounded-[2rem] bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-primary/20 group"
+              className="w-full h-16 rounded-xl bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-[0.2em] shadow-sm shadow-primary/20 group"
             >
               {isGenerating ? (
                 <RefreshCw className="w-6 h-6 mr-2 animate-spin" />
@@ -186,14 +186,14 @@ export function SmartPickGenerator() {
 
         {/* Disclaimer & Info Section */}
         <div className="space-y-4 pb-8">
-          <div className="flex items-start gap-4 p-6 rounded-3xl bg-secondary/5 border border-dashed border-secondary/20">
+          <div className="flex items-start gap-4 p-6 rounded-xl bg-secondary/5 border border-dashed border-secondary/20">
             <Info className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
             <p className="text-[11px] text-muted-foreground leading-relaxed italic">
               <strong>Pro Tip:</strong> Balanced strategy often yields the highest historical win-rate for 6/58 Ultra Lotto. All numbers are generated based on current server-side frequency data.
             </p>
           </div>
 
-          <div className="flex items-start gap-4 p-6 rounded-3xl bg-destructive/5 border border-dashed border-destructive/20">
+          <div className="flex items-start gap-4 p-6 rounded-xl bg-destructive/5 border border-dashed border-destructive/20">
             <ShieldAlert className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
             <div className="space-y-1">
               <h4 className="text-[10px] font-black uppercase tracking-widest text-destructive">Responsible Play Disclaimer</h4>

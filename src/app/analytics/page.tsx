@@ -19,7 +19,7 @@ export default function AnalyticsPage() {
           <h1 className="text-3xl font-bold tracking-tight text-primary">Advanced Analytics</h1>
         </div>
         
-        <div className="p-6 rounded-2xl bg-white shadow-sm border border-primary/5">
+        <div className="p-6 rounded-xl bg-white shadow-sm border border-primary/5">
           <UserBehaviorDashboard />
         </div>
       </div>
