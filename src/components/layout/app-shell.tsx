@@ -212,13 +212,13 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <span>Lottoping</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 relative" onClick={() => setIsAlertsOpen(true)}>
+            <Button variant="ghost" size="icon" className="rounded-full h-10 w-10 relative" onClick={() => setIsAlertsOpen(true)} aria-label="Open alerts">
               <Bell className="w-5 h-5 text-primary" />
               <span className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-secondary border-2 border-white dark:border-black" />
             </Button>
             <Sheet>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="rounded-full h-10 w-10">
+                <Button variant="ghost" size="icon" className="rounded-full h-10 w-10" aria-label="Open menu">
                   <Menu className="w-6 h-6 text-primary" />
                 </Button>
               </SheetTrigger>
@@ -297,7 +297,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
+              aria-label={item.label}
+              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <item.icon className="w-8 h-8 text-white" />
             </button>
