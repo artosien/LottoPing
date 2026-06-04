@@ -1,0 +1,3 @@
+## 2025-03-05 - Safe Tailwind Class Replacements
+**Learning:** When automating the replacement or removal of Tailwind CSS classes via string manipulation (such as removing gradient classes to achieve a flat design), failing to handle whitespace correctly can result in adjacent valid classes concatenating into invalid ones (e.g., `bg-black/60flex` or `bg-primarytext-white`), breaking layout and functionality.
+**Action:** When writing scripts to globally modify class strings in JSX/TSX files, use robust regex patterns that explicitly account for and preserve surrounding spaces, or manually review the resulting diff to ensure no valid classes have been accidentally concatenated.
