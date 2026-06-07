@@ -52,7 +52,7 @@ export function PrivacyContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-2xl shadow-sm shadow-primary/20">
             <Lock className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -210,7 +210,7 @@ export function PrivacyContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-sm shadow-primary/20">
                 <Send className="w-4 h-4 mr-2" /> Send Inquiry
               </Button>
             </form>
