@@ -11,7 +11,7 @@ export function ContactContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20 text-white">
+          <div className="p-3 bg-primary rounded-2xl shadow-sm shadow-primary/20 text-white">
             <Mail className="w-8 h-8" />
           </div>
           <div>

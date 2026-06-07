@@ -133,7 +133,7 @@ export function LotteryHeatmap() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 shadow-sm">
       {/* Top Section: Context & Filters */}
       <header className="p-6 border-b bg-white/50 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -186,7 +186,7 @@ export function LotteryHeatmap() {
                   )}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="end">
+              <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-sm" align="end">
                 <Calendar
                   initialFocus
                   mode="range"
@@ -291,7 +291,7 @@ export function LotteryHeatmap() {
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
-                          <div className="bg-card border-2 border-primary/10 shadow-2xl p-3 rounded-2xl">
+                          <div className="bg-card border-2 border-primary/10 shadow-sm p-3 rounded-2xl">
                             <p className="text-xs font-black text-primary uppercase mb-1">Number #{payload[0].payload.num}</p>
                             <p className="text-lg font-black">{payload[0].value} <span className="text-[10px] font-normal text-muted-foreground uppercase">Draws</span></p>
                           </div>
@@ -346,7 +346,7 @@ export function LotteryHeatmap() {
                         <span className="relative z-10 drop-shadow-sm">{item.num}</span>
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent className="bg-card text-foreground border-2 border-primary/10 shadow-2xl p-4 rounded-3xl min-w-[160px]">
+                    <TooltipContent className="bg-card text-foreground border-2 border-primary/10 shadow-sm p-4 rounded-xl min-w-[160px]">
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-2xl font-black text-primary">#{item.num}</span>
@@ -434,7 +434,7 @@ export function LotteryHeatmap() {
                 <Button 
                   onClick={handleGeneratePick} 
                   disabled={isGenerating}
-                  className="flex-1 h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-widest shadow-xl shadow-primary/20 group"
+                  className="flex-1 h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-widest shadow-sm shadow-primary/20 group"
                 >
                   {isGenerating ? (
                     <RefreshCw className="w-5 h-5 mr-2 animate-spin" />
@@ -454,14 +454,14 @@ export function LotteryHeatmap() {
 
           {/* Disclaimer & Info Section */}
           <div className="space-y-4 pb-8">
-            <div className="flex items-start gap-4 p-6 rounded-3xl bg-secondary/5 border border-dashed border-secondary/20">
+            <div className="flex items-start gap-4 p-6 rounded-xl bg-secondary/5 border border-dashed border-secondary/20">
               <Info className="w-5 h-5 text-secondary shrink-0 mt-0.5" />
               <p className="text-[11px] text-muted-foreground leading-relaxed italic">
                 <strong>Analysis Tip:</strong> Statistical variance is higher over shorter custom ranges. We recommend looking at least 180 days of history for consistent pattern identification.
               </p>
             </div>
 
-            <div className="flex items-start gap-4 p-6 rounded-3xl bg-destructive/5 border border-dashed border-destructive/20">
+            <div className="flex items-start gap-4 p-6 rounded-xl bg-destructive/5 border border-dashed border-destructive/20">
               <ShieldAlert className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
               <div className="space-y-1">
                 <h4 className="text-[10px] font-black uppercase tracking-widest text-destructive">Responsible Play Disclaimer</h4>
