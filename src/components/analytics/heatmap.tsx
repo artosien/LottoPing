@@ -133,7 +133,7 @@ export function LotteryHeatmap() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-xl overflow-hidden border border-primary/10 bg-background border shadow-sm">
       {/* Top Section: Context & Filters */}
       <header className="p-6 border-b bg-white/50 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -367,7 +367,7 @@ export function LotteryHeatmap() {
           </section>
 
           {/* Bottom Section: Smart Generator */}
-          <section className="bg-white/40 rounded-[2.5rem] border-2 border-dashed border-primary/10 p-6 md:p-8 space-y-8">
+          <section className="bg-white/40 rounded-xl border-2 border-dashed border-primary/10 p-6 md:p-8 space-y-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1">
                 <h3 className="text-xl font-black tracking-tight text-primary flex items-center gap-2">

@@ -413,7 +413,7 @@ export function TicketList() {
         ))}
       </div>
 
-      <div className="text-center py-10 border-2 border-dashed border-muted rounded-[2.5rem] bg-muted/20">
+      <div className="text-center py-10 border-2 border-dashed border-muted rounded-xl bg-muted/20">
         <Ticket className="w-12 h-12 text-muted-foreground/20 mx-auto mb-4" />
         <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.2em]">End of entries</p>
       </div>
