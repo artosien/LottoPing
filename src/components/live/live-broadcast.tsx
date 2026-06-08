@@ -48,7 +48,7 @@ export function LiveBroadcast() {
             Current Live Draw
           </h3>
         </div>
-        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
+        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-xl overflow-hidden shadow-2xl border-4 border-white/10 group">
           <iframe
             src={LIVE_URL}
             title="Official PCSO Live Broadcast"

@@ -70,7 +70,7 @@ export function SmartPickGenerator() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-xl overflow-hidden border border-primary/10 bg-background border shadow-sm">
       <header className="p-8 border-b bg-white/50 space-y-4">
         <div className="flex items-center gap-3">
           <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">

@@ -77,7 +77,7 @@ export function AboutContent() {
           </p>
         </section>
 
-        <Card className="border-none shadow-xl bg-primary/5 rounded-[2.5rem] overflow-hidden">
+        <Card className="border-none shadow-xl bg-primary/5 rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldAlert className="w-6 h-6" />
