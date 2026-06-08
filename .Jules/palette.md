@@ -1,0 +1,3 @@
+## 2024-06-08 - Accessible Center FABs
+**Learning:** Mobile navigation layouts often use visually distinct "center" floating action buttons (FABs) that are strictly icon-only without accompanying text (unlike sibling nav items). This design pattern regularly creates accessible name failures for screen reader users if no alternative text is provided.
+**Action:** Always ensure center floating action buttons or any visually distinct icon-only navigation elements retain programmatic labels via `aria-label` or visually hidden text (`<span className="sr-only">`) to ensure keyboard/screen reader accessibility.
