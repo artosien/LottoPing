@@ -103,10 +103,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   }, [])
 
   const SidebarContent = () => (
-    <div className="flex flex-col h-full bg-card border-r dark:border-white/5">
+    <div className="flex flex-col h-full bg-card border-r dark:border-border">
       <div className="p-6">
-        <div className="flex items-center gap-3 font-headline font-black text-2xl text-primary">
-          <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/30">L</div>
+        <div className="flex items-center gap-3 font-headline font-semibold text-2xl text-primary">
+          <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-white shadow-sm ">L</div>
           <span>Lottoping</span>
         </div>
       </div>
@@ -137,8 +137,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 className={cn(
                   "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative",
                   isActive 
-                    ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
-                    : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
+                    ? "bg-primary text-primary-foreground shadow-sm  scale-[1.02]"
+                    : "text-muted-foreground hover:bg-muted/50 hover:text-primary"
                 )}
               >
                 <item.icon className={cn("w-5 h-5", isActive ? "text-white" : "text-muted-foreground group-hover:text-primary")} />
@@ -151,9 +151,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           })}
         </nav>
 
-        <div className="mt-6 pt-6 border-t border-dashed border-muted dark:border-white/10">
+        <div className="mt-6 pt-6 border-t border-dashed border-muted dark:border-border">
           <div className="px-4 mb-4">
-            <h3 className="text-[10px] font-black uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
+            <h3 className="text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground flex items-center gap-2">
               <Wrench className="w-3 h-3" />
               Professional Suite
             </h3>
@@ -163,16 +163,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DialogTrigger asChild>
                 <Button 
                   variant="outline" 
-                  className="w-full flex flex-col items-start gap-1.5 p-5 h-auto bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 group transition-all text-left rounded-[2rem] relative overflow-hidden"
+                  className="w-full flex flex-col items-start gap-1.5 p-5 h-auto bg-muted/50 border-border hover:bg-muted hover:border-border group transition-all text-left rounded-[2rem] relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between w-full">
-                    <p className="text-[9px] font-black text-primary uppercase tracking-tight flex items-center gap-2">
+                    <p className="text-[9px] font-semibold text-primary uppercase tracking-tight flex items-center gap-2">
                       <span className="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse" />
                       Frequency Studio
                     </p>
                     <Maximize2 className="w-3.5 h-3.5 text-primary group-hover:scale-125 transition-transform" />
                   </div>
-                  <p className="text-base font-black text-foreground mt-1 tracking-tight">Pattern Heatmap</p>
+                  <p className="text-base font-semibold text-foreground mt-1 tracking-tight">Pattern Heatmap</p>
                 </Button>
               </DialogTrigger>
               <DialogContent className="max-w-[95vw] w-[1400px] p-0 border-none bg-transparent shadow-none overflow-hidden h-[90vh]">
@@ -180,7 +180,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <DialogTitle>Pattern Heatmap Studio</DialogTitle>
                   <DialogDescription>Advanced statistical number tracking.</DialogDescription>
                 </DialogHeader>
-                <div className="bg-background rounded-[3rem] overflow-hidden border-4 border-primary/10 shadow-2xl h-full">
+                <div className="bg-background rounded-[3rem] overflow-hidden border-4 border-border shadow-sm h-full">
                   <LotteryHeatmap />
                 </div>
               </DialogContent>
@@ -188,7 +188,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
         </div>
       </ScrollArea>
-      <div className="p-4 border-t dark:border-white/10 mt-auto">
+      <div className="p-4 border-t dark:border-border mt-auto">
         <div className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-muted-foreground hover:bg-muted cursor-pointer transition-colors group">
           <Settings className="w-5 h-5 group-hover:rotate-45 transition-transform" />
           Settings
@@ -199,16 +199,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground overflow-x-hidden">
-      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-2xl">
+      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-sm">
         <SidebarContent />
       </aside>
 
       <main className="flex-1 md:pl-64 flex flex-col min-h-screen w-full">
         <AnimatedBanner />
 
-        <header className="md:hidden flex items-center justify-between p-4 bg-card border-b dark:border-white/5 sticky top-0 z-40 shadow-sm backdrop-blur-md bg-white/90 dark:bg-black/90">
-          <div className="flex items-center gap-2.5 font-headline font-black text-xl text-primary">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm shadow-md shadow-primary/20">L</div>
+        <header className="md:hidden flex items-center justify-between p-4 bg-card border-b dark:border-border sticky top-0 z-40 shadow-sm backdrop-blur-md bg-white/90 dark:bg-black/90">
+          <div className="flex items-center gap-2.5 font-headline font-semibold text-xl text-primary">
+            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white text-sm shadow-md ">L</div>
             <span>Lottoping</span>
           </div>
           <div className="flex items-center gap-1.5">
@@ -222,7 +222,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <Menu className="w-6 h-6 text-primary" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="left" className="p-0 w-[280px] border-r-2 border-primary/10">
+              <SheetContent side="left" className="p-0 w-[280px] border-r-2 border-border">
                 <SheetHeader className="sr-only"><SheetTitle>Menu</SheetTitle></SheetHeader>
                 <SidebarContent />
               </SheetContent>
@@ -233,22 +233,22 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex-1 p-3 md:p-8 max-w-7xl mx-auto w-full pb-32 md:pb-8">
           {children}
 
-          <footer className="mt-20 pt-12 pb-12 border-t border-primary/5">
+          <footer className="mt-20 pt-12 pb-12 border-t border-border">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
               <div className="space-y-4">
-                <div className="flex items-center justify-center md:justify-start gap-3 font-headline font-black text-2xl text-primary">
+                <div className="flex items-center justify-center md:justify-start gap-3 font-headline font-semibold text-2xl text-primary">
                   <div className="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">L</div>
                   <span>Lottoping</span>
                 </div>
                 <p className="text-sm text-muted-foreground leading-relaxed max-w-xs mx-auto md:mx-0">
                   Professional lottery insights and real-time results studio.
                 </p>
-                <p className="text-[10px] font-black uppercase tracking-widest text-primary/40">
+                <p className="text-[10px] font-semibold uppercase tracking-normal text-primary/40">
                   Last Updated: {lastUpdated}
                 </p>
               </div>
               <div className="space-y-4">
-                <h4 className="text-xs font-black uppercase tracking-[0.2em] text-primary">Legal & Source</h4>
+                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Legal & Source</h4>
                 <nav className="flex flex-col gap-2">
                   <button onClick={() => setIsTermsOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors">Terms of Use</button>
                   <button onClick={() => setIsPrivacyOpen(true)} className="text-sm text-muted-foreground hover:text-primary transition-colors">Privacy Policy</button>
@@ -256,20 +256,20 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 </nav>
               </div>
               <div className="space-y-4">
-                <h4 className="text-xs font-black uppercase tracking-[0.2em] text-primary">Notifications</h4>
+                <h4 className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Notifications</h4>
                 <Button 
                   onClick={() => setIsAlertsOpen(true)}
-                  className="rounded-full h-12 px-8 bg-secondary text-white font-black text-[10px] uppercase tracking-widest"
+                  className="rounded-full h-12 px-8 bg-secondary text-white font-semibold text-[10px] uppercase tracking-normal"
                 >
                   <Bell className="w-4 h-4 mr-2" /> Enable Alerts
                 </Button>
               </div>
             </div>
 
-            <div className="mt-16 p-8 rounded-[3rem] bg-muted/30 dark:bg-white/5 border border-primary/5 space-y-4">
+            <div className="mt-16 p-8 rounded-[3rem] bg-muted/30 dark:bg-white/5 border border-border space-y-4">
               <div className="flex items-center gap-2 text-primary">
                 <ShieldAlert className="w-4 h-4" />
-                <h4 className="text-[10px] font-black uppercase tracking-[0.2em]">Official Legal Disclaimer</h4>
+                <h4 className="text-[10px] font-semibold uppercase tracking-[0.2em]">Official Legal Disclaimer</h4>
               </div>
               <p className="text-[10px] md:text-[11px] text-muted-foreground/80 leading-relaxed italic text-center md:text-left">
                 LottoPing is an independent platform and is NOT affiliated with the Philippine Charity Sweepstakes Office (PCSO). All results provided are for informational purposes only. Users MUST verify tickets at official outlets before taking action. LottoPing is not liable for any financial losses. Play responsibly.
@@ -280,7 +280,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 glass-morphism z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 bg-card border shadow-sm z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-border pb-4">
         {[
           { icon: LayoutDashboard, href: "/", label: "Home", action: () => window.location.href = "/" },
           { icon: Tv, action: () => setIsLiveOpen(true), label: "Live" },
@@ -297,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
+              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-sm transition-transform active:scale-90"
             >
               <item.icon className="w-8 h-8 text-white" />
             </button>
@@ -308,7 +308,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               className="flex flex-col items-center gap-1 group"
             >
               <item.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
-              <span className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground group-hover:text-primary">{item.label}</span>
+              <span className="text-[9px] font-semibold uppercase tracking-tight text-muted-foreground group-hover:text-primary">{item.label}</span>
             </button>
           )
         ))}
@@ -316,31 +316,31 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Slide-up Sheets (Consistent experience) */}
       <Sheet open={isLiveOpen} onOpenChange={setIsLiveOpen}>
-        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-primary/20 rounded-t-[4rem] overflow-hidden focus:outline-none">
+        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-border rounded-t-[4rem] overflow-hidden focus:outline-none">
           <SheetHeader className="sr-only"><SheetTitle>Live Broadcast</SheetTitle></SheetHeader>
           <ScrollArea className="h-full"><div className="p-4 md:p-10 max-w-5xl mx-auto"><LiveBroadcast /></div></ScrollArea>
         </SheetContent>
       </Sheet>
 
       <Sheet open={isScannerOpen} onOpenChange={setIsScannerOpen}>
-        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-primary/20 rounded-t-[4rem] overflow-hidden focus:outline-none">
+        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-border rounded-t-[4rem] overflow-hidden focus:outline-none">
           <SheetHeader className="sr-only"><SheetTitle>Scanner</SheetTitle></SheetHeader>
           <ScrollArea className="h-full"><div className="p-4 md:p-10"><TicketScanner onClose={() => setIsScannerOpen(false)} /></div></ScrollArea>
         </SheetContent>
       </Sheet>
 
       <Sheet open={isAlertsOpen} onOpenChange={setIsAlertsOpen}>
-        <SheetContent side="bottom" className="h-[80vh] p-0 border-t-2 border-primary/20 rounded-t-[3.5rem] overflow-hidden focus:outline-none">
+        <SheetContent side="bottom" className="h-[80vh] p-0 border-t-2 border-border rounded-t-[3.5rem] overflow-hidden focus:outline-none">
           <SheetHeader className="sr-only"><SheetTitle>Alerts</SheetTitle></SheetHeader>
           <ScrollArea className="h-full"><div className="p-6 md:p-12 max-w-3xl mx-auto"><DrawAlerts /></div></ScrollArea>
         </SheetContent>
       </Sheet>
 
       <Sheet open={isTicketsOpen} onOpenChange={setIsTicketsOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-xl p-0 border-l-2 border-primary/10 shadow-2xl overflow-hidden focus:outline-none">
+        <SheetContent side="right" className="w-full sm:max-w-xl p-0 border-l-2 border-border shadow-sm overflow-hidden focus:outline-none">
           <div className="h-full flex flex-col bg-card">
-            <div className="p-6 border-b flex items-center justify-between bg-primary/5">
-              <SheetTitle className="text-xl font-black text-primary">Entry Wallet</SheetTitle>
+            <div className="p-6 border-b flex items-center justify-between bg-muted/50">
+              <SheetTitle className="text-xl font-semibold text-primary">Entry Wallet</SheetTitle>
               <Button variant="ghost" size="icon" onClick={() => setIsTicketsOpen(false)}><X className="w-5 h-5" /></Button>
             </div>
             <ScrollArea className="flex-1 p-6"><TicketList /></ScrollArea>
@@ -349,14 +349,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sheet>
 
       <Sheet open={isPrivacyOpen} onOpenChange={setIsPrivacyOpen}>
-        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-primary/20 rounded-t-[4rem] focus:outline-none">
+        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-border rounded-t-[4rem] focus:outline-none">
           <SheetHeader className="sr-only"><SheetTitle>Privacy Policy</SheetTitle></SheetHeader>
           <ScrollArea className="h-full p-8"><PrivacyContent /></ScrollArea>
         </SheetContent>
       </Sheet>
 
       <Sheet open={isTermsOpen} onOpenChange={setIsTermsOpen}>
-        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-primary/20 rounded-t-[4rem] focus:outline-none">
+        <SheetContent side="bottom" className="h-[92vh] p-0 border-t-2 border-border rounded-t-[4rem] focus:outline-none">
           <SheetHeader className="sr-only"><SheetTitle>Terms of Use</SheetTitle></SheetHeader>
           <ScrollArea className="h-full p-8"><TermsContent /></ScrollArea>
         </SheetContent>

@@ -61,18 +61,18 @@ export function UserBehaviorDashboard() {
 
       {/* Streak & Score */}
       <div className="grid grid-cols-2 gap-4">
-        <Card className="border-none shadow-sm bg-primary/5">
+        <Card className="border-none shadow-sm bg-muted/50">
           <CardContent className="p-4 flex flex-col items-center text-center">
             <Zap className="w-6 h-6 text-secondary mb-2" />
-            <p className="text-2xl font-black text-primary">12</p>
-            <p className="text-[10px] font-bold uppercase tracking-tighter text-muted-foreground">Scan Streak</p>
+            <p className="text-2xl font-semibold text-primary">12</p>
+            <p className="text-[10px] font-bold uppercase tracking-tight text-muted-foreground">Scan Streak</p>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm bg-primary/5">
+        <Card className="border-none shadow-sm bg-muted/50">
           <CardContent className="p-4 flex flex-col items-center text-center">
             <Award className="w-6 h-6 text-primary mb-2" />
-            <p className="text-2xl font-black text-primary">84</p>
-            <p className="text-[10px] font-bold uppercase tracking-tighter text-muted-foreground">Lotto Score</p>
+            <p className="text-2xl font-semibold text-primary">84</p>
+            <p className="text-[10px] font-bold uppercase tracking-tight text-muted-foreground">Lotto Score</p>
           </CardContent>
         </Card>
       </div>
@@ -116,7 +116,7 @@ export function UserBehaviorDashboard() {
 
       {/* Game Preferences */}
       <div className="space-y-4">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+        <h3 className="text-xs font-semibold uppercase tracking-normal text-muted-foreground flex items-center gap-2">
           <Target className="w-3 h-3" />
           Preferred Lotto Games
         </h3>
@@ -134,11 +134,11 @@ export function UserBehaviorDashboard() {
       </div>
 
       {/* Habits & Recommendations */}
-      <Card className="border-none shadow-xl bg-gradient-to-br from-primary to-indigo-900 text-white relative overflow-hidden">
+      <Card className="border-none shadow-sm bg-gradient-to-br from-primary to-indigo-900 text-white relative overflow-hidden">
         <CardHeader>
           <div className="flex items-center gap-2 text-secondary mb-1">
             <BrainCircuit className="w-4 h-4" />
-            <span className="text-[10px] font-bold uppercase tracking-widest">AI Strategy</span>
+            <span className="text-[10px] font-bold uppercase tracking-normal">AI Strategy</span>
           </div>
           <CardTitle className="text-lg">Smart Play Habit</CardTitle>
         </CardHeader>
@@ -153,7 +153,7 @@ export function UserBehaviorDashboard() {
 
       {/* History Log */}
       <div className="space-y-4 pb-8">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+        <h3 className="text-xs font-semibold uppercase tracking-normal text-muted-foreground flex items-center gap-2">
           <History className="w-3 h-3" />
           Recent Activity
         </h3>
@@ -163,7 +163,7 @@ export function UserBehaviorDashboard() {
             { action: "Verified 6/55 Entry", time: "Yesterday", win: true },
             { action: "Viewed Frequency Heatmap", time: "2 days ago", win: null },
           ].map((log, i) => (
-            <div key={i} className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm border border-primary/5">
+            <div key={i} className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm border border-border">
               <div className="flex flex-col">
                 <span className="text-xs font-bold">{log.action}</span>
                 <span className="text-[10px] text-muted-foreground">{log.time}</span>
