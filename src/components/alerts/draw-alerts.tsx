@@ -36,7 +36,7 @@ const MOCK_ALERTS = [
     time: "5 hours ago",
     isNew: false,
     icon: BellRing,
-    color: "text-primary bg-primary/10"
+    color: "text-primary bg-muted"
   }
 ]
 
@@ -48,14 +48,14 @@ export function DrawAlerts() {
           <h2 className="text-2xl font-bold text-primary tracking-tight">Draw Notifications</h2>
           <p className="text-muted-foreground text-sm">Stay updated with real-time lotto results and jackpots.</p>
         </div>
-        <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/5 transition-colors">
+        <Button variant="ghost" size="icon" className="rounded-full hover:bg-muted/50 transition-colors">
           <Settings2 className="w-5 h-5 text-muted-foreground" />
         </Button>
       </div>
 
       {/* Alert Categories */}
       <div className="space-y-4">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+        <h3 className="text-xs font-semibold uppercase tracking-normal text-muted-foreground flex items-center gap-2">
           <Bell className="w-3 h-3" />
           Recent Activity
         </h3>
@@ -70,7 +70,7 @@ export function DrawAlerts() {
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-bold text-foreground">{alert.title}</p>
                     {alert.isNew && (
-                      <Badge className="bg-secondary text-white border-none text-[8px] h-4 px-1.5 uppercase font-black tracking-tighter">New</Badge>
+                      <Badge className="bg-secondary text-white border-none text-[8px] h-4 px-1.5 uppercase font-semibold tracking-tight">New</Badge>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed italic line-clamp-2">
@@ -89,14 +89,14 @@ export function DrawAlerts() {
 
       {/* Alert Preferences */}
       <div className="space-y-4 pt-4 border-t border-dashed">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground">Notification Settings</h3>
+        <h3 className="text-xs font-semibold uppercase tracking-normal text-muted-foreground">Notification Settings</h3>
         <div className="space-y-2">
           {[
             { label: "High Jackpot Alerts", desc: "Notify when any jackpot exceeds ₱50M" },
             { label: "Draw Result Updates", desc: "Get winning numbers as soon as they are drawn" },
             { label: "Betting Reminders", desc: "Gentle nudges before draws close" },
           ].map((setting, i) => (
-            <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-transparent hover:border-primary/10 transition-all">
+            <div key={i} className="flex items-center justify-between p-4 bg-muted/50 rounded-2xl border border-transparent hover:border-border transition-all">
               <div className="space-y-0.5">
                 <p className="text-sm font-bold text-primary">{setting.label}</p>
                 <p className="text-[10px] text-muted-foreground">{setting.desc}</p>

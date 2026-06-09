@@ -24,13 +24,13 @@ export function MiniHeatmap() {
   const maxFreq = numbers.length > 0 ? Math.max(...numbers.map(n => n.frequency)) : 0
 
   const getColor = (freq: number) => {
-    if (maxFreq === 0) return "bg-primary/10"
+    if (maxFreq === 0) return "bg-muted"
     const ratio = freq / maxFreq
     if (ratio > 0.8) return "bg-primary"
     if (ratio > 0.6) return "bg-primary/80"
     if (ratio > 0.4) return "bg-primary/60"
     if (ratio > 0.2) return "bg-primary/40"
-    return "bg-primary/10"
+    return "bg-muted"
   }
 
   // Placeholder data for initial render (server and client match)
@@ -51,7 +51,7 @@ export function MiniHeatmap() {
                 )}
               />
             </TooltipTrigger>
-            <TooltipContent side="right" className="text-[10px] py-1 px-2 border-none shadow-xl bg-card">
+            <TooltipContent side="right" className="text-[10px] py-1 px-2 border-none shadow-sm bg-card">
               <p className="font-bold">Number {item.num}</p>
               <p className="text-muted-foreground">{item.frequency} hits</p>
             </TooltipContent>
