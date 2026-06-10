@@ -52,7 +52,7 @@ export function AboutContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-md shadow-sm shadow-primary/20">
             <Info className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -77,7 +77,7 @@ export function AboutContent() {
           </p>
         </section>
 
-        <Card className="border-none shadow-xl bg-primary/5 rounded-[2.5rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-primary/5 rounded-md overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldAlert className="w-6 h-6" />
@@ -104,7 +104,7 @@ export function AboutContent() {
                 LottoPing is not liable for any losses—financial or otherwise—resulting from technical errors, delayed push notifications, or inaccuracies in the data displayed. Use of this app is at your own risk.
               </p>
             </div>
-            <div className="p-4 bg-white/50 rounded-2xl border border-primary/10">
+            <div className="p-4 bg-white/50 rounded-md border border-primary/10">
               <h3 className="font-black text-xs uppercase tracking-widest text-secondary mb-1">Play Responsibly</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 The lottery is a game of pure chance. Any "lucky numbers" or statistical features provided within this app are for entertainment purposes only and do not increase your odds of winning. We encourage all our users to play responsibly. If you or someone you know is struggling with gambling, please seek professional support.
@@ -171,7 +171,7 @@ export function AboutContent() {
                     <FormControl>
                       <Textarea 
                         placeholder="How can we help?" 
-                        className="min-h-[150px] rounded-2xl bg-white border-primary/10 resize-none" 
+                        className="min-h-[150px] rounded-md bg-white border-primary/10 resize-none"
                         {...field} 
                       />
                     </FormControl>
@@ -179,7 +179,7 @@ export function AboutContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-md bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-sm shadow-primary/20">
                 <Send className="w-4 h-4 mr-2" /> Send Feedback
               </Button>
             </form>
