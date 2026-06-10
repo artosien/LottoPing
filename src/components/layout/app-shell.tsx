@@ -297,7 +297,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
+              aria-label={item.label}
+              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
               <item.icon className="w-8 h-8 text-white" />
             </button>
@@ -305,7 +306,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center gap-1 group"
+              aria-label={item.label}
+              className="flex flex-col items-center gap-1 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-4 focus-visible:ring-offset-background rounded-lg p-1"
             >
               <item.icon className="w-6 h-6 text-muted-foreground group-hover:text-primary transition-colors" />
               <span className="text-[9px] font-black uppercase tracking-tighter text-muted-foreground group-hover:text-primary">{item.label}</span>
