@@ -11,7 +11,7 @@ export function ContactContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20 text-white">
+          <div className="p-3 bg-primary rounded-2xl shadow-sm shadow-primary/20 text-white">
             <Mail className="w-8 h-8" />
           </div>
           <div>
@@ -42,7 +42,7 @@ export function ContactContent() {
       </div>
 
       {/* Main Form Section */}
-      <section className="bg-white/40 rounded-[2.5rem] border-2 border-dashed border-primary/10 p-8 md:p-12 space-y-8">
+      <section className="bg-white/40 rounded-xl border-2 border-dashed border-primary/10 p-8 md:p-12 space-y-8">
         <div className="max-w-2xl mx-auto">
           <div className="mb-10 text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 text-primary mb-2">
