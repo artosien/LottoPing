@@ -163,7 +163,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DialogTrigger asChild>
                 <Button 
                   variant="outline" 
-                  className="w-full flex flex-col items-start gap-1.5 p-5 h-auto bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 group transition-all text-left rounded-[2rem] relative overflow-hidden"
+                  className="w-full flex flex-col items-start gap-1.5 p-5 h-auto bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 group transition-all text-left rounded-2xl relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between w-full">
                     <p className="text-[9px] font-black text-primary uppercase tracking-tight flex items-center gap-2">
@@ -280,7 +280,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 glass-morphism z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 bg-background border shadow-sm z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
         {[
           { icon: LayoutDashboard, href: "/", label: "Home", action: () => window.location.href = "/" },
           { icon: Tv, action: () => setIsLiveOpen(true), label: "Live" },

@@ -116,7 +116,7 @@ export function TicketScanner({ onClose }: TicketScannerProps) {
               <div className="relative rounded-[3rem] overflow-hidden shadow-2xl mx-auto max-w-sm border-4 border-white dark:border-white/5">
                 <video ref={videoRef} autoPlay playsInline className="w-full aspect-[3/4] object-cover bg-black" />
                 <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-                  <div className="w-64 h-80 border-2 border-white/20 rounded-[2.5rem] relative">
+                  <div className="w-64 h-80 border-2 border-white/20 rounded-2xl relative">
                     <div className="absolute top-0 inset-x-0 h-1 bg-secondary shadow-[0_0_20px_rgba(0,255,255,0.8)] animate-[scan_3s_ease-in-out_infinite] opacity-50" />
                   </div>
                 </div>
@@ -193,7 +193,7 @@ export function TicketScanner({ onClose }: TicketScannerProps) {
           </div>
 
           <div className="flex flex-col gap-4 w-full max-w-sm">
-            <Button className="h-16 rounded-[2rem] font-black text-xs uppercase tracking-widest shadow-xl" onClick={resetScanner}>Scan Another Ticket</Button>
+            <Button className="h-16 rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl" onClick={resetScanner}>Scan Another Ticket</Button>
             <Button variant="ghost" className="h-12 text-[10px] font-black uppercase tracking-widest text-muted-foreground" onClick={onClose}>Back to Dashboard</Button>
           </div>
         </div>

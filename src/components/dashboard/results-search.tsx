@@ -35,7 +35,7 @@ export function ResultsSearch() {
   const [date, setDate] = React.useState<DateRange | undefined>()
   
   return (
-    <div className="w-full bg-white rounded-[2rem] p-4 md:p-6 shadow-xl border border-primary/5 space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
+    <div className="w-full bg-white rounded-2xl p-4 md:p-6 shadow-xl border border-primary/5 space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
       <div className="flex flex-col lg:flex-row items-center gap-4">
         {/* Search Input */}
         <div className="relative flex-1 w-full">
