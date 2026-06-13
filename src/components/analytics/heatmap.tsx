@@ -133,7 +133,7 @@ export function LotteryHeatmap() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-2xl overflow-hidden border border-primary/10 bg-background border shadow-sm">
       {/* Top Section: Context & Filters */}
       <header className="p-6 border-b bg-white/50 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -186,7 +186,7 @@ export function LotteryHeatmap() {
                   )}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="end">
+              <PopoverContent className="w-auto p-0 rounded-2xl border-primary/10 shadow-2xl" align="end">
                 <Calendar
                   initialFocus
                   mode="range"
@@ -199,7 +199,7 @@ export function LotteryHeatmap() {
                     }
                   }}
                   numberOfMonths={2}
-                  className="rounded-[2rem]"
+                  className="rounded-2xl"
                 />
               </PopoverContent>
             </Popover>
@@ -260,7 +260,7 @@ export function LotteryHeatmap() {
               </Badge>
             </div>
 
-            <Card className="border-none bg-white/40 shadow-sm rounded-[2rem] p-4 h-[300px]">
+            <Card className="border-none bg-white/40 shadow-sm rounded-2xl p-4 h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={numbers} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
@@ -367,7 +367,7 @@ export function LotteryHeatmap() {
           </section>
 
           {/* Bottom Section: Smart Generator */}
-          <section className="bg-white/40 rounded-[2.5rem] border-2 border-dashed border-primary/10 p-6 md:p-8 space-y-8">
+          <section className="bg-white/40 rounded-2xl border-2 border-dashed border-primary/10 p-6 md:p-8 space-y-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1">
                 <h3 className="text-xl font-black tracking-tight text-primary flex items-center gap-2">
