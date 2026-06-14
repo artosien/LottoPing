@@ -106,7 +106,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <div className="flex flex-col h-full bg-card border-r dark:border-white/5">
       <div className="p-6">
         <div className="flex items-center gap-3 font-headline font-black text-2xl text-primary">
-          <div className="w-10 h-10 rounded-2xl bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/30">L</div>
+          <div className="w-10 h-10 rounded-lg bg-primary flex items-center justify-center text-white shadow-xl shadow-primary/30">L</div>
           <span>Lottoping</span>
         </div>
       </div>
@@ -135,7 +135,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 key={item.name} 
                 onClick={item.href.startsWith('/') ? undefined : handleClick}
                 className={cn(
-                  "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative",
+                  "w-full flex items-center gap-3 px-4 py-3.5 rounded-lg text-sm font-bold transition-all text-left group relative",
                   isActive 
                     ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
                     : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
@@ -280,7 +280,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 glass-morphism z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 bg-background border shadow-sm z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
         {[
           { icon: LayoutDashboard, href: "/", label: "Home", action: () => window.location.href = "/" },
           { icon: Tv, action: () => setIsLiveOpen(true), label: "Live" },
