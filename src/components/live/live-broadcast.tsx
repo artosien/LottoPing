@@ -21,7 +21,7 @@ export function LiveBroadcast() {
     <div className="space-y-8 pb-12">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-red-600 rounded-2xl shadow-lg shadow-red-200 shrink-0">
+          <div className="p-2.5 bg-red-600 rounded-lg shadow-lg shadow-red-200 shrink-0">
             <Radio className="w-5 h-5 text-white animate-pulse" />
           </div>
           <div>
@@ -48,7 +48,7 @@ export function LiveBroadcast() {
             Current Live Draw
           </h3>
         </div>
-        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
+        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-xl overflow-hidden shadow-2xl border-4 border-white/10 group">
           <iframe
             src={LIVE_URL}
             title="Official PCSO Live Broadcast"
