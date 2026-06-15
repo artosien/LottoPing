@@ -49,7 +49,7 @@ export function TrendsChart() {
 
   if (!mounted) {
     return (
-      <Card className="border-none shadow-xl h-[500px] flex items-center justify-center rounded-[2.5rem]">
+      <Card className="border-none shadow-md h-[500px] flex items-center justify-center rounded-xl">
         <div className="flex flex-col items-center gap-4 text-primary animate-pulse">
           <TrendingUp className="w-12 h-12" />
           <p className="font-black text-xs uppercase tracking-[0.3em]">Loading Analytics Feed...</p>
@@ -59,14 +59,14 @@ export function TrendsChart() {
   }
 
   return (
-    <Card className="border-none shadow-xl rounded-[2.5rem] bg-card dark:bg-white/5 flex flex-col h-full min-h-[500px]">
+    <Card className="border-none shadow-md rounded-xl bg-card dark:bg-white/5 flex flex-col h-full min-h-[500px]">
       <CardHeader className="p-8">
         <div className="flex items-center justify-between">
           <div>
             <CardTitle className="text-2xl font-black text-primary tracking-tight">Jackpot Growth Studio</CardTitle>
             <CardDescription className="text-sm font-medium">Historical trends for major PCSO games.</CardDescription>
           </div>
-          <Badge variant="outline" className="h-8 rounded-full border-primary/20 text-primary font-black text-[9px] uppercase tracking-widest">
+          <Badge variant="outline" className="h-8 rounded-full border-border text-primary font-black text-[9px] uppercase tracking-widest">
             <Info className="w-3 h-3 mr-1.5" /> Interactive
           </Badge>
         </div>
@@ -128,7 +128,7 @@ export function TrendsChart() {
           </AreaChart>
         </ChartContainer>
       </CardContent>
-      <CardFooter className="p-8 pt-0 border-t border-dashed border-primary/10 mt-4">
+      <CardFooter className="p-8 pt-0 border-t border-dashed border-border mt-4">
         <div className="flex w-full items-start gap-4 text-sm mt-6">
           <div className="p-3 bg-secondary/10 rounded-2xl">
             <TrendingUp className="h-6 w-6 text-secondary" />

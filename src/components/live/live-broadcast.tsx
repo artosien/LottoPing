@@ -48,7 +48,7 @@ export function LiveBroadcast() {
             Current Live Draw
           </h3>
         </div>
-        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
+        <div className="relative aspect-video bg-black rounded-lg md:rounded-xl overflow-hidden shadow-md border-4 border-border group">
           <iframe
             src={LIVE_URL}
             title="Official PCSO Live Broadcast"
@@ -62,7 +62,7 @@ export function LiveBroadcast() {
             <Badge className="bg-red-600 text-white border-none px-2 py-0.5 md:px-3 md:py-1 font-black animate-pulse text-[8px] md:text-[10px] tracking-widest uppercase shadow-lg">
               LIVE
             </Badge>
-            <div className="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-black/60 backdrop-blur-md text-[8px] md:text-[10px] font-bold text-white border border-white/10 shadow-lg flex items-center gap-1.5">
+            <div className="px-2 py-0.5 md:px-3 md:py-1 rounded-full bg-black/60 backdrop-blur-md text-[8px] md:text-[10px] font-bold text-white border border-border shadow-lg flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-green-500" />
               PCSO Official
             </div>
@@ -80,7 +80,7 @@ export function LiveBroadcast() {
           <p className="text-[10px] font-bold text-primary/60 uppercase">Official PCSO Playlist</p>
         </div>
         
-        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-xl border-4 border-white/5">
+        <div className="relative aspect-video bg-black rounded-lg md:rounded-[2rem] overflow-hidden shadow-md border-4 border-border">
           <iframe 
             width="100%" 
             height="100%" 
@@ -95,8 +95,8 @@ export function LiveBroadcast() {
         </div>
       </section>
 
-      <div className="flex items-start gap-4 p-5 rounded-[1.5rem] bg-primary/5 border border-dashed border-primary/20 text-muted-foreground">
-        <div className="p-2 bg-white rounded-xl shadow-sm border border-primary/10">
+      <div className="flex items-start gap-4 p-5 rounded-lg bg-primary/5 border border-dashed border-border text-muted-foreground">
+        <div className="p-2 bg-white rounded-xl shadow-sm border border-border">
           <Info className="w-5 h-5 text-primary" />
         </div>
         <div className="space-y-1">

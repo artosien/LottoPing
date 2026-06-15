@@ -16,7 +16,7 @@ export function AnimatedBanner() {
   ]
 
   return (
-    <div className="w-full bg-primary/5 border-b border-primary/10 overflow-hidden py-2 whitespace-nowrap select-none">
+    <div className="w-full bg-primary/5 border-b border-border overflow-hidden py-2 whitespace-nowrap select-none">
       <div className="flex animate-marquee items-center gap-12">
         {/* Loop content twice for seamless marquee */}
         {[...jackpots, ...jackpots].map((text, i) => (
