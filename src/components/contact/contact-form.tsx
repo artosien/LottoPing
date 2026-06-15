@@ -59,7 +59,7 @@ export function ContactForm() {
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Your Name</FormLabel>
                 <FormControl>
-                  <Input placeholder="Juan dela Cruz" className="h-12 rounded-xl bg-white border-primary/10 shadow-sm" {...field} />
+                  <Input placeholder="Juan dela Cruz" className="h-12 rounded-xl bg-white border-border shadow-sm" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -72,7 +72,7 @@ export function ContactForm() {
               <FormItem>
                 <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email Address</FormLabel>
                 <FormControl>
-                  <Input placeholder="juan@example.com" className="h-12 rounded-xl bg-white border-primary/10 shadow-sm" {...field} />
+                  <Input placeholder="juan@example.com" className="h-12 rounded-xl bg-white border-border shadow-sm" {...field} />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -86,7 +86,7 @@ export function ContactForm() {
             <FormItem>
               <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Subject</FormLabel>
               <FormControl>
-                <Input placeholder="How can we help?" className="h-12 rounded-xl bg-white border-primary/10 shadow-sm" {...field} />
+                <Input placeholder="How can we help?" className="h-12 rounded-xl bg-white border-border shadow-sm" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -101,7 +101,7 @@ export function ContactForm() {
               <FormControl>
                 <Textarea 
                   placeholder="Describe your inquiry in detail..." 
-                  className="min-h-[150px] rounded-2xl bg-white border-primary/10 resize-none shadow-sm" 
+                  className="min-h-[150px] rounded-2xl bg-white border-border resize-none shadow-sm"
                   {...field} 
                 />
               </FormControl>
@@ -109,7 +109,7 @@ export function ContactForm() {
             </FormItem>
           )}
         />
-        <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 transition-all active:scale-95">
+        <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-md shadow-primary/20 transition-all active:scale-95">
           <Send className="w-4 h-4 mr-2" /> Send Message
         </Button>
       </form>

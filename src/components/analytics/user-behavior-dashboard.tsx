@@ -134,7 +134,7 @@ export function UserBehaviorDashboard() {
       </div>
 
       {/* Habits & Recommendations */}
-      <Card className="border-none shadow-xl bg-gradient-to-br from-primary to-indigo-900 text-white relative overflow-hidden">
+      <Card className="border-none shadow-md bg-primary/5   text-white relative overflow-hidden">
         <CardHeader>
           <div className="flex items-center gap-2 text-secondary mb-1">
             <BrainCircuit className="w-4 h-4" />
@@ -163,7 +163,7 @@ export function UserBehaviorDashboard() {
             { action: "Verified 6/55 Entry", time: "Yesterday", win: true },
             { action: "Viewed Frequency Heatmap", time: "2 days ago", win: null },
           ].map((log, i) => (
-            <div key={i} className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm border border-primary/5">
+            <div key={i} className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm border border-border">
               <div className="flex flex-col">
                 <span className="text-xs font-bold">{log.action}</span>
                 <span className="text-[10px] text-muted-foreground">{log.time}</span>

@@ -52,7 +52,7 @@ export function TermsContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-2xl shadow-md shadow-primary/20">
             <Scale className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -89,7 +89,7 @@ export function TermsContent() {
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0 space-y-6">
-            <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+            <div className="p-4 bg-primary/5 rounded-2xl border border-border">
               <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">No Guarantee</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 While we aim for real-time accuracy, lottery results are sourced from third-party public records. LottoPing does not guarantee the accuracy, completeness, or timeliness of any results shown.
@@ -182,7 +182,7 @@ export function TermsContent() {
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Your Name</FormLabel>
                       <FormControl>
-                        <Input placeholder="Juan dela Cruz" className="h-12 rounded-xl bg-white border-primary/10" {...field} />
+                        <Input placeholder="Juan dela Cruz" className="h-12 rounded-xl bg-white border-border" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -195,7 +195,7 @@ export function TermsContent() {
                     <FormItem>
                       <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email Address</FormLabel>
                       <FormControl>
-                        <Input placeholder="juan@example.com" className="h-12 rounded-xl bg-white border-primary/10" {...field} />
+                        <Input placeholder="juan@example.com" className="h-12 rounded-xl bg-white border-border" {...field} />
                       </FormControl>
                       <FormMessage />
                     </FormItem>
@@ -211,7 +211,7 @@ export function TermsContent() {
                     <FormControl>
                       <Textarea 
                         placeholder="How can we clarify our terms for you?" 
-                        className="min-h-[150px] rounded-2xl bg-white border-primary/10 resize-none" 
+                        className="min-h-[150px] rounded-2xl bg-white border-border resize-none"
                         {...field} 
                       />
                     </FormControl>
@@ -219,7 +219,7 @@ export function TermsContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-md shadow-primary/20">
                 <Send className="w-4 h-4 mr-2" /> Send Inquiry
               </Button>
             </form>

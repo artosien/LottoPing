@@ -35,7 +35,7 @@ export function ResultsSearch() {
   const [date, setDate] = React.useState<DateRange | undefined>()
   
   return (
-    <div className="w-full bg-white rounded-[2rem] p-4 md:p-6 shadow-xl border border-primary/5 space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
+    <div className="w-full bg-white rounded-[2rem] p-4 md:p-6 shadow-md border border-border space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
       <div className="flex flex-col lg:flex-row items-center gap-4">
         {/* Search Input */}
         <div className="relative flex-1 w-full">
@@ -52,7 +52,7 @@ export function ResultsSearch() {
             <SelectTrigger className="w-full sm:w-[180px] h-14 rounded-2xl bg-muted/30 border-none shadow-inner font-bold text-xs uppercase tracking-widest text-primary focus:ring-primary/20">
               <SelectValue placeholder="Game Type" />
             </SelectTrigger>
-            <SelectContent className="rounded-2xl border-primary/10">
+            <SelectContent className="rounded-2xl border-border">
               {LOTTO_GAMES.map(game => (
                 <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-3">
                   {game.name}
@@ -68,7 +68,7 @@ export function ResultsSearch() {
       </div>
 
       {/* Advanced Filters Row */}
-      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-dashed border-primary/10">
+      <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-dashed border-border">
         <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground mr-2">
           <Filter className="w-3.5 h-3.5 text-primary" />
           Refine Search
@@ -76,10 +76,10 @@ export function ResultsSearch() {
 
         {/* Month Selector */}
         <Select>
-          <SelectTrigger className="w-full sm:w-[140px] h-10 rounded-xl bg-white border-primary/10 text-[10px] font-bold uppercase tracking-widest hover:border-primary/30 transition-colors">
+          <SelectTrigger className="w-full sm:w-[140px] h-10 rounded-xl bg-white border-border text-[10px] font-bold uppercase tracking-widest hover:border-border transition-colors">
             <SelectValue placeholder="Select Month" />
           </SelectTrigger>
-          <SelectContent className="rounded-2xl border-primary/10">
+          <SelectContent className="rounded-2xl border-border">
             {MONTHS.map(month => (
               <SelectItem key={month} value={month.toLowerCase()} className="rounded-xl font-bold">
                 {month}
@@ -94,7 +94,7 @@ export function ResultsSearch() {
             <Button
               variant={"outline"}
               className={cn(
-                "w-full sm:w-[260px] justify-start text-left h-10 rounded-xl bg-white border-primary/10 text-[10px] font-bold uppercase tracking-widest hover:bg-primary/5 transition-all",
+                "w-full sm:w-[260px] justify-start text-left h-10 rounded-xl bg-white border-border text-[10px] font-bold uppercase tracking-widest hover:bg-primary/5 transition-all",
                 !date && "text-muted-foreground"
               )}
             >
@@ -112,7 +112,7 @@ export function ResultsSearch() {
               )}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0 rounded-3xl shadow-2xl border-primary/10 overflow-hidden" align="start">
+          <PopoverContent className="w-auto p-0 rounded-3xl shadow-md border-border overflow-hidden" align="start">
             <Calendar
               initialFocus
               mode="range"
@@ -129,7 +129,7 @@ export function ResultsSearch() {
         <div className="relative w-full sm:w-auto">
           <Hash className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-primary/60" />
           <Input 
-            className="w-full sm:w-[130px] h-10 pl-9 rounded-xl bg-white border-primary/10 text-[10px] font-bold uppercase tracking-widest placeholder:text-muted-foreground/40 hover:border-primary/30 transition-colors" 
+            className="w-full sm:w-[130px] h-10 pl-9 rounded-xl bg-white border-border text-[10px] font-bold uppercase tracking-widest placeholder:text-muted-foreground/40 hover:border-border transition-colors"
             placeholder="Draw ID" 
           />
         </div>

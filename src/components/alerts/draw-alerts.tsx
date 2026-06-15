@@ -96,7 +96,7 @@ export function DrawAlerts() {
             { label: "Draw Result Updates", desc: "Get winning numbers as soon as they are drawn" },
             { label: "Betting Reminders", desc: "Gentle nudges before draws close" },
           ].map((setting, i) => (
-            <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-transparent hover:border-primary/10 transition-all">
+            <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl border border-transparent hover:border-border transition-all">
               <div className="space-y-0.5">
                 <p className="text-sm font-bold text-primary">{setting.label}</p>
                 <p className="text-[10px] text-muted-foreground">{setting.desc}</p>
