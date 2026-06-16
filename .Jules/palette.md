@@ -1,0 +1,3 @@
+## 2024-06-16 - Add ARIA Labels to Icon-Only Buttons
+**Learning:** Found multiple instances of icon-only Buttons (e.g. `<Button size="icon">`) across several components lacking `aria-label` attributes. Without them, screen readers simply read "button" or read the SVG path, making the interface completely inaccessible for users relying on assistive technologies to navigate standard functionalities like closing dialogs, refreshing content, or opening menus.
+**Action:** Always add explicit `aria-label` descriptions to icon-only buttons (like `<Button size="icon">`) to ensure screen readers can announce their purpose.
