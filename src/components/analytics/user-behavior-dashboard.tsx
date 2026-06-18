@@ -61,14 +61,14 @@ export function UserBehaviorDashboard() {
 
       {/* Streak & Score */}
       <div className="grid grid-cols-2 gap-4">
-        <Card className="border-none shadow-sm bg-primary/5">
+        <Card className="border-none shadow-sm bg-muted/50">
           <CardContent className="p-4 flex flex-col items-center text-center">
             <Zap className="w-6 h-6 text-secondary mb-2" />
             <p className="text-2xl font-black text-primary">12</p>
             <p className="text-[10px] font-bold uppercase tracking-tighter text-muted-foreground">Scan Streak</p>
           </CardContent>
         </Card>
-        <Card className="border-none shadow-sm bg-primary/5">
+        <Card className="border-none shadow-sm bg-muted/50">
           <CardContent className="p-4 flex flex-col items-center text-center">
             <Award className="w-6 h-6 text-primary mb-2" />
             <p className="text-2xl font-black text-primary">84</p>
@@ -163,7 +163,7 @@ export function UserBehaviorDashboard() {
             { action: "Verified 6/55 Entry", time: "Yesterday", win: true },
             { action: "Viewed Frequency Heatmap", time: "2 days ago", win: null },
           ].map((log, i) => (
-            <div key={i} className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm border border-primary/5">
+            <div key={i} className="flex items-center justify-between p-3 bg-white rounded-xl shadow-sm border border-border">
               <div className="flex flex-col">
                 <span className="text-xs font-bold">{log.action}</span>
                 <span className="text-[10px] text-muted-foreground">{log.time}</span>

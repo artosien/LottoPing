@@ -42,7 +42,7 @@ export function ContactContent() {
       </div>
 
       {/* Main Form Section */}
-      <section className="bg-white/40 rounded-[2.5rem] border-2 border-dashed border-primary/10 p-8 md:p-12 space-y-8">
+      <section className="bg-muted/50 rounded-xl border border-border p-8 md:p-12 space-y-8">
         <div className="max-w-2xl mx-auto">
           <div className="mb-10 text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 text-primary mb-2">

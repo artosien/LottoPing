@@ -67,7 +67,7 @@ export function PrivacyContent() {
 
       {/* Policy Sections */}
       <div className="grid gap-6">
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Eye className="w-5 h-5" />
@@ -76,19 +76,19 @@ export function PrivacyContent() {
           </CardHeader>
           <CardContent className="p-8 pt-0 space-y-6">
             <div className="space-y-4">
-              <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <div className="p-4 bg-muted/50 rounded-2xl border border-border">
                 <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">Push Notification Tokens</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   To send you real-time lottery results (the "Ping"), we collect a unique identifier from your device (Push Token). This is anonymized and used solely to route notifications to your phone.
                 </p>
               </div>
-              <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <div className="p-4 bg-muted/50 rounded-2xl border border-border">
                 <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">Device Information</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   We may collect basic technical data such as your device model, operating system version, and unique device identifiers to ensure app compatibility and bug reporting.
                 </p>
               </div>
-              <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+              <div className="p-4 bg-muted/50 rounded-2xl border border-border">
                 <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">Usage Data</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
                   We collect non-personal information on how you interact with the app (e.g., which lottery draws you view most frequently) to improve our interface.
@@ -98,7 +98,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Server className="w-5 h-5" />
@@ -123,7 +123,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
@@ -137,7 +137,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Trash2 className="w-5 h-5" />

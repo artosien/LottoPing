@@ -76,8 +76,8 @@ export function LiveResults() {
   return (
     <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
       {results.map((lottery) => (
-        <Card key={lottery.id} className="overflow-hidden border-none shadow-xl hover:shadow-2xl transition-all duration-500 group bg-card rounded-[2.5rem] border border-primary/5">
-          <CardHeader className="flex flex-row items-center justify-between pb-4 space-y-0 bg-primary/5 p-6">
+        <Card key={lottery.id} className="overflow-hidden border-none shadow-xl hover:shadow-sm transition-all duration-500 group bg-card rounded-xl border border-border">
+          <CardHeader className="flex flex-row items-center justify-between pb-4 space-y-0 bg-muted/50 p-6">
             <div className="space-y-1">
               <CardTitle className="text-xl font-black text-primary tracking-tight">{lottery.name}</CardTitle>
               <div className="flex items-center gap-2">
@@ -94,7 +94,7 @@ export function LiveResults() {
                   key={i} 
                   className={cn(
                     "lotto-ball-3d w-12 h-12 md:w-14 md:h-14 text-lg md:text-xl",
-                    "bg-gradient-to-br from-white via-white/90 to-muted dark:from-white/10 dark:via-white/5 dark:to-transparent text-primary dark:text-white",
+                    "bg-muted/50 text-primary dark:text-white",
                     isUpdating ? "animate-bounce" : "group-hover:scale-110"
                   )}
                 >
@@ -112,7 +112,7 @@ export function LiveResults() {
               {/* Prize Breakdown Collapsible */}
               <Collapsible open={openPrizes === lottery.id} onOpenChange={() => setOpenPrizes(openPrizes === lottery.id ? null : lottery.id)}>
                 <CollapsibleTrigger asChild>
-                  <Button variant="ghost" className="w-full h-12 rounded-xl text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5">
+                  <Button variant="ghost" className="w-full h-12 rounded-xl text-[10px] font-black uppercase tracking-widest text-primary hover:bg-muted/50">
                     {openPrizes === lottery.id ? (
                       <>Hide Prize Tiers <ChevronUp className="ml-2 w-4 h-4" /></>
                     ) : (

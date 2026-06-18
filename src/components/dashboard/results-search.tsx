@@ -35,7 +35,7 @@ export function ResultsSearch() {
   const [date, setDate] = React.useState<DateRange | undefined>()
   
   return (
-    <div className="w-full bg-white rounded-[2rem] p-4 md:p-6 shadow-xl border border-primary/5 space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
+    <div className="w-full bg-white rounded-xl p-4 md:p-6 shadow-xl border border-border space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
       <div className="flex flex-col lg:flex-row items-center gap-4">
         {/* Search Input */}
         <div className="relative flex-1 w-full">
@@ -94,7 +94,7 @@ export function ResultsSearch() {
             <Button
               variant={"outline"}
               className={cn(
-                "w-full sm:w-[260px] justify-start text-left h-10 rounded-xl bg-white border-primary/10 text-[10px] font-bold uppercase tracking-widest hover:bg-primary/5 transition-all",
+                "w-full sm:w-[260px] justify-start text-left h-10 rounded-xl bg-white border-primary/10 text-[10px] font-bold uppercase tracking-widest hover:bg-muted/50 transition-all",
                 !date && "text-muted-foreground"
               )}
             >
@@ -112,7 +112,7 @@ export function ResultsSearch() {
               )}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0 rounded-3xl shadow-2xl border-primary/10 overflow-hidden" align="start">
+          <PopoverContent className="w-auto p-0 rounded-3xl shadow-sm border-primary/10 overflow-hidden" align="start">
             <Calendar
               initialFocus
               mode="range"
@@ -140,7 +140,7 @@ export function ResultsSearch() {
           onClick={() => {
             setDate(undefined);
           }}
-          className="ml-auto w-full sm:w-auto text-[9px] font-black uppercase tracking-widest text-primary/60 hover:text-primary hover:bg-primary/5 transition-colors"
+          className="ml-auto w-full sm:w-auto text-[9px] font-black uppercase tracking-widest text-primary/60 hover:text-primary hover:bg-muted/50 transition-colors"
         >
           <RefreshCw className="w-3 h-3 mr-2" />
           Reset All

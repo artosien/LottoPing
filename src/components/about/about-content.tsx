@@ -77,7 +77,7 @@ export function AboutContent() {
           </p>
         </section>
 
-        <Card className="border-none shadow-xl bg-primary/5 rounded-[2.5rem] overflow-hidden">
+        <Card className="border-none shadow-xl bg-muted/50 rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldAlert className="w-6 h-6" />
@@ -104,7 +104,7 @@ export function AboutContent() {
                 LottoPing is not liable for any losses—financial or otherwise—resulting from technical errors, delayed push notifications, or inaccuracies in the data displayed. Use of this app is at your own risk.
               </p>
             </div>
-            <div className="p-4 bg-white/50 rounded-2xl border border-primary/10">
+            <div className="p-4 bg-white/50 rounded-2xl border border-border">
               <h3 className="font-black text-xs uppercase tracking-widest text-secondary mb-1">Play Responsibly</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 The lottery is a game of pure chance. Any "lucky numbers" or statistical features provided within this app are for entertainment purposes only and do not increase your odds of winning. We encourage all our users to play responsibly. If you or someone you know is struggling with gambling, please seek professional support.

@@ -49,7 +49,7 @@ export function TrendsChart() {
 
   if (!mounted) {
     return (
-      <Card className="border-none shadow-xl h-[500px] flex items-center justify-center rounded-[2.5rem]">
+      <Card className="border-none shadow-xl h-[500px] flex items-center justify-center rounded-xl">
         <div className="flex flex-col items-center gap-4 text-primary animate-pulse">
           <TrendingUp className="w-12 h-12" />
           <p className="font-black text-xs uppercase tracking-[0.3em]">Loading Analytics Feed...</p>
@@ -59,7 +59,7 @@ export function TrendsChart() {
   }
 
   return (
-    <Card className="border-none shadow-xl rounded-[2.5rem] bg-card dark:bg-white/5 flex flex-col h-full min-h-[500px]">
+    <Card className="border-none shadow-xl rounded-xl bg-card dark:bg-white/5 flex flex-col h-full min-h-[500px]">
       <CardHeader className="p-8">
         <div className="flex items-center justify-between">
           <div>
