@@ -40,7 +40,7 @@ export default function DashboardPage() {
         
         {/* Premium Redesigned Hero Section */}
         {heroImage && (
-          <div className="relative w-full aspect-[16/9] md:aspect-[3/1] rounded-[2rem] md:rounded-[3.5rem] overflow-hidden shadow-2xl border-4 border-white/20 dark:border-white/5 bg-muted group">
+          <div className="relative w-full aspect-[16/9] md:aspect-[3/1] rounded-xl md:rounded-xl overflow-hidden shadow-sm border border-border bg-muted group">
             <Image 
               src={heroImage.imageUrl} 
               alt={heroImage.description}
@@ -55,14 +55,14 @@ export default function DashboardPage() {
                   <div className="w-3 h-3 rounded-full bg-secondary animate-pulse shadow-[0_0_15px_rgba(0,255,255,1)]" />
                   <p className="text-secondary font-black text-xs uppercase tracking-[0.4em] drop-shadow-md">Professional Studio Feed</p>
                 </div>
-                <h2 className="text-white text-3xl md:text-6xl font-black tracking-tighter drop-shadow-2xl leading-[0.9]">
+                <h2 className="text-white text-3xl md:text-6xl font-black tracking-tighter drop-shadow-sm leading-[0.9]">
                   Real-Time <br />
                   <span className="text-secondary">PCSO Analytics</span>
                 </h2>
                 <div className="pt-4 flex flex-wrap gap-4">
                   <Button 
                     onClick={handleOpenScanner} 
-                    className="h-14 px-10 rounded-2xl bg-white text-primary hover:bg-white/90 font-black text-xs uppercase tracking-widest shadow-2xl transition-all hover:scale-105 active:scale-95"
+                    className="h-14 px-10 rounded-2xl bg-white text-primary hover:bg-white/90 font-black text-xs uppercase tracking-widest shadow-sm transition-all hover:scale-105 active:scale-95"
                   >
                     <Scan className="mr-2 h-5 w-5" />
                     Scan My Ticket
@@ -89,7 +89,7 @@ export default function DashboardPage() {
             { game: "6/49", time: "Tomorrow", label: "Super Lotto" },
             { game: "6/45", time: "In 2 Days", label: "Mega Lotto" },
           ].map((item, i) => (
-            <div key={i} className="p-4 glass-morphism rounded-3xl space-y-1 text-center border-primary/5">
+            <div key={i} className="p-4 glass-morphism rounded-3xl space-y-1 text-center border-border">
               <p className="text-[10px] font-black uppercase tracking-widest text-primary/60">{item.label}</p>
               <p className="text-lg font-black text-primary">{item.game}</p>
               <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-muted-foreground">
@@ -119,7 +119,7 @@ export default function DashboardPage() {
         </section>
 
         {/* Premium Upgrade (Repositioned & Redesigned) */}
-        <section className="rounded-[3rem] bg-gradient-to-br from-primary via-indigo-900 to-black p-10 md:p-16 text-white shadow-2xl relative overflow-hidden group">
+        <section className="rounded-xl bg-primary p-10 md:p-16 text-white shadow-sm relative overflow-hidden group">
           <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-12 text-center lg:text-left">
             <div className="max-w-lg space-y-6">
               <Badge className="bg-secondary text-white border-none px-4 py-1.5 font-black text-[10px] tracking-[0.2em] uppercase">Premium Studio</Badge>
@@ -127,7 +127,7 @@ export default function DashboardPage() {
               <p className="text-sm md:text-lg text-white/70 leading-relaxed font-medium">
                 Unlock AI-driven historical trend analysis and real-time frequency heatmaps for your next draw.
               </p>
-              <Button className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 font-black text-xs uppercase tracking-[0.2em] shadow-2xl px-12 h-16 rounded-[2rem]">
+              <Button className="w-full sm:w-auto bg-white text-primary hover:bg-white/90 font-black text-xs uppercase tracking-[0.2em] shadow-sm px-12 h-16 rounded-xl">
                 Start Free Trial <Sparkles className="ml-2 w-5 h-5 text-secondary" />
               </Button>
             </div>
@@ -138,12 +138,12 @@ export default function DashboardPage() {
                 { label: "Data Depth", icon: TrendingUp },
                 { label: "Cloud Backup", icon: ShieldCheck },
               ].map((stat, i) => (stat.value ? (
-                <div key={i} className="bg-white/10 backdrop-blur-xl p-8 rounded-[2.5rem] border border-white/20 text-center">
+                <div key={i} className="bg-white/10 backdrop-blur-xl p-8 rounded-xl border border-white/20 text-center">
                   <p className="text-3xl font-black mb-1">{stat.value}</p>
                   <p className="text-[9px] uppercase font-black tracking-widest text-white/50">{stat.label}</p>
                 </div>
               ) : (
-                <div key={i} className="bg-white/5 p-8 rounded-[2.5rem] flex items-center justify-center">
+                <div key={i} className="bg-white/5 p-8 rounded-xl flex items-center justify-center">
                   <stat.icon className="w-10 h-10 text-white/20" />
                 </div>
               )))}
@@ -155,7 +155,7 @@ export default function DashboardPage() {
         {/* Improved Analytics Overview */}
         <section className="grid gap-6 grid-cols-1 lg:grid-cols-2">
           <TrendsChart />
-          <div className="flex flex-col justify-center p-8 glass-morphism rounded-[2.5rem] border-primary/10 space-y-6">
+          <div className="flex flex-col justify-center p-8 glass-morphism rounded-xl border-primary/10 space-y-6">
             <div className="p-4 bg-primary/10 rounded-3xl w-fit">
               <Zap className="w-8 h-8 text-primary animate-pulse" />
             </div>
@@ -176,7 +176,7 @@ export default function DashboardPage() {
 
         {/* Homepage Contact Form with FAQ (New Layout) */}
         <section className="pt-10">
-          <div className="max-w-5xl mx-auto p-8 md:p-16 rounded-[3.5rem] glass-morphism border-primary/5">
+          <div className="max-w-5xl mx-auto p-8 md:p-16 rounded-xl glass-morphism border-border">
             <div className="flex flex-col md:flex-row gap-16">
               <div className="md:w-1/2 space-y-10">
                 <div className="space-y-4">
@@ -194,7 +194,7 @@ export default function DashboardPage() {
                     "Can I track multiple lotto games?",
                     "Is my data stored securely?"
                   ].map((q, i) => (
-                    <div key={i} className="flex items-center justify-between p-4 bg-primary/5 rounded-2xl cursor-pointer hover:bg-primary/10 transition-all group">
+                    <div key={i} className="flex items-center justify-between p-4 bg-muted/50 rounded-2xl cursor-pointer hover:bg-primary/10 transition-all group">
                       <span className="text-xs font-bold text-primary">{q}</span>
                       <ArrowRight className="w-3 h-3 text-primary opacity-0 group-hover:opacity-100 transition-all" />
                     </div>
@@ -210,7 +210,7 @@ export default function DashboardPage() {
                   </div>
                 </div>
               </div>
-              <div className="md:w-1/2 bg-white dark:bg-white/5 p-8 rounded-[2.5rem] shadow-xl shadow-primary/5 border border-primary/5">
+              <div className="md:w-1/2 bg-white dark:bg-white/5 p-8 rounded-xl shadow-xl shadow-primary/5 border border-border">
                 <ContactForm />
               </div>
             </div>

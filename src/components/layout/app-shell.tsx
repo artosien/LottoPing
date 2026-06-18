@@ -138,7 +138,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   "w-full flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold transition-all text-left group relative",
                   isActive 
                     ? "bg-primary text-primary-foreground shadow-xl shadow-primary/20 scale-[1.02]" 
-                    : "text-muted-foreground hover:bg-primary/5 hover:text-primary"
+                    : "text-muted-foreground hover:bg-muted/50 hover:text-primary"
                 )}
               >
                 <item.icon className={cn("w-5 h-5", isActive ? "text-white" : "text-muted-foreground group-hover:text-primary")} />
@@ -163,7 +163,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <DialogTrigger asChild>
                 <Button 
                   variant="outline" 
-                  className="w-full flex flex-col items-start gap-1.5 p-5 h-auto bg-primary/5 border-primary/20 hover:bg-primary/10 hover:border-primary/40 group transition-all text-left rounded-[2rem] relative overflow-hidden"
+                  className="w-full flex flex-col items-start gap-1.5 p-5 h-auto bg-muted/50 border-primary/20 hover:bg-primary/10 hover:border-primary/40 group transition-all text-left rounded-xl relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between w-full">
                     <p className="text-[9px] font-black text-primary uppercase tracking-tight flex items-center gap-2">
@@ -180,7 +180,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                   <DialogTitle>Pattern Heatmap Studio</DialogTitle>
                   <DialogDescription>Advanced statistical number tracking.</DialogDescription>
                 </DialogHeader>
-                <div className="bg-background rounded-[3rem] overflow-hidden border-4 border-primary/10 shadow-2xl h-full">
+                <div className="bg-background rounded-xl overflow-hidden border-4 border-primary/10 shadow-sm h-full">
                   <LotteryHeatmap />
                 </div>
               </DialogContent>
@@ -199,7 +199,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="flex min-h-screen bg-background text-foreground overflow-x-hidden">
-      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-2xl">
+      <aside className="hidden md:flex w-64 flex-col fixed inset-y-0 z-50 shadow-sm">
         <SidebarContent />
       </aside>
 
@@ -233,7 +233,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <div className="flex-1 p-3 md:p-8 max-w-7xl mx-auto w-full pb-32 md:pb-8">
           {children}
 
-          <footer className="mt-20 pt-12 pb-12 border-t border-primary/5">
+          <footer className="mt-20 pt-12 pb-12 border-t border-border">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center md:text-left">
               <div className="space-y-4">
                 <div className="flex items-center justify-center md:justify-start gap-3 font-headline font-black text-2xl text-primary">
@@ -266,7 +266,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            <div className="mt-16 p-8 rounded-[3rem] bg-muted/30 dark:bg-white/5 border border-primary/5 space-y-4">
+            <div className="mt-16 p-8 rounded-xl bg-muted/30 dark:bg-white/5 border border-border space-y-4">
               <div className="flex items-center gap-2 text-primary">
                 <ShieldAlert className="w-4 h-4" />
                 <h4 className="text-[10px] font-black uppercase tracking-[0.2em]">Official Legal Disclaimer</h4>
@@ -297,7 +297,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button 
               key={i} 
               onClick={item.action}
-              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-2xl transition-transform active:scale-90"
+              className="flex flex-col items-center justify-center -mt-12 bg-primary w-16 h-16 rounded-full border-4 border-white dark:border-black shadow-sm transition-transform active:scale-90"
             >
               <item.icon className="w-8 h-8 text-white" />
             </button>
@@ -337,9 +337,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </Sheet>
 
       <Sheet open={isTicketsOpen} onOpenChange={setIsTicketsOpen}>
-        <SheetContent side="right" className="w-full sm:max-w-xl p-0 border-l-2 border-primary/10 shadow-2xl overflow-hidden focus:outline-none">
+        <SheetContent side="right" className="w-full sm:max-w-xl p-0 border-l-2 border-primary/10 shadow-sm overflow-hidden focus:outline-none">
           <div className="h-full flex flex-col bg-card">
-            <div className="p-6 border-b flex items-center justify-between bg-primary/5">
+            <div className="p-6 border-b flex items-center justify-between bg-muted/50">
               <SheetTitle className="text-xl font-black text-primary">Entry Wallet</SheetTitle>
               <Button variant="ghost" size="icon" onClick={() => setIsTicketsOpen(false)}><X className="w-5 h-5" /></Button>
             </div>

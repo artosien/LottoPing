@@ -133,7 +133,7 @@ export function LotteryHeatmap() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-xl overflow-hidden border border-border glass-morphism">
       {/* Top Section: Context & Filters */}
       <header className="p-6 border-b bg-white/50 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -186,7 +186,7 @@ export function LotteryHeatmap() {
                   )}
                 </Button>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="end">
+              <PopoverContent className="w-auto p-0 rounded-xl border-primary/10 shadow-sm" align="end">
                 <Calendar
                   initialFocus
                   mode="range"
@@ -199,7 +199,7 @@ export function LotteryHeatmap() {
                     }
                   }}
                   numberOfMonths={2}
-                  className="rounded-[2rem]"
+                  className="rounded-xl"
                 />
               </PopoverContent>
             </Popover>
@@ -227,7 +227,7 @@ export function LotteryHeatmap() {
           </div>
         </div>
         
-        <Card className="border-none bg-primary/5 shadow-inner rounded-2xl">
+        <Card className="border-none bg-muted/50 shadow-inner rounded-2xl">
           <CardContent className="p-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <Info className="w-3.5 h-3.5 text-primary" />
@@ -260,7 +260,7 @@ export function LotteryHeatmap() {
               </Badge>
             </div>
 
-            <Card className="border-none bg-white/40 shadow-sm rounded-[2rem] p-4 h-[300px]">
+            <Card className="border-none bg-muted/50 shadow-sm rounded-xl p-4 h-[300px]">
               <ResponsiveContainer width="100%" height="100%">
                 <AreaChart data={numbers} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
                   <defs>
@@ -291,7 +291,7 @@ export function LotteryHeatmap() {
                     content={({ active, payload }) => {
                       if (active && payload && payload.length) {
                         return (
-                          <div className="bg-card border-2 border-primary/10 shadow-2xl p-3 rounded-2xl">
+                          <div className="bg-card border-2 border-primary/10 shadow-sm p-3 rounded-2xl">
                             <p className="text-xs font-black text-primary uppercase mb-1">Number #{payload[0].payload.num}</p>
                             <p className="text-lg font-black">{payload[0].value} <span className="text-[10px] font-normal text-muted-foreground uppercase">Draws</span></p>
                           </div>
@@ -346,7 +346,7 @@ export function LotteryHeatmap() {
                         <span className="relative z-10 drop-shadow-sm">{item.num}</span>
                       </button>
                     </TooltipTrigger>
-                    <TooltipContent className="bg-card text-foreground border-2 border-primary/10 shadow-2xl p-4 rounded-3xl min-w-[160px]">
+                    <TooltipContent className="bg-card text-foreground border-2 border-primary/10 shadow-sm p-4 rounded-3xl min-w-[160px]">
                       <div className="space-y-3">
                         <div className="flex items-center justify-between">
                           <span className="text-2xl font-black text-primary">#{item.num}</span>
@@ -367,7 +367,7 @@ export function LotteryHeatmap() {
           </section>
 
           {/* Bottom Section: Smart Generator */}
-          <section className="bg-white/40 rounded-[2.5rem] border-2 border-dashed border-primary/10 p-6 md:p-8 space-y-8">
+          <section className="bg-muted/50 rounded-xl border border-border p-6 md:p-8 space-y-8">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-1">
                 <h3 className="text-xl font-black tracking-tight text-primary flex items-center gap-2">
@@ -444,7 +444,7 @@ export function LotteryHeatmap() {
                   Generate Smart Pick
                 </Button>
                 {generatedSet.length > 0 && !isGenerating && (
-                  <Button variant="outline" className="h-14 w-14 rounded-2xl bg-white border-primary/10 hover:bg-primary/5">
+                  <Button variant="outline" className="h-14 w-14 rounded-2xl bg-white border-primary/10 hover:bg-muted/50">
                     <Save className="w-6 h-6 text-primary" />
                   </Button>
                 )}

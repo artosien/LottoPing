@@ -160,7 +160,7 @@ export function TicketList() {
                 Filters
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-2xl focus:outline-none">
+            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-sm focus:outline-none">
               <div className="h-full flex flex-col bg-background">
                 <SheetHeader className="p-8 pb-8 bg-secondary text-white relative rounded-b-[2.5rem]">
                   <SheetClose className="absolute right-6 top-6 text-white/50 hover:text-white transition-colors">
@@ -182,7 +182,7 @@ export function TicketList() {
                       <SelectTrigger className="h-14 rounded-2xl border-primary/10 bg-muted/30 font-bold text-base">
                         <SelectValue placeholder="All Games" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-[2rem] border-primary/10">
+                      <SelectContent className="rounded-xl border-primary/10">
                         <SelectItem value="all" className="rounded-xl font-bold py-4">All Games</SelectItem>
                         {LOTTO_GAMES.map(game => (
                           <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-4">
@@ -204,7 +204,7 @@ export function TicketList() {
                           onClick={() => setSelectedStatus(status)}
                           className={cn(
                             "flex-1 rounded-xl h-11 text-[10px] font-black uppercase tracking-wider transition-all",
-                            selectedStatus === status ? "bg-primary shadow-lg shadow-primary/20" : "bg-white border-primary/5 hover:bg-primary/5"
+                            selectedStatus === status ? "bg-primary shadow-lg shadow-primary/20" : "bg-white border-border hover:bg-muted/50"
                           )}
                         >
                           {status}
@@ -229,13 +229,13 @@ export function TicketList() {
                           {filterDate ? format(filterDate, "PPP") : <span>Select a specific date</span>}
                         </Button>
                       </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="start">
+                      <PopoverContent className="w-auto p-0 rounded-xl border-primary/10 shadow-sm" align="start">
                         <Calendar
                           mode="single"
                           selected={filterDate}
                           onSelect={setFilterDate}
                           initialFocus
-                          className="rounded-[2rem]"
+                          className="rounded-xl"
                         />
                       </PopoverContent>
                     </Popover>
@@ -246,7 +246,7 @@ export function TicketList() {
                     <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Quick Timeframes</label>
                     <div className="grid grid-cols-2 gap-2">
                       {["Today", "This Week", "This Month", "Last Quarter"].map((range) => (
-                        <Button key={range} variant="ghost" className="h-10 rounded-xl text-[9px] font-bold uppercase tracking-widest hover:bg-primary/5 text-primary border border-primary/5">
+                        <Button key={range} variant="ghost" className="h-10 rounded-xl text-[9px] font-bold uppercase tracking-widest hover:bg-muted/50 text-primary border border-border">
                           {range}
                         </Button>
                       ))}
@@ -274,7 +274,7 @@ export function TicketList() {
                 New Entry
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-2xl focus:outline-none">
+            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-sm focus:outline-none">
               <div className="h-full flex flex-col bg-background">
                 <SheetHeader className="p-8 pb-8 bg-primary text-white relative rounded-b-[2.5rem]">
                   <SheetClose className="absolute right-6 top-6 text-white/50 hover:text-white transition-colors">
@@ -301,7 +301,7 @@ export function TicketList() {
                                   <SelectValue placeholder="Select a game" />
                                 </SelectTrigger>
                               </FormControl>
-                              <SelectContent className="rounded-[2rem] border-primary/10">
+                              <SelectContent className="rounded-xl border-primary/10">
                                 {LOTTO_GAMES.map(game => (
                                   <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-4 text-base">
                                     {game.name}
@@ -322,7 +322,7 @@ export function TicketList() {
                             variant="ghost" 
                             size="sm" 
                             onClick={handleQuickPick}
-                            className="h-8 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-full px-4"
+                            className="h-8 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-muted/50 rounded-full px-4"
                           >
                             <Dices className="w-3.5 h-3.5 mr-2" /> Quick Pick
                           </Button>
@@ -355,7 +355,7 @@ export function TicketList() {
                       </div>
 
                       <div className="pt-8">
-                        <Button type="submit" className="w-full h-16 rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-95">
+                        <Button type="submit" className="w-full h-16 rounded-xl font-black text-sm uppercase tracking-[0.2em] shadow-sm shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-95">
                           Add Ticket to Wallet
                         </Button>
                         <p className="text-[9px] text-center text-muted-foreground mt-4 uppercase tracking-widest font-bold">
@@ -373,10 +373,10 @@ export function TicketList() {
 
       <div className="grid gap-4">
         {tickets.map((ticket) => (
-          <Card key={ticket.id} className="border-none shadow-sm hover:shadow-md transition-all group bg-white overflow-hidden rounded-[2rem]">
+          <Card key={ticket.id} className="border-none shadow-sm hover:shadow-md transition-all group bg-white overflow-hidden rounded-xl">
             <CardContent className="p-0">
               <div className="flex flex-col">
-                <div className="w-full bg-primary/5 p-4 flex justify-between items-center border-b border-primary/5">
+                <div className="w-full bg-muted/50 p-4 flex justify-between items-center border-b border-border">
                   <div className="space-y-0.5">
                     <p className="text-[10px] font-black text-primary uppercase tracking-[0.15em]">{ticket.game}</p>
                     <p className="text-[10px] font-medium text-muted-foreground">{ticket.id} • {ticket.date}</p>
@@ -403,7 +403,7 @@ export function TicketList() {
                       </div>
                     ))}
                   </div>
-                  <Button variant="ghost" size="sm" className="w-full text-[10px] text-primary font-black uppercase tracking-widest hover:bg-primary/5 border border-primary/10 rounded-2xl py-6 transition-all">
+                  <Button variant="ghost" size="sm" className="w-full text-[10px] text-primary font-black uppercase tracking-widest hover:bg-muted/50 border border-border rounded-2xl py-6 transition-all">
                     Ticket Details <ArrowRight className="ml-2 w-3.5 h-3.5" />
                   </Button>
                 </div>
@@ -413,7 +413,7 @@ export function TicketList() {
         ))}
       </div>
 
-      <div className="text-center py-10 border-2 border-dashed border-muted rounded-[2.5rem] bg-muted/20">
+      <div className="text-center py-10 border-2 border-dashed border-muted rounded-xl bg-muted/20">
         <Ticket className="w-12 h-12 text-muted-foreground/20 mx-auto mb-4" />
         <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.2em]">End of entries</p>
       </div>

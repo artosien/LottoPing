@@ -67,7 +67,7 @@ export function TermsContent() {
 
       {/* Terms Sections */}
       <div className="grid gap-6">
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Info className="w-5 h-5" />
@@ -81,7 +81,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
@@ -89,7 +89,7 @@ export function TermsContent() {
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0 space-y-6">
-            <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
+            <div className="p-4 bg-muted/50 rounded-2xl border border-border">
               <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">No Guarantee</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 While we aim for real-time accuracy, lottery results are sourced from third-party public records. LottoPing does not guarantee the accuracy, completeness, or timeliness of any results shown.
@@ -104,7 +104,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <AlertTriangle className="w-5 h-5" />
@@ -132,7 +132,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldAlert className="w-5 h-5" />
@@ -146,7 +146,7 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />

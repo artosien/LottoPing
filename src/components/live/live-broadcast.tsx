@@ -48,7 +48,7 @@ export function LiveBroadcast() {
             Current Live Draw
           </h3>
         </div>
-        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white/10 group">
+        <div className="relative aspect-video bg-black rounded-xl md:rounded-xl overflow-hidden shadow-sm border-4 border-white/10 group">
           <iframe
             src={LIVE_URL}
             title="Official PCSO Live Broadcast"
@@ -80,7 +80,7 @@ export function LiveBroadcast() {
           <p className="text-[10px] font-bold text-primary/60 uppercase">Official PCSO Playlist</p>
         </div>
         
-        <div className="relative aspect-video bg-black rounded-[1.5rem] md:rounded-[2rem] overflow-hidden shadow-xl border-4 border-white/5">
+        <div className="relative aspect-video bg-black rounded-xl md:rounded-xl overflow-hidden shadow-xl border-4 border-white/5">
           <iframe 
             width="100%" 
             height="100%" 
@@ -95,8 +95,8 @@ export function LiveBroadcast() {
         </div>
       </section>
 
-      <div className="flex items-start gap-4 p-5 rounded-[1.5rem] bg-primary/5 border border-dashed border-primary/20 text-muted-foreground">
-        <div className="p-2 bg-white rounded-xl shadow-sm border border-primary/10">
+      <div className="flex items-start gap-4 p-5 rounded-xl bg-muted/50 border border-dashed border-primary/20 text-muted-foreground">
+        <div className="p-2 bg-white rounded-xl shadow-sm border border-border">
           <Info className="w-5 h-5 text-primary" />
         </div>
         <div className="space-y-1">
