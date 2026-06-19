@@ -67,7 +67,7 @@ export function PrivacyContent() {
 
       {/* Policy Sections */}
       <div className="grid gap-6">
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Eye className="w-5 h-5" />
@@ -98,7 +98,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Server className="w-5 h-5" />
@@ -123,7 +123,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
@@ -137,7 +137,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Trash2 className="w-5 h-5" />
