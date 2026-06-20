@@ -1,0 +1,3 @@
+## 2024-05-18 - Missing ARIA Labels on Icon Buttons
+**Learning:** Found multiple instances of `<Button size="icon">` lacking `aria-label` attributes across different components, specifically in `app-shell.tsx` and `ticket-scanner.tsx`. These buttons rely solely on icons (like Lucide React icons) and provide no text content for screen readers, making navigation inaccessible.
+**Action:** When implementing or reviewing icon-only buttons (especially when using the Shadcn UI `Button` component with `size="icon"`), explicitly verify the presence of an `aria-label` attribute to describe the button's action.
