@@ -280,7 +280,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
 
       {/* Mobile Bottom Navigation Bar */}
-      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 glass-morphism z-50 px-6 flex items-center justify-between rounded-t-[2.5rem] border-t-2 border-primary/10 pb-4">
+      <nav className="md:hidden fixed bottom-0 left-0 right-0 h-24 bg-background/95 backdrop-blur border-t border-border z-50 px-6 flex items-center justify-between rounded-t-2xl pb-4">
         {[
           { icon: LayoutDashboard, href: "/", label: "Home", action: () => window.location.href = "/" },
           { icon: Tv, action: () => setIsLiveOpen(true), label: "Live" },

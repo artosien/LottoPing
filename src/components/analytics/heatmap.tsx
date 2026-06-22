@@ -133,9 +133,9 @@ export function LotteryHeatmap() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-card rounded-2xl overflow-hidden border border-border">
       {/* Top Section: Context & Filters */}
-      <header className="p-6 border-b bg-white/50 space-y-4">
+      <header className="p-6 border-b bg-muted/50 space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-primary rounded-2xl shadow-lg">

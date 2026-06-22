@@ -93,12 +93,12 @@ export function LiveResults() {
                 <div 
                   key={i} 
                   className={cn(
-                    "lotto-ball-3d w-12 h-12 md:w-14 md:h-14 text-lg md:text-xl",
-                    "bg-gradient-to-br from-white via-white/90 to-muted dark:from-white/10 dark:via-white/5 dark:to-transparent text-primary dark:text-white",
+                    "flex items-center justify-center font-black rounded-full w-12 h-12 md:w-14 md:h-14 text-lg md:text-xl",
+                    "bg-muted border border-border text-primary dark:text-white",
                     isUpdating ? "animate-bounce" : "group-hover:scale-110"
                   )}
                 >
-                  <span className="relative z-10 drop-shadow-md">{num}</span>
+                  <span className="relative z-10">{num}</span>
                 </div>
               ))}
             </div>

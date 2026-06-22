@@ -70,8 +70,8 @@ export function SmartPickGenerator() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
-      <header className="p-8 border-b bg-white/50 space-y-4">
+    <div className="flex flex-col h-full bg-card rounded-2xl overflow-hidden border border-border">
+      <header className="p-8 border-b bg-muted/50 space-y-4">
         <div className="flex items-center gap-3">
           <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
             <BrainCircuit className="w-8 h-8 text-white" />

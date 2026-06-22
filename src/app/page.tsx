@@ -89,7 +89,7 @@ export default function DashboardPage() {
             { game: "6/49", time: "Tomorrow", label: "Super Lotto" },
             { game: "6/45", time: "In 2 Days", label: "Mega Lotto" },
           ].map((item, i) => (
-            <div key={i} className="p-4 glass-morphism rounded-3xl space-y-1 text-center border-primary/5">
+            <div key={i} className="p-4 bg-card border border-border rounded-xl space-y-1 text-center">
               <p className="text-[10px] font-black uppercase tracking-widest text-primary/60">{item.label}</p>
               <p className="text-lg font-black text-primary">{item.game}</p>
               <div className="flex items-center justify-center gap-1.5 text-[10px] font-bold text-muted-foreground">
@@ -155,7 +155,7 @@ export default function DashboardPage() {
         {/* Improved Analytics Overview */}
         <section className="grid gap-6 grid-cols-1 lg:grid-cols-2">
           <TrendsChart />
-          <div className="flex flex-col justify-center p-8 glass-morphism rounded-[2.5rem] border-primary/10 space-y-6">
+          <div className="flex flex-col justify-center p-8 bg-card border border-border rounded-2xl space-y-6">
             <div className="p-4 bg-primary/10 rounded-3xl w-fit">
               <Zap className="w-8 h-8 text-primary animate-pulse" />
             </div>
@@ -176,7 +176,7 @@ export default function DashboardPage() {
 
         {/* Homepage Contact Form with FAQ (New Layout) */}
         <section className="pt-10">
-          <div className="max-w-5xl mx-auto p-8 md:p-16 rounded-[3.5rem] glass-morphism border-primary/5">
+          <div className="max-w-5xl mx-auto p-8 md:p-16 rounded-2xl bg-card border border-border">
             <div className="flex flex-col md:flex-row gap-16">
               <div className="md:w-1/2 space-y-10">
                 <div className="space-y-4">
