@@ -1,0 +1,3 @@
+## 2025-02-20 - Invisible Labels in Custom Toolbars
+**Learning:** Icon-only buttons used in highly custom navigational components (like mobile slide-up sheets or fixed bottom action bars) frequently slip past standard accessibility linting because they are often constructed using generic div/button wrappers wrapped around SVG icons, rather than utilizing pre-built semantic components that enforce an accessible name.
+**Action:** When auditing or implementing highly custom navigational UI, explicitly verify that all generic `button` elements acting as icon containers have descriptive `aria-label`s, prioritizing elements used in primary mobile navigation or modal controls.
