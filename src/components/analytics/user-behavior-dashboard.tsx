@@ -64,14 +64,14 @@ export function UserBehaviorDashboard() {
         <Card className="border-none shadow-sm bg-primary/5">
           <CardContent className="p-4 flex flex-col items-center text-center">
             <Zap className="w-6 h-6 text-secondary mb-2" />
-            <p className="text-2xl font-black text-primary">12</p>
+            <p className="text-2xl font-bold text-primary">12</p>
             <p className="text-[10px] font-bold uppercase tracking-tighter text-muted-foreground">Scan Streak</p>
           </CardContent>
         </Card>
         <Card className="border-none shadow-sm bg-primary/5">
           <CardContent className="p-4 flex flex-col items-center text-center">
             <Award className="w-6 h-6 text-primary mb-2" />
-            <p className="text-2xl font-black text-primary">84</p>
+            <p className="text-2xl font-bold text-primary">84</p>
             <p className="text-[10px] font-bold uppercase tracking-tighter text-muted-foreground">Lotto Score</p>
           </CardContent>
         </Card>
@@ -116,7 +116,7 @@ export function UserBehaviorDashboard() {
 
       {/* Game Preferences */}
       <div className="space-y-4">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
           <Target className="w-3 h-3" />
           Preferred Lotto Games
         </h3>
@@ -153,7 +153,7 @@ export function UserBehaviorDashboard() {
 
       {/* History Log */}
       <div className="space-y-4 pb-8">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+        <h3 className="text-xs font-bold uppercase tracking-widest text-muted-foreground flex items-center gap-2">
           <History className="w-3 h-3" />
           Recent Activity
         </h3>

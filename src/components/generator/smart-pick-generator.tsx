@@ -70,15 +70,15 @@ export function SmartPickGenerator() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-xl overflow-hidden border border-primary/10 bg-card border shadow-sm">
       <header className="p-8 border-b bg-white/50 space-y-4">
         <div className="flex items-center gap-3">
           <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
             <BrainCircuit className="w-8 h-8 text-white" />
           </div>
           <div>
-            <h2 className="text-2xl font-black text-primary tracking-tighter">Smart Pick Studio</h2>
-            <p className="text-[10px] text-muted-foreground uppercase font-black tracking-widest">AI-Weighted Generation</p>
+            <h2 className="text-2xl font-bold text-primary tracking-tighter">Smart Pick Studio</h2>
+            <p className="text-[10px] text-muted-foreground uppercase font-bold tracking-widest">AI-Weighted Generation</p>
           </div>
         </div>
       </header>
@@ -88,7 +88,7 @@ export function SmartPickGenerator() {
         <section className="space-y-6">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
-              <h3 className="text-lg font-black tracking-tight text-foreground">Select Game & Strategy</h3>
+              <h3 className="text-lg font-bold tracking-tight text-foreground">Select Game & Strategy</h3>
               <p className="text-xs text-muted-foreground">Tailor the algorithm to your play style.</p>
             </div>
             <Select value={lottoType} onValueChange={setLottoType}>
@@ -125,7 +125,7 @@ export function SmartPickGenerator() {
                   <s.icon className={cn("w-5 h-5", strategy === s.id ? "text-white" : s.color)} />
                 </div>
                 <div>
-                  <p className="text-sm font-black uppercase tracking-tight">{s.label}</p>
+                  <p className="text-sm font-bold uppercase tracking-tight">{s.label}</p>
                   <p className={cn("text-[10px] leading-tight mt-1", strategy === s.id ? "text-white/70" : "text-muted-foreground")}>
                     {s.desc}
                   </p>
@@ -136,13 +136,13 @@ export function SmartPickGenerator() {
         </section>
 
         {/* Generator Display */}
-        <section className="bg-primary/5 rounded-[3rem] p-8 md:p-12 text-center space-y-10 border-2 border-dashed border-primary/10">
+        <section className="bg-primary/5 rounded-xl p-8 md:p-12 text-center space-y-10 border-2 border-dashed border-primary/10">
           <div className="flex flex-wrap justify-center gap-6">
             {(generatedSet.length > 0 ? generatedSet : [0, 0, 0, 0, 0, 0]).map((num, i) => (
               <div 
                 key={i} 
                 className={cn(
-                  "w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center text-2xl md:text-3xl font-black transition-all relative overflow-hidden",
+                  "w-16 h-16 md:w-20 md:h-20 rounded-full flex items-center justify-center text-2xl md:text-3xl font-bold transition-all relative overflow-hidden",
                   num === 0 
                     ? "bg-muted text-muted-foreground/30 border-2 border-dashed border-muted-foreground/20" 
                     : cn("text-white", getBallColor(num))
@@ -163,7 +163,7 @@ export function SmartPickGenerator() {
             <Button 
               onClick={handleGeneratePick} 
               disabled={isGenerating}
-              className="w-full h-16 rounded-[2rem] bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-primary/20 group"
+              className="w-full h-16 rounded-[2rem] bg-primary hover:bg-primary/90 text-white font-bold text-sm uppercase tracking-[0.2em] shadow-2xl shadow-primary/20 group"
             >
               {isGenerating ? (
                 <RefreshCw className="w-6 h-6 mr-2 animate-spin" />
@@ -196,7 +196,7 @@ export function SmartPickGenerator() {
           <div className="flex items-start gap-4 p-6 rounded-3xl bg-destructive/5 border border-dashed border-destructive/20">
             <ShieldAlert className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
             <div className="space-y-1">
-              <h4 className="text-[10px] font-black uppercase tracking-widest text-destructive">Responsible Play Disclaimer</h4>
+              <h4 className="text-[10px] font-bold uppercase tracking-widest text-destructive">Responsible Play Disclaimer</h4>
               <p className="text-[11px] text-muted-foreground leading-relaxed">
                 This tool is for entertainment and statistical analysis purposes only. The lottery is a game of pure chance. Using these generated "smart" numbers does not increase your odds of winning or guarantee any financial gain. Please play responsibly. If you or someone you know is struggling with gambling, please seek professional support.
               </p>
@@ -205,7 +205,7 @@ export function SmartPickGenerator() {
         </div>
       </div>
 
-      <footer className="p-4 bg-primary text-white flex items-center justify-between text-[9px] font-black uppercase tracking-[0.2em]">
+      <footer className="p-4 bg-primary text-white flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.2em]">
         <div className="flex gap-6">
           <span className="opacity-70">Algorithm: Bayesian Weighted</span>
           <span className="opacity-70">Sync: PCSO Real-Time</span>
