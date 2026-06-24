@@ -35,13 +35,13 @@ export function ResultsSearch() {
   const [date, setDate] = React.useState<DateRange | undefined>()
   
   return (
-    <div className="w-full bg-white rounded-[2rem] p-4 md:p-6 shadow-xl border border-primary/5 space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
+    <div className="w-full bg-white rounded-lg p-4 md:p-6 shadow-xl border border-primary/5 space-y-4 animate-in fade-in slide-in-from-top-4 duration-700">
       <div className="flex flex-col lg:flex-row items-center gap-4">
         {/* Search Input */}
         <div className="relative flex-1 w-full">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
           <Input 
-            className="pl-12 h-14 rounded-2xl bg-muted/30 border-none shadow-inner text-sm font-medium focus-visible:ring-primary/20" 
+            className="pl-12 h-14 rounded-md bg-muted/30 border-none shadow-inner text-sm font-medium focus-visible:ring-primary/20"
             placeholder="Search draw results (e.g. 6/58 numbers...)" 
           />
         </div>
@@ -49,10 +49,10 @@ export function ResultsSearch() {
         <div className="flex flex-col sm:flex-row w-full lg:w-auto gap-3">
           {/* Quick Filter: Game Type */}
           <Select defaultValue="all">
-            <SelectTrigger className="w-full sm:w-[180px] h-14 rounded-2xl bg-muted/30 border-none shadow-inner font-bold text-xs uppercase tracking-widest text-primary focus:ring-primary/20">
+            <SelectTrigger className="w-full sm:w-[180px] h-14 rounded-md bg-muted/30 border-none shadow-inner font-bold text-xs uppercase tracking-widest text-primary focus:ring-primary/20">
               <SelectValue placeholder="Game Type" />
             </SelectTrigger>
-            <SelectContent className="rounded-2xl border-primary/10">
+            <SelectContent className="rounded-md border-primary/10">
               {LOTTO_GAMES.map(game => (
                 <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-3">
                   {game.name}
@@ -61,7 +61,7 @@ export function ResultsSearch() {
             </SelectContent>
           </Select>
 
-          <Button className="w-full sm:w-auto h-14 px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-[0.2em] shadow-lg shadow-primary/20 transition-all active:scale-95">
+          <Button className="w-full sm:w-auto h-14 px-10 rounded-md bg-primary hover:bg-primary/90 text-white font-semibold text-xs uppercase tracking-widest shadow-lg shadow-primary/20 transition-all active:scale-95">
             Search Results
           </Button>
         </div>
@@ -69,7 +69,7 @@ export function ResultsSearch() {
 
       {/* Advanced Filters Row */}
       <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-dashed border-primary/10">
-        <div className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-muted-foreground mr-2">
+        <div className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground mr-2">
           <Filter className="w-3.5 h-3.5 text-primary" />
           Refine Search
         </div>
@@ -79,7 +79,7 @@ export function ResultsSearch() {
           <SelectTrigger className="w-full sm:w-[140px] h-10 rounded-xl bg-white border-primary/10 text-[10px] font-bold uppercase tracking-widest hover:border-primary/30 transition-colors">
             <SelectValue placeholder="Select Month" />
           </SelectTrigger>
-          <SelectContent className="rounded-2xl border-primary/10">
+          <SelectContent className="rounded-md border-primary/10">
             {MONTHS.map(month => (
               <SelectItem key={month} value={month.toLowerCase()} className="rounded-xl font-bold">
                 {month}
@@ -112,7 +112,7 @@ export function ResultsSearch() {
               )}
             </Button>
           </PopoverTrigger>
-          <PopoverContent className="w-auto p-0 rounded-3xl shadow-2xl border-primary/10 overflow-hidden" align="start">
+          <PopoverContent className="w-auto p-0 rounded-lg shadow-sm border-primary/10 overflow-hidden" align="start">
             <Calendar
               initialFocus
               mode="range"
@@ -120,7 +120,7 @@ export function ResultsSearch() {
               selected={date}
               onSelect={setDate}
               numberOfMonths={2}
-              className="rounded-3xl"
+              className="rounded-lg"
             />
           </PopoverContent>
         </Popover>
@@ -140,7 +140,7 @@ export function ResultsSearch() {
           onClick={() => {
             setDate(undefined);
           }}
-          className="ml-auto w-full sm:w-auto text-[9px] font-black uppercase tracking-widest text-primary/60 hover:text-primary hover:bg-primary/5 transition-colors"
+          className="ml-auto w-full sm:w-auto text-[9px] font-semibold uppercase tracking-widest text-primary/60 hover:text-primary hover:bg-primary/5 transition-colors"
         >
           <RefreshCw className="w-3 h-3 mr-2" />
           Reset All
