@@ -52,11 +52,11 @@ export function TermsContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-md shadow-xl shadow-primary/20">
             <Scale className="w-8 h-8 text-white" />
           </div>
           <div>
-            <h1 className="text-4xl font-black text-primary tracking-tighter">Terms of Use</h1>
+            <h1 className="text-4xl font-semibold text-primary tracking-tight">Terms of Use</h1>
             <p className="text-muted-foreground font-medium uppercase text-[10px] tracking-widest">Effective Date: February 21, 2026</p>
           </div>
         </div>
@@ -67,11 +67,11 @@ export function TermsContent() {
 
       {/* Terms Sections */}
       <div className="grid gap-6">
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-lg overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Info className="w-5 h-5" />
-              <CardTitle className="text-xl font-black uppercase tracking-tight">1. Nature of Service</CardTitle>
+              <CardTitle className="text-xl font-semibold uppercase tracking-tight">1. Nature of Service</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0">
@@ -81,22 +81,22 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-lg overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
-              <CardTitle className="text-xl font-black uppercase tracking-tight">2. Accuracy of Information</CardTitle>
+              <CardTitle className="text-xl font-semibold uppercase tracking-tight">2. Accuracy of Information</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0 space-y-6">
-            <div className="p-4 bg-primary/5 rounded-2xl border border-primary/10">
-              <h3 className="font-black text-xs uppercase tracking-widest text-primary mb-1">No Guarantee</h3>
+            <div className="p-4 bg-primary/5 rounded-md border border-primary/10">
+              <h3 className="font-semibold text-xs uppercase tracking-widest text-primary mb-1">No Guarantee</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 While we aim for real-time accuracy, lottery results are sourced from third-party public records. LottoPing does not guarantee the accuracy, completeness, or timeliness of any results shown.
               </p>
             </div>
-            <div className="p-4 bg-secondary/5 rounded-2xl border border-secondary/10">
-              <h3 className="font-black text-xs uppercase tracking-widest text-secondary mb-1">Official Verification Required</h3>
+            <div className="p-4 bg-secondary/5 rounded-md border border-secondary/10">
+              <h3 className="font-semibold text-xs uppercase tracking-widest text-secondary mb-1">Official Verification Required</h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 You are strictly required to verify your physical tickets at an official authorized lottery outlet or via the official governing body's website (e.g., PCSO) before claiming a prize or discarding a ticket.
               </p>
@@ -104,11 +104,11 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-lg overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <AlertTriangle className="w-5 h-5" />
-              <CardTitle className="text-xl font-black uppercase tracking-tight">3. Disclaimer of Liability</CardTitle>
+              <CardTitle className="text-xl font-semibold uppercase tracking-tight">3. Disclaimer of Liability</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0">
@@ -132,11 +132,11 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-lg overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldAlert className="w-5 h-5" />
-              <CardTitle className="text-xl font-black uppercase tracking-tight">4. No Affiliation</CardTitle>
+              <CardTitle className="text-xl font-semibold uppercase tracking-tight">4. No Affiliation</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0">
@@ -146,11 +146,11 @@ export function TermsContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-lg overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
-              <CardTitle className="text-xl font-black uppercase tracking-tight">5. Responsible Play</CardTitle>
+              <CardTitle className="text-xl font-semibold uppercase tracking-tight">5. Responsible Play</CardTitle>
             </div>
           </CardHeader>
           <CardContent className="p-8 pt-0">
@@ -167,7 +167,7 @@ export function TermsContent() {
           <div className="mb-8">
             <div className="flex items-center gap-2 text-primary mb-2">
               <MessageSquare className="w-5 h-5" />
-              <h2 className="text-2xl font-black tracking-tighter uppercase">Terms Inquiry</h2>
+              <h2 className="text-2xl font-semibold tracking-tight uppercase">Terms Inquiry</h2>
             </div>
             <p className="text-muted-foreground">Have questions about our Terms of Use? Reach out to our legal team below.</p>
           </div>
@@ -180,7 +180,7 @@ export function TermsContent() {
                   name="name"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Your Name</FormLabel>
+                      <FormLabel className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Your Name</FormLabel>
                       <FormControl>
                         <Input placeholder="Juan dela Cruz" className="h-12 rounded-xl bg-white border-primary/10" {...field} />
                       </FormControl>
@@ -193,7 +193,7 @@ export function TermsContent() {
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Email Address</FormLabel>
+                      <FormLabel className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Email Address</FormLabel>
                       <FormControl>
                         <Input placeholder="juan@example.com" className="h-12 rounded-xl bg-white border-primary/10" {...field} />
                       </FormControl>
@@ -207,11 +207,11 @@ export function TermsContent() {
                 name="message"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Inquiry Details</FormLabel>
+                    <FormLabel className="text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">Inquiry Details</FormLabel>
                     <FormControl>
                       <Textarea 
                         placeholder="How can we clarify our terms for you?" 
-                        className="min-h-[150px] rounded-2xl bg-white border-primary/10 resize-none" 
+                        className="min-h-[150px] rounded-md bg-white border-primary/10 resize-none"
                         {...field} 
                       />
                     </FormControl>
@@ -219,7 +219,7 @@ export function TermsContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-md bg-primary hover:bg-primary/90 text-white font-semibold text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
                 <Send className="w-4 h-4 mr-2" /> Send Inquiry
               </Button>
             </form>
