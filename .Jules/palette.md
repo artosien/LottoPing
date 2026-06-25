@@ -1,0 +1,3 @@
+## 2025-06-25 - Modern Minimalist UI Redesign
+**Learning:** Transitioning a UI to a modern, minimalist aesthetic involves systematically removing "maximalist" CSS properties: stripping out aggressive box-shadows (`shadow-2xl`), eliminating pseudo-3D effects (like `lotto-ball-3d` via `box-shadow` inset), flattening backgrounds (removing `glass-morphism` blurs), and softening typography (from `font-black` to `font-light`) and border radii.
+**Action:** Replaced heavy utility classes in `page.tsx`, `app-shell.tsx`, and `live-results.tsx` with standard ShadCN/Tailwind defaults (`shadow-sm`, `rounded-md`, `font-light`).
