@@ -12,7 +12,7 @@ export default function AnalyticsPage() {
       <div className="max-w-2xl mx-auto">
         <div className="mb-8 flex items-center gap-4">
           <Link href="/">
-            <Button variant="ghost" size="icon" className="rounded-full">
+            <Button variant="ghost" size="icon" className="rounded-full" aria-label="Go back">
               <ArrowLeft className="w-5 h-5" />
             </Button>
           </Link>
