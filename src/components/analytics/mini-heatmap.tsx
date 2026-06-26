@@ -46,12 +46,12 @@ export function MiniHeatmap() {
             <TooltipTrigger asChild>
               <div 
                 className={cn(
-                  "w-full aspect-square rounded-[2px] transition-all duration-300 hover:scale-125 cursor-help",
+                  "w-full aspect-square rounded-2xl transition-all duration-300 hover:scale-125 cursor-help",
                   getColor(item.frequency)
                 )}
               />
             </TooltipTrigger>
-            <TooltipContent side="right" className="text-[10px] py-1 px-2 border-none shadow-xl bg-card">
+            <TooltipContent side="right" className="text-[10px] py-1 px-2 border-none shadow-sm bg-card">
               <p className="font-bold">Number {item.num}</p>
               <p className="text-muted-foreground">{item.frequency} hits</p>
             </TooltipContent>
