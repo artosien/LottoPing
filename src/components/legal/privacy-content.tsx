@@ -52,7 +52,7 @@ export function PrivacyContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-2xl shadow-sm shadow-primary/20">
             <Lock className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -67,7 +67,7 @@ export function PrivacyContent() {
 
       {/* Policy Sections */}
       <div className="grid gap-6">
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-2xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Eye className="w-5 h-5" />
@@ -98,7 +98,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-2xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Server className="w-5 h-5" />
@@ -123,7 +123,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-2xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldCheck className="w-5 h-5" />
@@ -137,7 +137,7 @@ export function PrivacyContent() {
           </CardContent>
         </Card>
 
-        <Card className="border-none shadow-sm bg-white rounded-[2rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-white rounded-2xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <Trash2 className="w-5 h-5" />
@@ -210,7 +210,7 @@ export function PrivacyContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-sm shadow-primary/20">
                 <Send className="w-4 h-4 mr-2" /> Send Inquiry
               </Button>
             </form>

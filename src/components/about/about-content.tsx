@@ -52,7 +52,7 @@ export function AboutContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-2xl shadow-sm shadow-primary/20">
             <Info className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -77,7 +77,7 @@ export function AboutContent() {
           </p>
         </section>
 
-        <Card className="border-none shadow-xl bg-primary/5 rounded-[2.5rem] overflow-hidden">
+        <Card className="border-none shadow-sm bg-primary/5 rounded-2xl overflow-hidden">
           <CardHeader className="p-8 pb-4">
             <div className="flex items-center gap-2 text-primary mb-2">
               <ShieldAlert className="w-6 h-6" />
@@ -179,7 +179,7 @@ export function AboutContent() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+              <Button type="submit" className="h-14 w-full sm:w-auto px-10 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-sm shadow-primary/20">
                 <Send className="w-4 h-4 mr-2" /> Send Feedback
               </Button>
             </form>

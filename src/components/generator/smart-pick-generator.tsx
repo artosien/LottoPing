@@ -70,10 +70,10 @@ export function SmartPickGenerator() {
   }
 
   return (
-    <div className="flex flex-col h-full bg-background rounded-[2.5rem] overflow-hidden border border-primary/10 glass-morphism">
+    <div className="flex flex-col h-full bg-background rounded-2xl overflow-hidden border border-primary/10 bg-background">
       <header className="p-8 border-b bg-white/50 space-y-4">
         <div className="flex items-center gap-3">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20">
+          <div className="p-3 bg-primary rounded-2xl shadow-sm shadow-primary/20">
             <BrainCircuit className="w-8 h-8 text-white" />
           </div>
           <div>
@@ -115,9 +115,9 @@ export function SmartPickGenerator() {
                 key={s.id}
                 onClick={() => setStrategy(s.id as any)}
                 className={cn(
-                  "flex flex-col items-start gap-3 p-5 rounded-[2rem] text-left transition-all border-2",
+                  "flex flex-col items-start gap-3 p-5 rounded-2xl text-left transition-all border-2",
                   strategy === s.id 
-                    ? "bg-primary text-white border-primary shadow-2xl scale-[1.02]" 
+                    ? "bg-primary text-white border-primary shadow-md scale-[1.02]"
                     : "bg-white text-foreground border-primary/5 hover:border-primary/20"
                 )}
               >
@@ -136,7 +136,7 @@ export function SmartPickGenerator() {
         </section>
 
         {/* Generator Display */}
-        <section className="bg-primary/5 rounded-[3rem] p-8 md:p-12 text-center space-y-10 border-2 border-dashed border-primary/10">
+        <section className="bg-primary/5 rounded-2xl p-8 md:p-12 text-center space-y-10 border-2 border-dashed border-primary/10">
           <div className="flex flex-wrap justify-center gap-6">
             {(generatedSet.length > 0 ? generatedSet : [0, 0, 0, 0, 0, 0]).map((num, i) => (
               <div 
@@ -163,7 +163,7 @@ export function SmartPickGenerator() {
             <Button 
               onClick={handleGeneratePick} 
               disabled={isGenerating}
-              className="w-full h-16 rounded-[2rem] bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-primary/20 group"
+              className="w-full h-16 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-sm uppercase tracking-[0.2em] shadow-md shadow-primary/20 group"
             >
               {isGenerating ? (
                 <RefreshCw className="w-6 h-6 mr-2 animate-spin" />
