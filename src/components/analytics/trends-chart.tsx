@@ -49,24 +49,24 @@ export function TrendsChart() {
 
   if (!mounted) {
     return (
-      <Card className="border-none shadow-xl h-[500px] flex items-center justify-center rounded-[2.5rem]">
+      <Card className="border-none shadow-sm h-[500px] flex items-center justify-center rounded-xl">
         <div className="flex flex-col items-center gap-4 text-primary animate-pulse">
           <TrendingUp className="w-12 h-12" />
-          <p className="font-black text-xs uppercase tracking-[0.3em]">Loading Analytics Feed...</p>
+          <p className="font-medium text-xs uppercase tracking-wider">Loading Analytics Feed...</p>
         </div>
       </Card>
     )
   }
 
   return (
-    <Card className="border-none shadow-xl rounded-[2.5rem] bg-card dark:bg-white/5 flex flex-col h-full min-h-[500px]">
+    <Card className="border-none shadow-sm rounded-xl bg-card dark:bg-white/5 flex flex-col h-full min-h-[500px]">
       <CardHeader className="p-8">
         <div className="flex items-center justify-between">
           <div>
-            <CardTitle className="text-2xl font-black text-primary tracking-tight">Jackpot Growth Studio</CardTitle>
+            <CardTitle className="text-2xl font-medium text-primary tracking-tight">Jackpot Growth Studio</CardTitle>
             <CardDescription className="text-sm font-medium">Historical trends for major PCSO games.</CardDescription>
           </div>
-          <Badge variant="outline" className="h-8 rounded-full border-primary/20 text-primary font-black text-[9px] uppercase tracking-widest">
+          <Badge variant="outline" className="h-8 rounded-full border-primary/20 text-primary font-medium text-[9px] uppercase tracking-wide">
             <Info className="w-3 h-3 mr-1.5" /> Interactive
           </Badge>
         </div>
