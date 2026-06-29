@@ -22,7 +22,7 @@ export function AnimatedBanner() {
         {[...jackpots, ...jackpots].map((text, i) => (
           <div key={i} className="flex items-center gap-2.5 shrink-0">
             <Zap className="w-3 h-3 text-secondary fill-secondary animate-pulse" />
-            <span className="text-[10px] font-black uppercase tracking-[0.2em] text-primary/80">
+            <span className="text-[10px] font-medium uppercase tracking-wider text-primary/80">
               {text}
             </span>
           </div>

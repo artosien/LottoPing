@@ -55,7 +55,7 @@ export function DrawAlerts() {
 
       {/* Alert Categories */}
       <div className="space-y-4">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground flex items-center gap-2">
+        <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground flex items-center gap-2">
           <Bell className="w-3 h-3" />
           Recent Activity
         </h3>
@@ -70,7 +70,7 @@ export function DrawAlerts() {
                   <div className="flex items-center justify-between">
                     <p className="text-sm font-bold text-foreground">{alert.title}</p>
                     {alert.isNew && (
-                      <Badge className="bg-secondary text-white border-none text-[8px] h-4 px-1.5 uppercase font-black tracking-tighter">New</Badge>
+                      <Badge className="bg-secondary text-white border-none text-[8px] h-4 px-1.5 uppercase font-medium tracking-tight">New</Badge>
                     )}
                   </div>
                   <p className="text-xs text-muted-foreground leading-relaxed italic line-clamp-2">
@@ -89,7 +89,7 @@ export function DrawAlerts() {
 
       {/* Alert Preferences */}
       <div className="space-y-4 pt-4 border-t border-dashed">
-        <h3 className="text-xs font-black uppercase tracking-widest text-muted-foreground">Notification Settings</h3>
+        <h3 className="text-xs font-medium uppercase tracking-wide text-muted-foreground">Notification Settings</h3>
         <div className="space-y-2">
           {[
             { label: "High Jackpot Alerts", desc: "Notify when any jackpot exceeds ₱50M" },
