@@ -1,0 +1,3 @@
+## 2024-06-30 - Modern Minimalist Redesign
+**Learning:** Replaced the heavy, 3D gradient theme with a sleek, minimalist black-and-white design (Vercel-inspired) to make the data and analytics feel more professional, clean, and easier to consume. Reduced excessive border radii and removed unnecessary glassmorphism and drop shadows.
+**Action:** Overwrote globals.css with new CSS variables and flat styles for `.lotto-ball-3d` and `.glass-morphism`. Ran regex replacements across all `.tsx` components to flatten shadows, reduce border-radius to `xl` and `lg`, and tone down aggressive typography classes like `font-black` and `tracking-widest`.

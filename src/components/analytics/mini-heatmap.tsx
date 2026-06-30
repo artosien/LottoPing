@@ -51,7 +51,7 @@ export function MiniHeatmap() {
                 )}
               />
             </TooltipTrigger>
-            <TooltipContent side="right" className="text-[10px] py-1 px-2 border-none shadow-xl bg-card">
+            <TooltipContent side="right" className="text-[10px] py-1 px-2 border-none shadow-md bg-card">
               <p className="font-bold">Number {item.num}</p>
               <p className="text-muted-foreground">{item.frequency} hits</p>
             </TooltipContent>
