@@ -26,7 +26,7 @@ export default function ScannerPlaceholderPage() {
         </div>
         <Button 
           onClick={() => window.dispatchEvent(new CustomEvent('open-scanner'))}
-          className="shadow-xl"
+          className="shadow-md"
         >
           Open Scanner Manually
         </Button>
