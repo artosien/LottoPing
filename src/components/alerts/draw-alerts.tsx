@@ -107,7 +107,7 @@ export function DrawAlerts() {
         </div>
       </div>
 
-      <div className="text-center p-6 bg-muted/20 rounded-3xl border-2 border-dashed border-muted/50">
+      <div className="text-center p-6 bg-muted/20 rounded-xl border-2 border-dashed border-muted/50">
         <Bell className="w-8 h-8 text-muted-foreground/30 mx-auto mb-2" />
         <p className="text-xs text-muted-foreground">You are currently subscribed to 2 draw types.</p>
       </div>

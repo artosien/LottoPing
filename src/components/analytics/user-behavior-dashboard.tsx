@@ -134,7 +134,7 @@ export function UserBehaviorDashboard() {
       </div>
 
       {/* Habits & Recommendations */}
-      <Card className="border-none shadow-xl bg-gradient-to-br from-primary to-indigo-900 text-white relative overflow-hidden">
+      <Card className="border-none shadow-sm bg-gradient-to-br from-primary to-indigo-900 text-white relative overflow-hidden">
         <CardHeader>
           <div className="flex items-center gap-2 text-secondary mb-1">
             <BrainCircuit className="w-4 h-4" />
