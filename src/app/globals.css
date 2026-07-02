@@ -65,7 +65,7 @@
 
 /* 3D Lottery Ball Styling */
 .lotto-ball-3d {
-  @apply relative flex items-center justify-center font-black rounded-full overflow-hidden border-none shadow-[inset_-4px_-4px_10px_rgba(0,0,0,0.3),inset_4px_4px_10px_rgba(255,255,255,0.4),0_10px_20px_-5px_rgba(0,0,0,0.3)] transition-all;
+  @apply relative flex items-center justify-center font-semibold rounded-full overflow-hidden border-none shadow-[inset_-4px_-4px_10px_rgba(0,0,0,0.3),inset_4px_4px_10px_rgba(255,255,255,0.4),0_10px_20px_-5px_rgba(0,0,0,0.3)] transition-all;
 }
 
 .lotto-ball-3d::before {
@@ -74,7 +74,7 @@
 }
 
 .glass-morphism {
-  @apply bg-white/80 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-2xl;
+  @apply bg-white/80 dark:bg-black/40 backdrop-blur-xl border border-white/20 dark:border-white/5 shadow-sm;
 }
 
 .animate-spin-slow {
