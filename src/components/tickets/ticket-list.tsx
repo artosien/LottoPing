@@ -138,7 +138,7 @@ export function TicketList() {
     setSelectedStatus("all")
     setFilterDate(undefined)
     toast({
-      variant: "outline",
+      variant: "default",
       title: "Filters Reset",
       description: "Showing all ticket entries.",
     })
@@ -160,13 +160,13 @@ export function TicketList() {
                 Filters
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-2xl focus:outline-none">
+            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-sm focus:outline-none">
               <div className="h-full flex flex-col bg-background">
                 <SheetHeader className="p-8 pb-8 bg-secondary text-white relative rounded-b-[2.5rem]">
                   <SheetClose className="absolute right-6 top-6 text-white/50 hover:text-white transition-colors">
                     <X className="w-6 h-6" />
                   </SheetClose>
-                  <SheetTitle className="text-2xl font-black tracking-tight text-white flex items-center gap-2">
+                  <SheetTitle className="text-2xl font-semibold tracking-tight text-white flex items-center gap-2">
                     <Filter className="w-6 h-6" /> Filter Studio
                   </SheetTitle>
                   <SheetDescription className="text-white/70 font-medium">
@@ -177,12 +177,12 @@ export function TicketList() {
                 <div className="flex-1 p-8 space-y-8 overflow-y-auto">
                   {/* Game Filter */}
                   <div className="space-y-3">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Lotto Game Type</label>
+                    <label className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Lotto Game Type</label>
                     <Select value={selectedGame} onValueChange={setSelectedGame}>
                       <SelectTrigger className="h-14 rounded-2xl border-primary/10 bg-muted/30 font-bold text-base">
                         <SelectValue placeholder="All Games" />
                       </SelectTrigger>
-                      <SelectContent className="rounded-[2rem] border-primary/10">
+                      <SelectContent className="rounded-xl border-primary/10">
                         <SelectItem value="all" className="rounded-xl font-bold py-4">All Games</SelectItem>
                         {LOTTO_GAMES.map(game => (
                           <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-4">
@@ -195,7 +195,7 @@ export function TicketList() {
 
                   {/* Status Filter */}
                   <div className="space-y-3">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Verification Status</label>
+                    <label className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Verification Status</label>
                     <div className="flex gap-2">
                       {["all", "Verified", "Pending"].map((status) => (
                         <Button
@@ -203,7 +203,7 @@ export function TicketList() {
                           variant={selectedStatus === status ? "default" : "outline"}
                           onClick={() => setSelectedStatus(status)}
                           className={cn(
-                            "flex-1 rounded-xl h-11 text-[10px] font-black uppercase tracking-wider transition-all",
+                            "flex-1 rounded-xl h-11 text-[10px] font-semibold uppercase tracking-wider transition-all",
                             selectedStatus === status ? "bg-primary shadow-lg shadow-primary/20" : "bg-white border-primary/5 hover:bg-primary/5"
                           )}
                         >
@@ -215,7 +215,7 @@ export function TicketList() {
 
                   {/* Date Filter */}
                   <div className="space-y-3">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Draw Date</label>
+                    <label className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Draw Date</label>
                     <Popover>
                       <PopoverTrigger asChild>
                         <Button
@@ -229,24 +229,24 @@ export function TicketList() {
                           {filterDate ? format(filterDate, "PPP") : <span>Select a specific date</span>}
                         </Button>
                       </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0 rounded-[2rem] border-primary/10 shadow-2xl" align="start">
+                      <PopoverContent className="w-auto p-0 rounded-xl border-primary/10 shadow-sm" align="start">
                         <Calendar
                           mode="single"
                           selected={filterDate}
                           onSelect={setFilterDate}
                           initialFocus
-                          className="rounded-[2rem]"
+                          className="rounded-xl"
                         />
                       </PopoverContent>
                     </Popover>
                   </div>
 
                   {/* Quick Filters */}
-                  <div className="space-y-3 pt-4 border-t border-dashed">
-                    <label className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Quick Timeframes</label>
+                  <div className="space-y-3 pt-4 border-t border-solid">
+                    <label className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Quick Timeframes</label>
                     <div className="grid grid-cols-2 gap-2">
                       {["Today", "This Week", "This Month", "Last Quarter"].map((range) => (
-                        <Button key={range} variant="ghost" className="h-10 rounded-xl text-[9px] font-bold uppercase tracking-widest hover:bg-primary/5 text-primary border border-primary/5">
+                        <Button key={range} variant="ghost" className="h-10 rounded-xl text-[9px] font-bold uppercase tracking-wide hover:bg-primary/5 text-primary border border-primary/5">
                           {range}
                         </Button>
                       ))}
@@ -255,10 +255,10 @@ export function TicketList() {
                 </div>
 
                 <SheetFooter className="p-8 bg-white border-t space-x-2">
-                  <Button variant="ghost" onClick={handleResetFilters} className="flex-1 h-14 rounded-2xl font-black text-xs uppercase tracking-widest text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors">
+                  <Button variant="ghost" onClick={handleResetFilters} className="flex-1 h-14 rounded-2xl font-semibold text-xs uppercase tracking-wide text-muted-foreground hover:bg-red-50 hover:text-red-600 transition-colors">
                     <RotateCcw className="w-4 h-4 mr-2" /> Reset
                   </Button>
-                  <Button onClick={handleApplyFilters} className="flex-[2] h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20">
+                  <Button onClick={handleApplyFilters} className="flex-[2] h-14 rounded-2xl bg-primary hover:bg-primary/90 text-white font-semibold text-xs uppercase tracking-wide shadow-sm shadow-primary/20">
                     Apply Filters
                   </Button>
                 </SheetFooter>
@@ -269,18 +269,18 @@ export function TicketList() {
           {/* New Entry Sheet */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild>
-              <Button className="flex-[2] shadow-lg shadow-primary/20 font-black h-12 rounded-xl text-xs uppercase tracking-widest bg-primary text-white hover:bg-primary/90 group">
+              <Button className="flex-[2] shadow-lg shadow-primary/20 font-semibold h-12 rounded-xl text-xs uppercase tracking-wide bg-primary text-white hover:bg-primary/90 group">
                 <Plus className="mr-2 h-4 w-4 group-hover:rotate-90 transition-transform" />
                 New Entry
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-2xl focus:outline-none">
+            <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l-2 border-primary/10 shadow-sm focus:outline-none">
               <div className="h-full flex flex-col bg-background">
                 <SheetHeader className="p-8 pb-8 bg-primary text-white relative rounded-b-[2.5rem]">
                   <SheetClose className="absolute right-6 top-6 text-white/50 hover:text-white transition-colors">
                     <X className="w-6 h-6" />
                   </SheetClose>
-                  <SheetTitle className="text-2xl font-black tracking-tight text-white">Create New Entry</SheetTitle>
+                  <SheetTitle className="text-2xl font-semibold tracking-tight text-white">Create New Entry</SheetTitle>
                   <SheetDescription className="text-white/70 font-medium">
                     Select your draw type and choose your numbers manually or use Quick Pick.
                   </SheetDescription>
@@ -294,14 +294,14 @@ export function TicketList() {
                         name="game"
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Lotto Game Type</FormLabel>
+                            <FormLabel className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Lotto Game Type</FormLabel>
                             <Select onValueChange={field.onChange} defaultValue={field.value}>
                               <FormControl>
                                 <SelectTrigger className="h-14 rounded-2xl border-primary/10 bg-muted/30 font-bold text-base">
                                   <SelectValue placeholder="Select a game" />
                                 </SelectTrigger>
                               </FormControl>
-                              <SelectContent className="rounded-[2rem] border-primary/10">
+                              <SelectContent className="rounded-xl border-primary/10">
                                 {LOTTO_GAMES.map(game => (
                                   <SelectItem key={game.id} value={game.id} className="rounded-xl font-bold py-4 text-base">
                                     {game.name}
@@ -316,13 +316,13 @@ export function TicketList() {
 
                       <div className="space-y-4">
                         <div className="flex items-center justify-between">
-                          <FormLabel className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">Chosen Numbers</FormLabel>
+                          <FormLabel className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">Chosen Numbers</FormLabel>
                           <Button 
                             type="button" 
                             variant="ghost" 
                             size="sm" 
                             onClick={handleQuickPick}
-                            className="h-8 text-[10px] font-black uppercase tracking-widest text-primary hover:bg-primary/5 rounded-full px-4"
+                            className="h-8 text-[10px] font-semibold uppercase tracking-wide text-primary hover:bg-primary/5 rounded-full px-4"
                           >
                             <Dices className="w-3.5 h-3.5 mr-2" /> Quick Pick
                           </Button>
@@ -339,7 +339,7 @@ export function TicketList() {
                                     <div className="relative">
                                       <Input 
                                         {...field} 
-                                        className="h-16 w-full text-center font-black text-2xl p-0 rounded-2xl border-primary/10 bg-muted/30 focus-visible:ring-primary shadow-inner"
+                                        className="h-16 w-full text-center font-semibold text-2xl p-0 rounded-2xl border-primary/10 bg-muted/30 focus-visible:ring-primary shadow-inner"
                                         maxLength={2}
                                         placeholder="00"
                                       />
@@ -355,10 +355,10 @@ export function TicketList() {
                       </div>
 
                       <div className="pt-8">
-                        <Button type="submit" className="w-full h-16 rounded-[2rem] font-black text-sm uppercase tracking-[0.2em] shadow-2xl shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-95">
+                        <Button type="submit" className="w-full h-16 rounded-xl font-semibold text-sm uppercase tracking-wide shadow-sm shadow-primary/20 bg-primary hover:bg-primary/90 transition-all active:scale-95">
                           Add Ticket to Wallet
                         </Button>
-                        <p className="text-[9px] text-center text-muted-foreground mt-4 uppercase tracking-widest font-bold">
+                        <p className="text-[9px] text-center text-muted-foreground mt-4 uppercase tracking-wide font-bold">
                           Encrypted Verification Active
                         </p>
                       </div>
@@ -373,12 +373,12 @@ export function TicketList() {
 
       <div className="grid gap-4">
         {tickets.map((ticket) => (
-          <Card key={ticket.id} className="border-none shadow-sm hover:shadow-md transition-all group bg-white overflow-hidden rounded-[2rem]">
+          <Card key={ticket.id} className="border-none shadow-sm hover:shadow-md transition-all group bg-white overflow-hidden rounded-xl">
             <CardContent className="p-0">
               <div className="flex flex-col">
                 <div className="w-full bg-primary/5 p-4 flex justify-between items-center border-b border-primary/5">
                   <div className="space-y-0.5">
-                    <p className="text-[10px] font-black text-primary uppercase tracking-[0.15em]">{ticket.game}</p>
+                    <p className="text-[10px] font-semibold text-primary uppercase tracking-wide">{ticket.game}</p>
                     <p className="text-[10px] font-medium text-muted-foreground">{ticket.id} • {ticket.date}</p>
                   </div>
                   {ticket.status === "Verified" ? (
@@ -403,7 +403,7 @@ export function TicketList() {
                       </div>
                     ))}
                   </div>
-                  <Button variant="ghost" size="sm" className="w-full text-[10px] text-primary font-black uppercase tracking-widest hover:bg-primary/5 border border-primary/10 rounded-2xl py-6 transition-all">
+                  <Button variant="ghost" size="sm" className="w-full text-[10px] text-primary font-semibold uppercase tracking-wide hover:bg-primary/5 border border-primary/10 rounded-2xl py-6 transition-all">
                     Ticket Details <ArrowRight className="ml-2 w-3.5 h-3.5" />
                   </Button>
                 </div>
@@ -413,9 +413,9 @@ export function TicketList() {
         ))}
       </div>
 
-      <div className="text-center py-10 border-2 border-dashed border-muted rounded-[2.5rem] bg-muted/20">
+      <div className="text-center py-10 border border-solid border-muted rounded-xl bg-muted/20">
         <Ticket className="w-12 h-12 text-muted-foreground/20 mx-auto mb-4" />
-        <p className="text-[10px] text-muted-foreground font-black uppercase tracking-[0.2em]">End of entries</p>
+        <p className="text-[10px] text-muted-foreground font-semibold uppercase tracking-wide">End of entries</p>
       </div>
     </div>
   )

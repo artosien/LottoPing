@@ -11,11 +11,11 @@ export function ContactContent() {
       {/* Header Section */}
       <div className="space-y-4">
         <div className="flex items-center gap-4">
-          <div className="p-3 bg-primary rounded-2xl shadow-xl shadow-primary/20 text-white">
+          <div className="p-3 bg-primary rounded-2xl shadow-sm shadow-primary/20 text-white">
             <Mail className="w-8 h-8" />
           </div>
           <div>
-            <h1 className="text-4xl font-black text-primary tracking-tighter">Contact Us</h1>
+            <h1 className="text-4xl font-semibold text-primary tracking-tight">Contact Us</h1>
             <p className="text-muted-foreground font-medium">We're here to help with any questions or support needs.</p>
           </div>
         </div>
@@ -33,7 +33,7 @@ export function ContactContent() {
                 <item.icon className="w-6 h-6" />
               </div>
               <div>
-                <p className="text-[10px] font-black uppercase tracking-widest text-muted-foreground">{item.label}</p>
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-muted-foreground">{item.label}</p>
                 <p className="text-sm font-bold text-foreground">{item.value}</p>
               </div>
             </CardContent>
@@ -42,12 +42,12 @@ export function ContactContent() {
       </div>
 
       {/* Main Form Section */}
-      <section className="bg-white/40 rounded-[2.5rem] border-2 border-dashed border-primary/10 p-8 md:p-12 space-y-8">
+      <section className="bg-white/40 rounded-xl border border-solid border-primary/10 p-8 md:p-12 space-y-8">
         <div className="max-w-2xl mx-auto">
           <div className="mb-10 text-center md:text-left">
             <div className="flex items-center justify-center md:justify-start gap-2 text-primary mb-2">
               <MessageSquare className="w-5 h-5" />
-              <h2 className="text-2xl font-black tracking-tighter uppercase">Support Request</h2>
+              <h2 className="text-2xl font-semibold tracking-tight uppercase">Support Request</h2>
             </div>
             <p className="text-muted-foreground">Fill out the form below and our team will get back to you shortly.</p>
           </div>
