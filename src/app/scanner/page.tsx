@@ -15,7 +15,7 @@ export default function ScannerPlaceholderPage() {
   return (
     <AppShell>
       <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-6">
-        <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center animate-pulse">
+        <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center ">
           <Scan className="w-10 h-10 text-primary" />
         </div>
         <div className="space-y-2">
